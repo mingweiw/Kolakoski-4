@@ -2,6 +2,8 @@
 
 17 December 2026 · Algorithm and finite calculations
 
+For the largest available range see [the four-pass file below](long_index.md#3-reading-all-four-passes).
+
 The [second index](data/word_index_long.bin) has **16,505,152 bytes**. It gives digit access in \(W\) to 70,845,651,614,717,477 sites starting at zero. It supports prefix sums through length 47,230,494,661,677,654. For \(K=1W\) add one to each limit. The smaller [regular index](word_index.md) remains usable with the same reader.
 
 As an example, for the first \(2^{55}=36\,028\,797\,018\,963\,968\) digits of \(W\),
@@ -54,3 +56,30 @@ The little-endian format starts with KOLWIDX2, the height and maximum step in fo
 ~~~
 
 The [replay](verify_long.py) tests structure, overlaps, the [recorded lifts](data/lag_lifts.csv), and sampled images. For 513-letter blocks beginning at \(u\), it reads the digits directly, expands them in the starting color determined by \(u\), checks the length against the prefix sum difference and compares the actual output at \(S(u)\) whenever the expanded block fits inside the index. A sum can be returned slightly beyond the digit limit because only the initial cut of its interval needs a stored image at the next height. The final two sum checks use this property. These sample checks supplement the phase tests at every segment. Reproduction commands are in the [guide](REPRODUCE.md).
+
+## 3. Reading all four passes
+
+The [four-pass directory](data/word_index_four.bin) extends the two-pass file using the two further intervals in the [large prefix calculation](high_samples.md). The regular and two-pass files remain available for their earlier replays. The new limits, inclusive in **length**, are
+
+| Word | Digits accessible | Longest prefix with a sum |
+|---|---:|---:|
+| \(W\) | 159,402,716,181,288,305 | 106,268,517,595,804,416 |
+| \(K\) | 159,402,716,181,288,306 | 106,268,517,595,804,417 |
+
+The last supported sum in \(W\) is \(159\,402\,776\,417\,966\,067\). At the preceding pass boundary \(x=106\,268\,477\,438\,019\,581\) it equals the number of accessible digits exactly. The directory has the same KOLWIDX2 format, with 2,681,902 variable steps including the initial zero and 30,109 driver cuts. It occupies 43,633,080 bytes. Its SHA-256 is
+
+~~~text
+56954bee0d157318490a914efdf20bf7486b735ebbe18a0d976edec6bc6b2573
+~~~
+
+The audit replayed 210 queries in this directory. It compared 39 queries with the original index, checked the stored lifts and run equations, and sampled the raw positions and endpoints on all four passes. Separate [sample checks](verify_high_samples.py) cover both choices of the first digit convention. These are checks at selected sites. Rebuilding the file from the raw cuts tests every stored value.
+
+~~~sh
+./word_index --data data/word_index_four.bin bounds
+./word_index --k --data data/word_index_four.bin sum 100000000000000000
+./word_index --data data/word_index_four.bin digits 159402716181288241 64
+~~~
+
+In the [offline explorer](reading/explorer.html) select **10¹⁷ digits of K** to compute the two counts. Its [builder](reading/build_explorer.py) reduces each 16-byte main record to nine bytes for the HTML file. With \(t\) the driver increment and \(x\) the image increment, store the signed residual \(x-287627t\). The multiplier is the nearest integer to \((3/2)^{31}\). The packing uses no floating-point arithmetic. In this file the residuals lie between \(-46\,707\,038\) and \(42\,492\,277\), so 27 signed bits suffice. The 1,032 distinct driver increments fit in a table indexed by 13 bits. The last 32 bits are the unchanged phase.
+
+The [worker](reading/explorer_worker.js) adds back the product and accumulates absolute positions as big integers. The [JavaScript check](reading/verify_explorer.cjs) compares the entire restored file byte for byte and tests the limits against the C++ reader. It also runs the actual worker script to recheck both sums, a 33-letter window and a nested path at each of the four large samples. The explorer accepts blocks up to eight million digits. Its two count conventions differ only by the initial 1 of \(K\).

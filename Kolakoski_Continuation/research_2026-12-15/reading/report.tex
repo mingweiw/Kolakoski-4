@@ -1124,7 +1124,7 @@ The entire span reduces to one much shorter key. Where that key asks for more th
 \sub{How the index reaches this far}
 A saved cut at \(p\) records \(S^{31}(p)\) and the parities of \(p,\ldots,S^{30}(p)\). Shift the parity list one place and append the parity of the recorded image. This gives the new list at \(S(p)\). Expanding the interval between successive cuts gives the missing length increment. Starting with an interval \([a,S(a)]\), this constructs the next interval without storing its full image.
 
-The extended index reads \(70\,845\,651\,614\,717\,477\) digits of \(W\). In the first \(2^{55}\) digits it gives \(18\,014\,398\,520\,584\,016\) twos, an excess over ones of \(22\,204\,064\). This is a single finite count.
+The four-pass index reads \(159\,402\,716\,181\,288\,305\) digits of \(W\). In the first \(2^{55}\) digits it gives \(18\,014\,398\,520\,584\,016\) twos, an excess over ones of \(22\,204\,064\). This is a single finite count.
 
 \source{See \file{spacing_positions.md}, \file{data/span_first.csv} and \file{long_index.md}. Positions begin at zero. For the interactive examples use \file{reading/explorer.html}.}
 
@@ -2092,7 +2092,7 @@ Choose \(2n\) fair integration colors at the successive starts from one site. Wa
 The dashed levels apply to the green series in the limit. A meeting at the same site always gives a match. Those meetings alone have exponential factor about \(0.708635\), so including them would make the stronger test impossible.
 
 \sub{What the computation checked}
-At step 13 the enumeration covers all \(67\,108\,864\) starting lists. Among \(2^{52}\) ordered experiments, \(520\,973\,298\,976\) agree at different sites. The probability is about \(0.000116\), against \(0.006500\) for the same site. The maximum number of reachable sites with any one list is five. A separate calculation checked every starting list through step seven.
+At step 14 the enumeration covers all \(268\,435\,456\) starting lists. Among \(2^{56}\) ordered experiments, \(4\,209\,563\,966\,704\) agree at different sites. The probability is about \(0.0000584\), against \(0.004606\) for the same site. The maximum number of reachable sites with any one list is six. A separate calculation checked every starting list through step seven.
 \source{See \file{walk_matches.md}, \file{data/walk_matches.csv} and \file{verify_walk_matches.py}.}
 
 \sheet{Phase lists}{Information that survives the walk}{phaseinfo}
@@ -2120,6 +2120,44 @@ Adding older trits can only increase the factor by which a new final trit multip
 If the canonical law were nonergodic, a typical long tile would have to contain many repeats of a shorter address. The path estimate gives many routes to both members of most matching pairs. Counting those routes gives the \(0.7002\) threshold. Ordinary frequencies in the prescribed sequence still require a transfer from the canonical law.
 \source{See \file{walk_tail.md}, \file{walk_energy.md}, \file{walk_typical.md} and \file{verify_walk_typical.py}.}
 
+\sheet{Phase lists}{Which words must keep appearing?}{reach}
+In a smooth row the runs have length one or two. The same holds every time we take a row of run lengths. Which short words must occur even when we can choose the entire smooth row and start reading anywhere in it?
+
+\focus{AN INTERVAL GUARANTEE}{Every interval of \(1\,694\,146\) digits contains all \(10\,174\) smooth words of length 88. This holds in the classical sequence too. The bound need not be sharp.}
+
+\sub{A walk looking for a prescribed list}
+Start from one site. At each integration choose the beginning of the indicated run or the site just before it. After \(n\) moves, can we obtain any list of \(k\) remaining colors, whatever the original \(n+k\) colors were? A second test asks for any \emph{key}, the endpoint letter followed by \(k-1\) remaining colors. The first two numerical columns give the first successful times. The last column gives an interval length sufficient for all words of length \(L\).
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\hd{\(k\)}&\hd{Colors}&\hd{Keys}&\hd{\(L\)}&\hd{Words at \(L\)}&\hd{Interval}\\
+\midrule
+\ReachRows
+\bottomrule
+\end{tabular}
+\end{center}
+For \(k=9\), the key test at step 22 misses 64 ordered pairs of an initial list and a target. One step later all \(2^{31}\) initial lists reach all 512 keys.
+
+\sub{Why the keys cover words}
+Expand one letter \(k-1\) times, adding a site at both ends after each expansion. The key determines this whole block. Neighboring blocks overlap by the corresponding expansion of an empty interval at their common boundary.
+\begin{center}
+\begin{tikzpicture}[x=.86cm,y=.7cm,font=\sffamily\small]
+\foreach \i/\d in {0/1,1/1,2/2,3/1,4/1,5/2,6/2,7/1}{
+  \fill[Light] (\i+.02,.02) rectangle (\i+.98,.98);
+  \node at (\i+.5,.5) {\bfseries \d};
+}
+\foreach \i in {2,3,5,7}{\draw[Stone,thick] (\i,-.05)--(\i,1.05);}
+\node[Stone,anchor=east] at (-.15,.5) {Runs};
+\draw[Sea,line width=2.1pt] (1,1.38)--(4,1.38);
+\draw[Coral,line width=2.1pt] (2,-.38)--(6,-.38);
+\node[anchor=west,Sea] at (8.3,1.38) {Padded singleton \(121\)};
+\node[anchor=west,Coral] at (8.3,-.38) {Padded double \(2112\)};
+\end{tikzpicture}
+\end{center}
+The shortest overlap plus one gives \(L\). All reached blocks fit in one larger padded interval. The maximum length from a single letter at height \(n+k-1\), less one, gives the stated bound for any starting position.
+
+\source{See \file{walk_language.md}, \file{walk_entrance.md} and \file{verify_walk_reach.py}. Success at every \(k\) would be equivalent to minimality of the whole smooth shift. This remains open.}
+
 \sheet{Density}{A hundred quadrillion digits}{highsamples}
 How many twos are there in the first \(10^{17}\) digits of \(K=122112122\ldots\)? The sequence is too large to store digit by digit in the present computation. Instead we track run boundaries and integrate only small stretches at full resolution.
 
@@ -2144,7 +2182,7 @@ Let \(S(t)\) be the sum of the first \(t\) digits of \(W\). This is also the sta
 The two cuts surrounding \(10^{17}\) are \(31\,805\,363\,260\) digits apart in \(W\) but just \(110\,565\) letters apart in the driver 31 levels above. At the left cut we know the sum \(y\) exactly. Integrating the driver segment with the recorded colors and adding up to the target gives the sum at \(10^{17}\). Continue to the right cut and check the position, sum and all colors.
 
 \sub{What the independent check uses}
-A standalone program starts from the same four pairs of cuts. It reconstructs the driver intervals from the run equation and repeats the counts with two different dictionary heights. The results agree with the directory queries. To check the absolute values of the cuts themselves one can rerun the longer lift computations. The four observations do not bound intermediate fluctuations or establish the limiting proportion.
+A standalone program starts from the same four pairs of cuts. It reconstructs the driver intervals from the run equation and repeats the counts with two different dictionary heights. The offline explorer checks both conventions. Select \emph{10\textsuperscript{17} digits of K} to repeat the count. The longer lift computations check the absolute values of the cuts. The four observations do not bound intermediate fluctuations or establish the limiting proportion.
 \source{See \file{high_samples.md}, \file{high_samples.cpp}, \file{data/high_anchors.csv} and \file{data/high_samples.csv}.}
 
 \sheet{Density}{An estimate inside one tile}{tpools}

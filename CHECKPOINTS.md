@@ -2,6 +2,36 @@
 
 The [source journal](Kolakoski_Continuation/README.md) is the extracted 14 December archive. The [continuation](Kolakoski_Continuation/research_2026-12-15/README.md) contains the research since then. Proofs are offered for review. The ordinary half-density conjecture for the classical sequence is still open. Times below are UTC. The [claims table](Kolakoski_Continuation/research_2026-12-15/claims.tsv) distinguishes proposed theorems, conditional tests and finite results. Use the Markdown sources for updates between PDF editions.
 
+## 17 December 2026, 23:22
+
+The [previous checkpoint](https://github.com/mingweiw/Kolakoski-4/commit/0d6a6974644ab40ae3ef0b74f7ec74d6a5ed990f) was verified on the public branch `research/continuation-2026-12` by matching the Git and GitHub references. The ordinary half-density problem is open.
+
+**Uniform bounds for short words**
+
+Every interval of **1,694,146 digits** in any smooth row contains **all 10,174 smooth words of length 88**. Every interval of 501,940 digits contains all 3,434 of length 58. This applies to K and W at every starting position. These are sufficient lengths. The separate question of the shortest prefix containing every word through a million digits is treated in the [first appearance study](Kolakoski_Continuation/research_2026-12-15/appearance.md).
+
+* The [reachability proof](Kolakoski_Continuation/research_2026-12-15/walk_language.md) shows that minimality of the full smooth shift is equivalent to this test for all k. At some time depending on k, every input must be able to reach all possible lists of k remaining colors by walking on either side of run boundaries. A second test asks for the endpoint letter and k minus one colors. In the finite cases it can save a level. The infinite assertions are open.
+* For k equal to nine the [color](Kolakoski_Continuation/research_2026-12-15/data/walk_parts9.csv) and [letter with colors](Kolakoski_Continuation/research_2026-12-15/data/walk_key_parts9.csv) tests first succeed after 23 moves. One move earlier there are 40 and 64 omitted ordered pairs respectively. The [C++ enumeration](Kolakoski_Continuation/research_2026-12-15/walk_reach.cpp) uses intersections of sets of omissions. The [literal check](Kolakoski_Continuation/research_2026-12-15/verify_walk_reach.py) reconstructs the output words and positions, including every input through k equal to four and every reported witness. It checks the interval calculations and smooth word counts independently of the phase permutations.
+* A [proposed characterization](Kolakoski_Continuation/research_2026-12-15/walk_entrance.md) identifies all limits of the laws at walk endpoints with the families of probability distributions on lists compatible under one fair step. Given an endpoint ray, a common rule samples the past. The horizontal translation ratios and the support conditions characterize exactly the endpoint laws. Uniqueness of the time-stationary list law alone would suffice for all smooth words to occur infinitely often in W.
+* The separate [collision census](Kolakoski_Continuation/research_2026-12-15/data/walk_matches.csv) now covers all 268,435,456 starting lists for 14 moves with 14 remaining colors. The 4,209,563,966,704 ordered matches at distinct sites give a probability with 14th root about 0.49844. The [ergodicity tests](Kolakoski_Continuation/research_2026-12-15/walk_matches.md) need estimates along an unbounded sequence.
+
+**Digit access and checks**
+
+* The [four-pass directory](Kolakoski_Continuation/research_2026-12-15/data/word_index_four.bin) provides 159,402,716,181,288,305 digits of W and prefix sums through length 106,268,517,595,804,416. For K add one to each limit. The [audit](Kolakoski_Continuation/research_2026-12-15/long_index.md) replayed 210 queries, including comparisons with the shorter directory, the lifts, endpoints and sampled run equations. Its SHA-256 is `56954bee0d157318490a914efdf20bf7486b735ebbe18a0d976edec6bc6b2573`.
+* The [offline explorer](Kolakoski_Continuation/research_2026-12-15/reading/explorer.html) now carries the four passes in a shorter form. The [reader check](Kolakoski_Continuation/research_2026-12-15/reading/verify_explorer.cjs) recovered the binary data byte for byte. A separate [packing formula](Kolakoski_Continuation/research_2026-12-15/three_flips.md) stores eight tile orientations in one 64-bit dictionary entry. All keys were compared through height 20 and samples checked through 29.
+* The updated [report](Kolakoski_Continuation/research_2026-12-15/reading/report.pdf) includes the coverage result on page 71 and the count at a hundred quadrillion digits on page 72. The [collected notes](Kolakoski_Continuation/research_2026-12-15/reading/notes.pdf) have 1,199 pages. The [index](Kolakoski_Continuation/research_2026-12-15/reading/index.html) covers 377 papers. The [reproduction guide](Kolakoski_Continuation/research_2026-12-15/REPRODUCE.md) includes the new tests.
+
+**Investigations in progress**
+
+| Subject | Current status |
+|---|---|
+| Ordinary frequencies | Continue the global criterion, intermediate tile lengths, two-height localization, upper-parent tails and transfer to digit and word frequencies. The ordinary and shifted length scans to 28 are active. Results through 27 are saved. |
+| Phases and coverage | Continue the collision census to 15, the reachability calculations to ten colors, and the questions of stationary list entropy, uniqueness and recurrence. An eightfold symmetry is being tested on the larger search. |
+| Index and verification | Check the compact dictionary at larger heights before a further lift. Retain the raw anchors. Extended verification is running on the preceding immutable snapshot. |
+| Aligned addresses | The [depth-33 table](Kolakoski_Continuation/research_2026-12-15/data/aligned_jobs33.csv) covers 9,265,086,609,701,112 sites through job 436905. The new segment starts at 436906. The target is 524288 exclusive. |
+| Factors and coverage | The forward `35 38 --forward` factor scan, planned reverse replay, both coverage passes, parity comparisons, ordinary substring tests, stopped blocks, joint stopping counts, rectangles through 22 and depth-33 moments remain active. |
+| Returns and full language | Continue the height-24 four-return and triple counts, spacing through lag 8,192, paired changes through a million and both length trees through generation 32. |
+
 ## 17 December 2026, 22:41
 
 The [previous checkpoint](https://github.com/mingweiw/Kolakoski-4/commit/617681eb5c420d58b6a8a7c65f7ab521e618b27d) was verified by Git and the GitHub reference on the public branch `research/continuation-2026-12`. The classical half-density problem remains open.

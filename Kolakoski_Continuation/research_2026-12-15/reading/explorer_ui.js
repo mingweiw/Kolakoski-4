@@ -246,6 +246,7 @@
   on("million", () => change(true, false, 31518785095253057n, 1000000));
   on("heightLast", () => change(true, false, 31518785094838561n, 1625200));
   on("power", () => change(false, true, 1n << 55n));
+  on("high", () => change(true, true, 10n ** 17n));
   for (const t of examples) on(t.button, () => change(false, false, t.start, t.gap + t.width));
   on("toFirst", () => page(0, 0, true));
   on("toSecond", () => page(current.pair.gap, current.pair.gap, true));
@@ -296,7 +297,13 @@
       status(message,true);
     };
     const source = $("binary").textContent.trim();
-    const bytes = Uint8Array.fromBase64 ? Uint8Array.fromBase64(source) : Uint8Array.from(atob(source), c => c.charCodeAt(0));
+    let bytes;
+    if (Uint8Array.fromBase64) bytes = Uint8Array.fromBase64(source);
+    else {
+      const raw = atob(source);
+      bytes = new Uint8Array(raw.length);
+      for (let i=0; i<raw.length; ++i) bytes[i] = raw.charCodeAt(i);
+    }
     $("binary").remove();
     if (crypto.subtle) {
       const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes.buffer));

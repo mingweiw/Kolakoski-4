@@ -841,6 +841,8 @@ The [prefix counts](high_samples.md) can be checked locally using the [selected 
 
 ~~~sh
 python3 -B "$S/verify_high_samples.py"
+python3 -B "$S/long_index.py" "$S/data/word_index_four.bin"
+python3 -B "$S/verify_high_samples.py" --binary "$B/word_index" --depth 22
 for h in 20 21; do
   "$B/high_samples" "$h" <"$S/data/high_anchors.csv" >"out/high_$h.csv"
   cmp "out/high_$h.csv" "$S/data/high_samples.csv"
@@ -852,10 +854,23 @@ To reproduce the absolute anchors as well, retain both liftcheck CSV files from 
 ~~~sh
 "$B/lift_lanes" 31 29 liftcheck2.csv liftcheck3.bin liftcheck4.bin
 python3 -B "$S/long_index.py" out/word_index_four.bin liftcheck{1,2}.csv liftcheck{3,4}.bin --binary "$B/word_index"
+cmp out/word_index_four.bin "$S/data/word_index_four.bin"
 python3 -B "$S/verify_high_samples.py" --raw liftcheck{1,2}.csv liftcheck{3,4}.bin \
   --index out/word_index_four.bin --binary "$B/word_index" --depth 24
 python3 -B "$S/verify_long.py" "$B/word_index" out/word_index_four.bin liftcheck{1,2}.csv liftcheck{3,4}.bin -n 10 --depth 22
 ~~~
+
+### Three free colors
+
+For the [smaller dictionary](three_flips.md), compare all keys at short depths, then selected groups of eight keys at larger depths. These runs also test every record on construction. The Python replay compares literal integrations, irregular input intervals and two successive lifted files.
+
+~~~sh
+"$B/check_triple" {10..20} 22 24 26 28 29 >out/triple_dictionary.csv
+cmp out/triple_dictionary.csv "$S/data/triple_dictionary.csv"
+python3 -B "$S/verify_triple_dictionary.py" --extended --binary "$B/lift_lanes"
+~~~
+
+The optional form `"$B/lift_lanes" --compact 31 29 liftcheck2.csv out/liftcheck3.bin` uses the new representation in the first binary pass. As with the ordinary form, the number of streamed levels is one more than the requested height minus the dictionary depth.
 
 ## Larger phase matches and physical records
 
@@ -1240,7 +1255,7 @@ A case consists of a nonconstant top triple and an entering color at the left sh
 The [four papers](reading/rates.pdf) study the [information retained by phases](walk_tail.md), [odd graph gaps](walk_energy.md), [path multiplicity under canonical sampling](walk_typical.md) and [matches at distinct sites](walk_matches.md). Regenerate their tables with assertions enabled.
 
 ~~~sh
-"$B/walk_matches" 13 >out/walk_matches.csv
+"$B/walk_matches" 14 >out/walk_matches.csv
 "$B/walk_typical" 21 >out/walk_typical.csv
 "$B/walk_columns" 21 >out/walk_columns.csv
 "$B/walk_majorant" 18 >out/walk_majorant.csv
@@ -1257,6 +1272,25 @@ python3 -B "$S/verify_walk_matches.py" --data out/walk_plus_two.csv --delta 2 --
 The [collision census](data/walk_matches.csv) uses n side choices and m remaining colors. The optional last argument sets m minus n, which defaults to zero. The sites column sums the number of reachable positions over the first n colors. The next two columns sum tile widths and squared widths over both seeds as well. Divide coincident by $8^n$, distinct_paths by $2^{3n+m}$ and distinct_sites by $2^{n+m+1}(3/2)^{2n}$ for the three reported statistics. The final two entries give the greatest raw ordered path count in any one column for a match at distinct sites, and the largest set of reachable sites with equal phases. The independent check propagates the path distribution by inverse permutations and also integrates each starting list literally through step seven.
 
 The [row table](data/walk_typical.csv) reports bounds in nats with 48 fractional bits. The [column table](data/walk_columns.csv) reports the finite increments in bits with 40 fractional bits, and the [third calculation](data/walk_majorant.csv) gives upper bounds for the limit on the same binary scale. The verifier checks that both programs computing the increments agree throughout their certified intervals. It also enumerates shorter cases from the integration rule without merging columns or terminating the calculation at resets. The two programs using binary logs share [an interval routine](walk_bits.hpp).
+
+### Which lists and words are reached?
+
+The [reachability proof](walk_language.md) uses all choices of side in a fixed integration column. A target is either k remaining colors, or the letter at the endpoint followed by k minus one colors. The [enumeration](walk_reach.cpp) gives the number of initial lists, the number with any omission, the number of missing ordered input-output pairs and the least number reached. The final two fields give the least input attaining the minimum and its least omitted target, both zero on complete coverage. The earliest color or the seed letter is in the low bit. Each bit is the corresponding digit minus one.
+
+~~~sh
+"$B/walk_reach" 8 31 >out/walk_reach.csv
+"$B/walk_reach" 8 31 --keys >out/walk_keys.csv
+"$B/walk_reach" 9 37 --parts >out/walk_parts9.csv
+"$B/walk_reach" 9 37 --key-parts >out/walk_key_parts9.csv
+for t in walk_reach walk_keys walk_parts9 walk_key_parts9; do
+  cmp "out/$t.csv" "$S/data/$t.csv"
+done
+"$B/walk_reach" 8 22 --direct >out/whole.csv
+"$B/walk_reach" 8 22 | cmp - out/whole.csv
+python3 -B "$S/verify_walk_reach.py" --extended
+~~~
+
+The second argument caps the total input length. The partitioned commands each test a single k in consecutive groups. The two extra columns give the first low part and the number of low parts before multiplying by the four high-bit pairs. Missing pairs can be totaled across groups. The independent verifier expands the actual row for each reported witness and for all inputs of the small tests. It checks the word counts by differentiation and looks up maxima in the existing singleton tables. To run against regenerated files, pass `--data out` with the four tables above plus `strong_levels.csv`, `single_levels.csv` and `single31.csv`.
 
 ## Two counts for whole distributions
 
@@ -1339,7 +1373,7 @@ python3 -B "$S/pair_score.py" 9 --full
 
 The [explorer](reading/explorer.html) runs as a single local HTML file in a browser with BigInt and web workers. It renders a digit block in pages of 64. Downloading the digits writes the whole requested block without a trailing newline. Counts can be saved as CSV. For exact values beyond the safe integer range of spreadsheets, import the large integers as text.
 
-The Python builder embeds the binary directory and local scripts. No separate JavaScript packages are required. Node.js 18 or later can run the optional cross-checks. Use the first command with `--check` to compare an existing page without rewriting it.
+The Python builder embeds the [four-pass index](long_index.md#3-reading-all-four-passes) and local scripts. For a count of the first hundred quadrillion digits choose the last example button. The test restores every byte of the directory and checks both starting conventions against all four saved measurements. No separate JavaScript packages are required. Node.js 18 or later can run the optional cross-checks. Use the first command with `--check` to compare an existing page without rewriting it.
 
 ~~~sh
 python3 "$S/reading/build_explorer.py"

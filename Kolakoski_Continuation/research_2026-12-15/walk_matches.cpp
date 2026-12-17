@@ -71,8 +71,8 @@ struct Profile {
 };
 
 // Each bucket is used once per suffix. A stamp avoids clearing the
-// whole array for each start. Only one suffix per last-bit pair is
-// needed since flipping the last color commutes with every transition.
+// whole array for each start. Flipping either of the last two colors
+// commutes with every transition, so one suffix per orbit is enough.
 struct Bucket {int stamp=-1,count=0,weight=0;};
 
 struct Totals {
@@ -96,9 +96,10 @@ struct Totals {
             diagonal+=U(x)*x;
         }
         assert(mass==(1<<n));
-        for(int s=0;s<(1<<(m-1));++s) {
+        const int skip=std::min(2,m);
+        for(int s=0;s<(1<<(m-skip));++s) {
             int z=s;
-            const int stamp=(id<<(m-1))|s;
+            const int stamp=(id<<(m-skip))|s;
             int a=0,b=0;
             for(int j=0;j<width;++j) {
                 Bucket &q=track[z];
@@ -111,9 +112,9 @@ struct Totals {
                 if(q.count>peak_group) peak_group=q.count;
                 if(j+1<width) z=g[z][p.gaps[j]-1];
             }
-            // Factor two for ordered pairs, two for the last bit.
-            pairs+=4*U(a);
-            tile_pairs+=4*U(b);
+            // Factor two for ordered pairs and 2^skip for the suffix.
+            pairs+=U(a)<<(1+skip);
+            tile_pairs+=U(b)<<(1+skip);
             if(2*a>best) best=2*a;
         }
     }
@@ -142,7 +143,7 @@ int main(int argc,char **argv) {
     if(argc<2 || argc>3) return 2;
     const int stop=std::stoi(argv[1]);
     const int delta=argc==3?std::stoi(argv[2]):0;
-    if(stop<1||stop>14||delta<0||stop+delta>16) return 2;
+    if(stop<1||stop>15||delta<0||stop+delta>16) return 2;
     std::puts("steps,colors,sites,tile_sites,tile_squares,coincident,distinct_paths,"
               "distinct_sites,max_distinct_paths,max_group");
     U a=1,b=0,c=0;

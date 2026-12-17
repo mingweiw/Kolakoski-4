@@ -6,9 +6,24 @@ const load = require("./explorer_worker.js");
 const data = name => fs.readFileSync(path.join(__dirname,"..","data",name));
 const page = fs.readFileSync(path.join(__dirname, "explorer.html"), "utf8");
 const b64 = page.match(/<script id="binary"[^>]*>([^<]+)<\/script>/)[1];
-const binary = Buffer.from(b64, "base64");
-assert.deepEqual(binary, data("word_index_long.bin"));
-const index = load(binary.buffer.slice(binary.byteOffset,binary.byteOffset+binary.length));
+const packed = Buffer.from(b64, "base64");
+const digest = require("node:crypto").createHash("sha256").update(packed).digest("hex");
+assert.ok(page.includes('!== "' + digest + '"'));
+const payload = packed.buffer.slice(packed.byteOffset, packed.byteOffset+packed.length);
+const binary = load.unpack(payload);
+assert.ok(Buffer.from(binary).equals(data("word_index_four.bin")));
+assert.throws(() => load.unpack(payload.slice(0, 100)));
+const index = load(binary);
+assert.equal(index.cap,159402716181288305n);
+assert.equal(index.rankEnd,106268517595804416n);
+assert.equal(index.cut(369466877997),106268477438019581n);
+assert.equal(index.cut(554200289000),index.cap);
+assert.equal(index.sum(106268477438019581n),index.cap);
+assert.equal(index.sum(index.rankEnd),159402776417966067n);
+const tail = index.digits(index.cap-64n,64);
+assert.equal(tail.text,"1212212112112212112122112112122121122122112122122112112122121122");
+trace(tail,index.cap-64n,63);
+console.log("Restored the complete four-pass directory and checked its last sum and digit.");
 const million = zlib.gunzipSync(data("million.txt.gz")).toString();
 const start = 31518785095253056n;
 const sample = index.digits(start, 1000000);
@@ -48,6 +63,11 @@ assert.equal(index.sum(21012537312081567n),31518805974265904n);
 assert.equal(index.sum(31518785096545294n),47278177655121701n);
 assert.equal(index.sum(36028797018963968n),54043195539547984n);
 assert.equal(index.sum(47230494661677654n),70845742010503688n);
+const lifted = data("word_index_long.bin");
+const two = load(lifted.buffer.slice(lifted.byteOffset,lifted.byteOffset+lifted.length));
+assert.equal(two.cap,70845651614717477n);
+assert.equal(two.rankEnd,47230494661677654n);
+assert.equal(two.sum(two.rankEnd),70845742010503688n);
 const old = data("word_index.bin");
 const prior = load(old.buffer.slice(old.byteOffset,old.byteOffset+old.length));
 assert.equal(prior.cap,31518785096545294n);
@@ -95,6 +115,42 @@ for (let i=0;i<plain.length;++i) {
   sum+=plain[i]-48;
 }
 assert.equal(index.sum(BigInt(plain.length)),BigInt(sum));
+// Exercise the exact script and K/W conversions used by the local worker.
+function runWorker() {
+  const source = page.match(/<script id="source"[^>]*>([\s\S]*?)<\/script>/)[1];
+  let reply;
+  const self = {postMessage: x => { reply=x; }};
+  require("node:vm").compileFunction(source,["self","module"])(self,undefined);
+  function job(type,params) {
+    reply = null;
+    self.onmessage({data:{id:1,type,...params}});
+    assert.ok(reply && reply.id===1 && !reply.error,reply?.error);
+    return reply.result;
+  }
+  const limits=job("init",{data:payload});
+  assert.equal(limits.cap,index.cap);
+  assert.equal(limits.rankEnd,index.rankEnd);
+  assert.equal(job("digits",{x:0n,n:7,k:true}),"1221121");
+  assert.equal(job("sum",{x:0n,k:true}),0n);
+  assert.equal(job("sum",{x:1n,k:true}),1n);
+  const rows = data("high_samples.csv").toString().trim().split("\n").slice(1);
+  assert.equal(rows.length,4);
+  for (const row of rows) {
+    const [length,w,k,dw,dk,window]=row.split(",");
+    const x=BigInt(length);
+    for (const [mode,value,excess] of [[true,k,dk],[false,w,dw]]) {
+      const sum=job("sum",{x,k:mode});
+      assert.equal(sum,BigInt(value));
+      assert.equal(2n*sum-3n*x,BigInt(excess));
+    }
+    assert.equal(job("digits",{x,n:33,k:true}),window);
+    const path=job("path",{x,k:true});
+    assert.equal(path.levels.length,32);
+    assert.equal(path.levels[31].seed,Number(window[0]));
+    console.log("Both prefix sums, the local window and the path agree at",length);
+  }
+}
+runWorker();
 if (process.argv.includes("--extended")) {
   for (const name of ["scale_extension","scale_orbits"]) {
     const rows = data(name+".csv").toString().trim().split("\n").slice(1);

@@ -160,6 +160,7 @@ noscript{color:#a0391a}
       <button class="pill" id="twin">Closest 44,279-digit pair</button>
       <button class="pill" id="twin24">Closest 66,430-digit pair</button>
       <button class="pill" id="power">2<sup>55</sup> digits of W</button>
+      <button class="pill" id="high">10<sup>17</sup> digits of K</button>
     </div>
     <p role="status" id="message">Opening the local index…</p>
   </section>
@@ -215,7 +216,7 @@ noscript{color:#a0391a}
       <p class="muted" style="margin-top:12px">Counts are exact. The percentage is rounded. A single prefix does not decide whether the proportion of twos tends to one half.</p>
     </section>
   </div>
-  <footer class="foot"><span>1,011,497 stored cuts · Local computation · December 2026</span><button class="link" id="about">Index limits and method</button></footer>
+  <footer class="foot"><span>2,681,902 stored cuts · Local computation · December 2026</span><button class="link" id="about">Index limits and method</button></footer>
 </main>
 <dialog id="info" aria-labelledby="infotitle">
   <div class="apart"><h2 id="infotitle">Reading the word</h2><button id="close" class="ghost" autofocus>Close</button></div>
@@ -224,7 +225,7 @@ noscript{color:#a0391a}
   <p>A prefix of length <em>n</em> includes positions 0 through <em>n</em> − 1. Its digit sum is the length plus the number of twos. Enter whole numbers, with or without grouping commas.</p>
   <details id="method"><summary>Index limits and method</summary>
     <p>The file contains an index of 31 successive run integrations, with up to 262,144 driver digits between cuts, plus a smaller directory for reading the driver. Let S be the prefix sum of W. A starting cut <em>t</em> moves to S<sup>31</sup>(<em>t</em>). For sums, the identity S(S<sup>31</sup>(<em>t</em>)) = S<sup>31</sup>(S(<em>t</em>)) supplies the starting value for the block.</p>
-    <p>The W index contains 70,845,651,614,717,477 digits. It supports prefix sums through length 47,230,494,661,677,654. K adds one to both limits. Block requests are limited to four million digits at once.</p>
+    <p>The W index contains 159,402,716,181,288,305 digits. It supports prefix sums through length 106,268,517,595,804,416. K adds one to both limits. Block requests are limited to eight million digits at once.</p>
     <p>All calculations run in this page. Absolute positions and counts use exact integers. The companion research directory contains the C++ reader, verification tools and proofs.</p>
   </details>
 </dialog>

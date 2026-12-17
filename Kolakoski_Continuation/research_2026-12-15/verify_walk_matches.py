@@ -114,7 +114,7 @@ def main():
         rows = [[int(x) for x in row.values()] for row in DictReader(f)]
     assert rows and 0 <= args.delta <= 4
     if args.data == HERE/"data"/"walk_matches.csv":
-        assert len(rows) == 13
+        assert len(rows) == 14
     check(rows, min(len(rows), 7 if args.extended else 5), args.delta)
 
 

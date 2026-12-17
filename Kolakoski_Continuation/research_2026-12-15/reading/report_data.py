@@ -102,7 +102,7 @@ def walk_information(out):
 def phase_chart():
     """Root of collision probabilities, distinguishing actual meetings."""
     rows = [tuple(map(int, r.values())) for r in table("walk_matches")]
-    assert rows[-1][0] >= 13
+    assert rows[-1][0] >= 14
     top = rows[-1][0]
     draw = [r"\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\scriptsize]"]
 
@@ -141,6 +141,31 @@ def phase_chart():
     return "\n".join(draw)
 
 
+def reach_rows():
+    """First full times, padded lengths, and the resulting interval guarantee."""
+    def times(stem):
+        return {int(r["k"]):int(r["steps"]) for r in table(stem)
+                if not int(r["failed_inputs"])}
+
+    colors, keys = times("walk_reach"), {1:1,2:3,**times("walk_keys")}
+    for depth, group, total in [(colors,"walk_parts9",40),(keys,"walk_key_parts9",64)]:
+        parts = list(table(group))
+        assert sum(int(r["missing_pairs"]) for r in parts if int(r["steps"])==22)==total
+        assert {int(r["low"]) for r in parts if r["steps"]=="23" and r["missing_pairs"]=="0"}==set(range(0,128,16))
+        depth[9] = 23
+    L = {int(r["j"])+2:int(r["minimum"])+1 for r in table("strong_levels")}
+    L[1] = 1
+    M = {int(r["j"]):int(r["maximum"]) for name in ("single_levels","single31") for r in table(name)}
+    counts = {int(r["n"]):int(r["smooth"]) for r in table("complexity")}
+    rows = []
+    for k in range(3,10):
+        h = k+keys[k]-1
+        row = k,colors[k],keys[k],L[k],counts[L[k]],M[h]-1
+        rows.append(" & ".join(map(fmt,row))+r"\\")
+    assert row==(9,23,23,88,10174,1694146)
+    return "\n".join(rows)
+
+
 def plot(out):
     high=[]
     for label,n,r in zip((r"2\cdot3^{34}",r"2^{56}",r"10^{17}",r"2\cdot3^{35}"),
@@ -153,6 +178,7 @@ def plot(out):
         high.append(r"\("+label+r"\) & "+" & ".join(map(fmt,(n,c,d)))+r"\\")
     tex(out,"HighRows","\n".join(high))
     tex(out,"PhaseChart",phase_chart())
+    tex(out,"ReachRows",reach_rows())
     walk_information(out)
     tex(out,"WalkChart",walk_chart())
     walk=[]

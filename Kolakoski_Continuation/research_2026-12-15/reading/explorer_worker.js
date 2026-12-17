@@ -1,6 +1,40 @@
 // Offline reader of the height-31 index. Absolute physical positions stay
 // BigInts. Numbers only hold ordinals, keys and small local offsets.
 "use strict";
+// Restore all KOLWIDX2 bytes from the compact HTML payload. The signed
+// residual needs only 27 bits in this data set. All positions remain exact.
+function unpackExplorerIndex(buffer) {
+  const src = new DataView(buffer);
+  const tag = i => new TextDecoder().decode(new Uint8Array(buffer,i,8));
+  const u32 = i => src.getUint32(i,true);
+  const check = ok => { if (!ok) throw new Error("Invalid compact directory"); };
+  check(tag(0) === "KOLWGAP1" && tag(8) === "KOLWIDX2" && u32(16) === 31);
+  const count = u32(32), kinds = u32(36), first = 40 + 4*kinds;
+  const end = first + 9*count;
+  check(count > 1 && kinds > 0 && kinds <= 8192 && end + 8 <= buffer.byteLength);
+  check(tag(end) === "KOLWDRV1" && (buffer.byteLength-end-8)%24 === 0);
+  const dst = new Uint8Array(24 + 16*count + buffer.byteLength-end);
+  const out = new DataView(dst.buffer);
+  dst.set(new Uint8Array(buffer,8,24));
+  let pos = 0n, t = 0;
+  for (let i=first, p=24; i<end; i+=9, p+=16) {
+    const r = src.getInt32(i,true);
+    const key = ((r & 31) << 8) | src.getUint8(i+4);
+    check(key < kinds);
+    const step = u32(40 + 4*key);
+    const delta = 287627*step + (r >> 5);
+    check(i === first ? !step && !delta : step > 0 && step <= 262144 && delta > 0);
+    t += step;
+    pos += BigInt(delta);
+    out.setUint32(p,step,true);
+    out.setBigUint64(p+4,pos,true);
+    out.setUint32(p+12,u32(i+5),true);
+  }
+  check(BigInt(t) === src.getBigUint64(24,true));
+  dst.set(new Uint8Array(buffer,end),24+16*count);
+  return dst.buffer;
+}
+
 function openWordIndex(buffer) {
   const data = new DataView(buffer);
   const u32 = p => data.getUint32(p, true);
@@ -256,6 +290,7 @@ function openWordIndex(buffer) {
 
 if (typeof module === "object" && module.exports) {
   module.exports = openWordIndex;
+  module.exports.unpack = unpackExplorerIndex;
 } else {
   let index, last;
   self.onmessage = function (event) {
@@ -264,7 +299,7 @@ if (typeof module === "object" && module.exports) {
       let result;
       const offset = k ? 1n : 0n;
       if (type === "init") {
-        index = openWordIndex(data);
+        index = openWordIndex(unpackExplorerIndex(data));
         result = {cap: index.cap, rankEnd: index.rankEnd};
       } else if (type === "sum") {
         result = x < offset ? 0n : index.sum(x-offset)+offset;

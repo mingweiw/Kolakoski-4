@@ -216,6 +216,11 @@ def test(bin_dir, tmp, avx):
                "batch",stdin=far) == [
         "54043195539547984",
         "1121122121121122122121121221121122122121122122112122122112112122"]
+    tail = "bounds\nsum 106268517595804416\ndigits 159402716181288241 64\n"
+    assert run("word_index","--data",DATA/"word_index_four.bin","--depth",22,
+               "batch",stdin=tail) == [
+        "digits 159402716181288305","sum 106268517595804416","159402776417966067",
+        "1212212112112212112122112112122121122122112122122112112122121122"]
     # First-occurrence filtering on a full checkpoint interval. Include
     # overlapping requests, both seed conventions and a partial last lane.
     tiny=Sums()
@@ -490,7 +495,16 @@ def test(bin_dir, tmp, avx):
     match("raw_pairs", run("raw_pairs", 10), subset("raw_pairs", through(10)))
     match("maximal", run("raw_pairs", 10, 1, "--maximal"), subset("maximal", through(10)))
     match("nested", run("nested", "all10"), subset("nested", only(10)))
+    match("three final colors",run("check_triple",*range(10,18)),
+          subset("triple_dictionary",through(17)))
+    subprocess.run([sys.executable,"-B",HERE/"verify_triple_dictionary.py",
+                    "--binary",bin_dir/"lift_lanes"],check=True)
     match("paths and phases",run("walk_matches",8),subset("walk_matches",through(8)))
+    match("all colors",run("walk_reach",5,18),subset("walk_reach",through(5)))
+    match("all colors direct",run("walk_reach",5,18,"--direct"),
+          subset("walk_reach",through(5)))
+    match("keys at endpoints",run("walk_reach",5,18,"--keys"),
+          subset("walk_keys",through(5)))
     match("canonical path counts",run("walk_typical",10),subset("walk_typical",through(10)))
     match("column increments",run("walk_columns",10),subset("walk_columns",through(10)))
     match("one further trit",run("walk_majorant",10),subset("walk_majorant",through(10)))

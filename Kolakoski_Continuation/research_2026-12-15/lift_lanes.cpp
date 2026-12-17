@@ -1,9 +1,10 @@
 // Extend an interval of cuts [t,S(t)] to [S(t),S^2(t)].
 // Unlike extend_cuts.cpp the main dictionary can be shallower than the
 // reported height. All intervening levels are streamed in small blocks.
-// lift_lanes H depth source.csv|source.bin out1.bin [out2.bin ...]
+// lift_lanes [--compact] H depth source.csv|source.bin out1.bin [out2.bin ...]
 #include "stream.hpp"
 #include "two_flips.hpp"
+#include "three_flips.hpp"
 #include <algorithm>
 #include <array>
 #include <cinttypes>
@@ -147,9 +148,9 @@ struct Input {
     }
 };
 
-struct Walker {
+template<class Dict> struct Walker {
     static constexpr int lanes=32;
-    Dictionary tab;
+    Dict tab;
     Input in;
     int h,d;
     std::array<std::vector<u64>,lanes> data;
@@ -212,10 +213,18 @@ struct Walker {
 };
 }
 int main(int argc,char** argv) {
+    const bool compact=argc>1 && std::string(argv[1])=="--compact";
+    if (compact) { --argc; ++argv; }
     if (argc<5) return 2;
     const int h=std::stoi(argv[1]),d=std::stoi(argv[2]);
     if (h>31 || h<4 || d>h || d<h-3) return 2;
     Cuts marks=load(argv[3],h);
-    Walker walker(h,d,marks.front().t);
-    for (int j=4;j<argc;++j) walker.pass(marks,argv[j]);
+    if (compact) {
+        if (d<10) return 2;
+        Walker<TripleDictionary> walker(h,d,marks.front().t);
+        for (int j=4;j<argc;++j) walker.pass(marks,argv[j]);
+    } else {
+        Walker<Dictionary> walker(h,d,marks.front().t);
+        for (int j=4;j<argc;++j) walker.pass(marks,argv[j]);
+    }
 }

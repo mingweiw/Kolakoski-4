@@ -34,7 +34,7 @@ Use the [height-31 lifting rule](long_index.md). Each cut gives a driver positio
 | 3 | 369,466,877,997 | 106,268,477,438,019,581 |
 | 4 | 554,200,289,000 | 159,402,716,181,288,305 |
 
-Each pass has 1,113,606 cuts. The [batched expansion](lift_lanes.cpp) computes the increments from one cut to the next with a dictionary at depth 29, checking phase agreement at every join. The prefix queries use the resulting packed directory via [the reader](word_index.cpp). As a control the same computation at \(2\cdot3^{33}\) reproduced the earlier excess of \(15\,085\,592\) in \(W\).
+Each pass has 1,113,606 cuts. The [batched expansion](lift_lanes.cpp) computes the increments from one cut to the next with a dictionary at depth 29, checking phase agreement at every join. The prefix queries use the [four-pass directory](data/word_index_four.bin) via [the reader](word_index.cpp). The [offline explorer](reading/explorer.html) can perform the same queries locally. As a control the same computation at \(2\cdot3^{33}\) reproduced the earlier excess of \(15\,085\,592\) in \(W\).
 
 ## 2. Checking the prefixes without the packed directory
 
