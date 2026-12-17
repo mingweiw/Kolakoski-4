@@ -1950,6 +1950,56 @@ Each row weights all pairs of a retained site and a height equally. Longer tiles
 In an abstract uniform slot, two disjoint parts of a ternary address give the length of the smaller tile and the number of such tiles in its parent. Independence bounds the cost of using an observed mean. A separate subdivision handles very long parents. Under a tight \(M/N\), failure of half-density would force \(Y\) to diverge at almost every height on a positive share of sites along a subsequence. The asymptotic observations are open.
 \source{See \file{relative_lengths.md}, \file{data/relative_lengths.csv} and \file{verify_relative_lengths.py}.}
 
+\sheet{Density}{Fair digits and uneven site weights}{cutwalk}
+From an index \(i\ge1\) toss a fair coin to move to \(S(i)-1\) or \(S(i)\). These are the last site of one run and the first of the next. Their digits differ. At every step we therefore see a fresh fair digit. The parities of the successive visited sites also form a sequence of independent fair bits.
+
+Start at 1. After \(n\) steps the \(2^n\) possible paths reach every site from 1 to \(S^n(1)\). How evenly do they sample this interval?
+
+\focus{A LIMIT FOR THE SAMPLING ERROR}{Write \(p_n\) for the endpoint law and \(u_n\) for the uniform law on that interval. The total variation distance tends to one, with
+\[
+      1-\|p_n-u_n\|_{\rm TV}\ \le\ C (1480/1483)^{n/13}.
+\]
+The same estimate holds from any finite starting distribution, with \(u_n\) uniform on the union of the reachable sites.}
+
+\sub{Sites reached by more paths than average}
+At each step keep the sites of above-average multiplicity. The green curve gives the fraction of all paths arriving there, the red curve their fraction of all reachable sites. The vertical gap is the total variation distance.
+\WalkChart
+
+At step 42, \(9\,750\,479\) of \(48\,864\,152\) sites account for \(81.90\%\) of all paths. The largest multiplicity is \(90\,934\,196\). Exactly 15 sites have just one path.
+
+\sub{The two growth rates}
+From a single site the reachable interval grows at least as fast as \(c\,1.483^n\). Merging paths makes the probability concentrate on much smaller sets. An integer calculation on thirteen steps and an inequality for overlapping time intervals give
+\(
+  \sum_i p_n(i)^{12/13}\le C\,1.480^{n/13}.
+\)
+This rules out transferring balance by closeness of the sampling laws. They might still agree asymptotically on the digit alone.
+\source{See \file{cut_walk.md}, \file{data/cut_walk.csv} and \file{verify_cut_walk.py}.}
+
+\sheet{Density}{Can the digits reveal the walk?}{tellwalk}
+Suppose you are handed a string beginning at an unknown site of \(W\). Was the site chosen uniformly from a long interval, or was it reached by the fair walk? You know neither the starting site of the walk nor any digits to the left of the mark.
+
+Already the first two digits agree with probability \(1/4\) after at least two steps. That requires a move to the first site of a double run. In any sufficiently long interval the corresponding fraction exceeds \(0.32\).
+
+\focus{A FORWARD TEST}{For each height \(h\) there is a test using at most \(2^{h+1}-1\) digits. It passes with probability tending to one at the endpoint of any walk of at least \(h\) fair steps. At uniform sites the probability tends to zero if the interval length is at least \(2^h\). Both errors decrease exponentially in \(h\). The estimates are uniform over starting laws and intervals.}
+
+\sub{Reconstructing the possible routes}
+Read far enough to retain a digit after \(h\) trimmed derivatives. The first retained run at each step gives the rightmost possible parent. Every other route stays within two sites to its left. Try each possible pair of preceding top letters. Starting with three unit weights, propagate them along the recorded route and its two neighbors. Keep the largest terminal weight at the given site and compare with the threshold \(\lceil(2000/1481)^h\rceil\).
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+ \(h\)&\hd{Threshold}&\hd{Sites}&\hd{Sites passing}&\hd{Paths passing}&\hd{Peak paths}\\
+\midrule
+\WalkRows
+\bottomrule
+\end{tabular}
+\end{center}
+The comparison here uses all reachable sites and all paths from 1. The last column is the greatest number of paths to any one site from that particular start.
+
+\sub{A sharp bound}
+For any fixed start and endpoint, there are at most \(F_{h+1}\) routes, where \(F_1=F_2=1\) are the first two Fibonacci numbers. The test score counts several possible starts and is at most \(2F_{h+1}\) for \(h\ge1\). Both bounds can be attained if one may choose the colors at successive integrations. The proof uses three classes of triples of letters.
+\source{See \file{walk_words.md}, \file{data/walk_words.csv} and \file{verify_walk_words.py}.}
+
 \sheet{Density}{An estimate inside one tile}{tpools}
 There is also a finite bound using ordinary tiles with no length cap. Mark a physical site in the first \(D_N\) digits of \(W\). Take \(M\) to be the number of complete copies of its \(N\)-tile type. Undo the last \(k\) integrations. Among the resulting letters let \(p(v)\) be the fraction generating the type \(v\) at depth \(k\). Write \(L_i(v)\) for its length after just \(i\) integrations.
 \[

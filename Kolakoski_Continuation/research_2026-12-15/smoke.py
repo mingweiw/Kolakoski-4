@@ -490,6 +490,11 @@ def test(bin_dir, tmp, avx):
     match("raw_pairs", run("raw_pairs", 10), subset("raw_pairs", through(10)))
     match("maximal", run("raw_pairs", 10, 1, "--maximal"), subset("maximal", through(10)))
     match("nested", run("nested", "all10"), subset("nested", only(10)))
+    match("two sides of run boundaries",run("cut_walk",24,"--replay"),subset("cut_walk",through(24)))
+    match("forward reading of the walk",run("walk_words",24),subset("walk_words",through(24)))
+    match("all forward codes",run("walk_words",9,"--all"),subset("walk_all",through(9)))
+    match("parity lists of the walk",run("walk_phases",12),
+          subset("walk_phases",lambda m,h,n,*r:int(h)+int(n)<=12))
     match("relative tile lengths",run("relative_lengths",13),subset("relative_lengths",through(13)))
     match("shifted tile lengths",run("relative_lengths",13,"--shifted"),subset("relative_shifted",through(13)))
     match("paired", run("paired", "all10", "p10."), subset("paired", only(10)))

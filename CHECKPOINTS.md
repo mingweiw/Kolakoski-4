@@ -2,6 +2,34 @@
 
 The [source journal](Kolakoski_Continuation/README.md) is the extracted 14 December archive. The [continuation](Kolakoski_Continuation/research_2026-12-15/README.md) contains the research since then. Proofs are offered for review. The ordinary half-density conjecture for the classical sequence is still open. Times below are UTC. The [claims table](Kolakoski_Continuation/research_2026-12-15/claims.tsv) distinguishes proposed theorems, conditional tests and finite results. Use the Markdown sources for updates between PDF editions.
 
+## 17 December 2026, 21:15
+
+The [previous checkpoint](https://github.com/mingweiw/Kolakoski-4/commit/54d23623120e1f8bb2e71ee2442e08ba53fbcb9b) was verified on the public branch `research/continuation-2026-12` using Git and the GitHub reference. The ordinary half-density question remains open. The proofs below are proposed for review.
+
+**Fair digits along a walk and the bias of its endpoint**
+
+* Starting at any positive site in W, toss a fair coin to choose the first site of the indicated run or the last site of the preceding run. This gives independent fair digits. The [first paper](Kolakoski_Continuation/research_2026-12-15/cut_walk.md) proves that the endpoint law has total variation distance tending to one exponentially fast from uniform sampling on the reachable sites, even with arbitrary finite starting distributions. In a different direction, conditioning on the endpoint usually makes the most recent steps independent of the choice of prior. A uniformly positive fraction of the paths force passage through a common earlier site.
+* At step 42 from 1, the [census](Kolakoski_Continuation/research_2026-12-15/data/cut_walk.csv) covers all 4,398,046,511,104 paths and 48,864,152 sites. The 9,750,479 sites with more paths than average receive 81.9013% of all paths. The [integer checks](Kolakoski_Continuation/research_2026-12-15/verify_cut_walk.py) include the four local inequalities in the proof. A separate replay recovered every weight from incoming edges.
+* The [second paper](Kolakoski_Continuation/research_2026-12-15/walk_words.md) gives a test on just the digits starting at the endpoint. Its error tends to zero for both a walk and a long horizontal interval, with no relation needed between the growing observation length, walk time and interval length. Any limit law of the forward ray at a walk endpoint is singular to every shift-invariant law on smooth rows. The number of paths between two given indices in h steps is bounded by Fibonacci number h+1. This is sharp with free choices of integration colors.
+* At height 42 the [forward test](Kolakoski_Continuation/research_2026-12-15/data/walk_words.csv) passes on 20.43% of reachable sites and 78.13% of paths. The [full-language enumeration](Kolakoski_Continuation/research_2026-12-15/data/walk_all.csv) includes 258,280,326 shortest strings at height 17. A [literal reader](Kolakoski_Continuation/research_2026-12-15/verify_walk_words.py) verified all 59,048 strings through height nine against propagation on entire tiles and checked 840 cases of the Fibonacci induction.
+* The [phase experiment](Kolakoski_Continuation/research_2026-12-15/data/walk_phases.csv) uses every input list through 25 bits, including lists whose realization in W is unknown. At step 23 the absolute deviation of the probability of even S(i) at the endpoint i from one half is at most 377804 / 16777216. The [checker](Kolakoski_Continuation/research_2026-12-15/verify_walk_phases.py) used literal integrations through input length 13 and compared 5,184 sums with walks from the first 64 positive sites. See the [guide](Kolakoski_Continuation/research_2026-12-15/REPRODUCE.md) for encoding and commands.
+* The [shifted cuts](Kolakoski_Continuation/research_2026-12-15/data/relative_shifted.csv) now have 377 rows through N = 27, including all earlier rows unchanged. At the last depth there are 15,251,194,943,787 retained sites. The mean and peak ratios to the observed tile mean, sampling a retained site and a height, were 1.165752 and 1.801247. The uncapped match count on the entire sample averaged 2.000065 with maximum 11.
+* The [walk papers](Kolakoski_Continuation/research_2026-12-15/reading/walk.pdf) have ten pages. The [illustrated report](Kolakoski_Continuation/research_2026-12-15/reading/report.pdf) has 72 and the [collected notes](Kolakoski_Continuation/research_2026-12-15/reading/notes.pdf) have 1,158. The index check verified 364 notes in 13 parts and 3,570 local links.
+
+**Investigations in progress**
+
+All earlier lines remain open. The computations below are preserved separately from the completed tables.
+
+| Subject | Status and next checks |
+|---|---|
+| Walk | Study the limiting law of parity lists along a fair walk. The measured decay is finite. Compare the resulting averaging operator with the phase graphs and look for a transfer to ordinary sampling of a single digit. |
+| Density | Continue the single global count test, intermediate tile lengths, long parents, localization at two heights and the ordinary word frequency problem. The walk results rule out one direct comparison of measures. They do not settle the mean digit. |
+| Tile measurements | The ordinary depth-28 replay matched the prior table through 27. Both conventions are now running through 28. Preserve the ordinary substring tests, stopped blocks, joint stopping counts, rectangles through 22, parity replay and depth-33 moments. |
+| Aligned addresses | The [depth-33 table](Kolakoski_Continuation/research_2026-12-15/data/aligned_jobs33.csv) is verified through job 420521 and covers 8,917,645,504,549,536 sites. Jobs 420522 through 428713 are in progress. Continue with `--after-even` up to job 524288 exclusive. |
+| Factors and coverage | Continue `35 38 --forward`, compare earlier rows and reverse traversal, and verify first witnesses. Both coverage passes and the lifted index are still running. |
+| Returns | Continue the unrestricted height-24 four-return search, triple replay and spacing calculations to lag 8,192. |
+| Full language | Continue paired changes through one million, both length trees through generation 32, endpoint laws, and the extended replay of the earlier archive. |
+
 ## 17 December 2026, 20:34
 
 [Previous checkpoint](https://github.com/mingweiw/Kolakoski-4/commit/b1bf8f150f3f2498c31e14aa09e10f6f7555fcd1) verified through Git and GitHub on `research/continuation-2026-12`. The ordinary half-density problem remains open. The new arguments are proposed for review.

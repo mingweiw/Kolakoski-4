@@ -1125,12 +1125,55 @@ The default build checks a 16-bit count on each addition during the first nine l
 Use the [shifted cut table](data/relative_shifted.csv) for full stopping words in §5 of the same proof. Run
 
 ~~~sh
-"$B/relative_lengths" 25 --shifted >out/relative_shifted.csv
+"$B/relative_lengths" 27 --shifted >out/relative_shifted.csv
 python3 -B "$S/verify_shifted_cuts.py" --extended --data out/relative_shifted.csv
 cmp out/relative_shifted.csv "$S/data/relative_shifted.csv"
 ~~~
 
 The two tables have the same columns. Here the retained part starts at site 1. The leading omitted site and the final partial tile are excluded from all length counts. At a first child the shifted convention reverses the emitted digit. This also changes the initial steps used to look up lengths at lower heights. All entering colors at the first shift are 1 because every iterate of the shifted cut map fixes 1. The checker compares the top count and the omitted tail with [the stopping census](data/stopping_counts.csv). It also rebuilds the lengths and key frequencies at all lower heights directly for small depths. The output gives the depth, sites, top tile count, mean uncapped match count, mean and peak of length divided by (3/2)^h, mean and peak of length divided by its observed mean, and peak uncapped match count. The match counts include every starting site.
+
+## A walk through run boundaries
+
+Starting at site 1 in the row after the initial 1 is deleted, visit either side of the boundary before the run indicated by the current site. The [article](cut_walk.md) proves exponential separation from uniform sampling and a separate estimate for the conditional past. To regenerate [the census](data/cut_walk.csv), including an independent test of all incoming weights, run
+
+~~~sh
+"$B/cut_walk" 42 --replay >out/cut_walk.csv
+cmp out/cut_walk.csv "$S/data/cut_walk.csv"
+python3 -B "$S/verify_cut_walk.py" --extended --data out/cut_walk.csv
+~~~
+
+Keep assertions enabled. The two C++ passes together need about 1.2 GB of memory at peak. Omit `--replay` for just the forward pass. Use 20 for a short example and compare the first 22 lines including the header. The Python verifier uses integer arithmetic for all four parts of the proof. It enumerates gap histories to bound the sum of powers, a conditional entropy and the number of paths forcing passage through a common site. It separately generates all twelve integrations of mixed triples for the growth estimate. In extended mode it also reconstructs the census through step 30 by direct prefix sums and enumerates digit and parity histories through step 15 from four initial sites.
+
+### Detecting the walk from forward words
+
+The [second article](walk_words.md) gives a decision rule on a forward string independent of the index. Check the [classical run](data/walk_words.csv) and the [full list of labels](data/walk_all.csv) as follows.
+
+~~~sh
+"$B/walk_words" 42 >out/walk_words.csv
+"$B/walk_words" 17 --all >out/walk_all.csv
+cmp out/walk_words.csv "$S/data/walk_words.csv"
+cmp out/walk_all.csv "$S/data/walk_all.csv"
+python3 -B "$S/verify_walk_words.py" --extended --data out
+python3 -B "$S/verify_walk_words.py" --height 2 --word 2211
+~~~
+
+The last line should give score 1 and a negative decision. For other inputs give a height and a sufficiently long prefix of a smooth ray. A sample of length 2^(h+1)−1 always suffices. This option assumes the input is smooth. The verifier also checks the sharp bound, first by local inequalities and then by constructing paths.
+
+In both tables the first six columns give height, threshold, number of offsets, peak score, sum of scores, and number meeting or exceeding the threshold. The first run covers the first three positive shifted tiles. Its last seven columns refer only to the sites reachable from 1. They count sites, sites passing the test, paths, paths passing the test, maximum path multiplicity, sites whose multiplicity itself reaches the threshold, and paths to those sites. The second run counts each shortest string once. For smaller checks use heights 12 and 9 respectively.
+
+### Parity lists along the walk
+
+This [finite experiment](data/walk_phases.csv) concerns information that may survive in lists of successive parities. For each positive site $i$ take the colors at $i,S(i),S^2(i),\ldots$, writing 1 for odd and 2 for even. Encode a color $c$ by the bit $c-1$, first color in the low bit. If the list starts with $c$ and has suffix $v$, the two choices send it to $v$ or $g_{3-c}^{-1}(v)$, where $g_d$ is the [phase permutation](phase_gap.md) for input $d$. The latter step undoes the last digit of the preceding run.
+
+For each mask from 1 through 7, multiply the signs $(-1)^{c-1}$ selected by the set bits. The bit length of the mask is $h$. At step $n$ sum that product over the $2^n$ paths. The sum depends on the first $h+n$ input bits. In each row the maximum is the largest absolute sum over **all** of the $2^{h+n}$ lists, whether realized at a classical site or not. The first attaining index, signed sum there and sum of squares over all lists are recorded as well. Divide the maximum by $2^n$ for a mean sign or by $2^{n+1}$ for the deviation of a sign probability from one half. Decay as $n$ grows is under investigation.
+
+~~~sh
+"$B/walk_phases" 25 >out/walk_phases.csv
+cmp out/walk_phases.csv "$S/data/walk_phases.csv"
+python3 -B "$S/verify_walk_phases.py" --extended --data out/walk_phases.csv
+~~~
+
+Each new entry is the old entry at the suffix plus the old entry after the inverse permutation. If the old list of values has squared sum $T$, the new squared sum is $8T$ minus the sum of squared differences over both permutations. The program checks this identity at each step. The checker builds the forward permutations by literal integration through input length 13 and compares signed expectations with direct walks from the first 64 positive sites. For a small run use 12 instead of 25 and compare the rows with $h+n\le12$.
 
 ## Two counts for whole distributions
 
@@ -1228,6 +1271,7 @@ Use the same typesetting tools for the short editions and the collected notes.
 python3 -B "$S/reading/make_periods.py" --work "$R/periods"
 python3 -B "$S/reading/make_count.py" --work "$R/count"
 python3 -B "$S/reading/make_blocks.py" --work "$R/blocks"
+python3 -B "$S/reading/make_walk.py" --work "$R/walk"
 python3 -B "$S/reading/make_plain.py" --work "$R/plain"
 python3 -B "$S/reading/make_cover.py" --work "$R/cover"
 python3 -B "$S/reading/make_changes.py" --work "$R/changes"

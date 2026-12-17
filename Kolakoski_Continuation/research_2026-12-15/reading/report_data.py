@@ -28,7 +28,48 @@ def number(out, name, value):
     tex(out,name,fmt(value))
 
 
+def walk_chart():
+    rows=[{k:int(v) for k,v in r.items()} for r in table("cut_walk")]
+    assert [r["steps"] for r in rows]==list(range(43))
+    lines=[r"\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\scriptsize]"]
+    paths,sites=[],[]
+    for r in rows[3:]:
+        n,z,m,b=r["steps"],r["overlap_num"],r["sites"],r["paths"]
+        a,c=r["above_mean"],r["above_paths"]
+        assert b==1<<n and z==a*b+(b-c)*m and c*m>a*b
+        x=1.23+(n-3)*.33
+        paths.append(f"({x:.3f},{c/b*4:.4f})")
+        sites.append(f"({x:.3f},{a/m*4:.4f})")
+    for j in range(5):
+        lines.append(r"\draw[Stone!22] (14.10,"+str(j)+")--(1.23,"+str(j)+
+                     r") node[left,text=Stone]{"+str(25*j)+r"\%};")
+    for n in (3,9,15,21,27,33,39,42):
+        x=1.23+(n-3)*.33
+        lines.append(r"\node[below,text=Stone] at ("+f"{x:.3f},0) {{"+str(n)+"};")
+    for coords,c,label in [(paths,"Sea","Paths"),(sites,"Coral","Sites")]:
+        lines.append(r"\draw[line width=1.25pt,line join=round,"+c+"] plot coordinates {"+
+                     " ".join(coords)+"};")
+        lines.append(r"\fill["+c+"] "+coords[-1]+
+                     r" circle (2pt) node[right=3pt] {\bfseries "+label+"};")
+    lines.append(r"\node[below,text=Stone] at (7.665,-.4) {Steps from index one};")
+    lines.append(r"\end{tikzpicture}\end{center}")
+    return "\n".join(lines)
+
+
 def plot(out):
+    tex(out,"WalkChart",walk_chart())
+    walk=[]
+    fib = [1,1]
+    for _ in range(41):
+        fib.append(sum(fib[-2:]))
+    for r in table("walk_words"):
+        h,z,_,peak,_,_,u,k,b,c,p,t,q=map(int,r.values())
+        assert p<=fib[h] and peak<=2*fib[h]
+        assert 0<=t<=k<=u and t*z<=q<=c<=b==2**h
+        if h in (4,8,12,18,24,30,36,42):
+            walk.append(" & ".join((str(h),fmt(z),fmt(u),f"{100*k/u:.2f}"+r"\%",
+                                    f"{100*c/b:.2f}"+r"\%",fmt(p)))+r"\\")
+    tex(out,"WalkRows","\n".join(walk))
     bandrows=[]
     bands=list(table("band_counts"))
     for row in bands:
