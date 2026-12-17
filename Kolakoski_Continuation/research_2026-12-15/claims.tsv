@@ -7,6 +7,10 @@ part	source	status	result_or_question	finite_checks
 1	two_samples.md	criterion	Tightness of an ordinary tile multiplicity and a local collision score would imply canonical frequencies in total variation for growing word lengths.	verify_two_samples.py
 1	tile_tails.md	criterion	The same observed means give a fifth-root error estimate. Higher moment hypotheses improve this to a fourth root.	verify_two_samples.py
 1	two_blocks.md	criterion	Two capped forward string counts would suffice for all word lengths growing more slowly than every positive power of the prefix size.	verify_block_stops.py
+1	marked_letter.md	criterion	Choosing the local height uniformly across a band and allowing both counts to grow gives a sufficient test for total variation at longer word lengths.	verify_marked_letter.py
+1	fixed_letters.md	criterion	Bounds every fixed word frequency using the same two counts at heights N and floor(N/3), allowing both to grow more slowly than N/log N in probability.	verify_marked_letter.py
+1	interval_choice.md	criterion	Each site can minimize its local count over raw substring lengths and comparison intervals in the two-count test for canonical frequencies.	verify_interval_choice.py verify_marked_letter.py
+1	plain_substrings.md	criterion	Ordinary substrings of one length adjusted by a prefix endpoint suffice to test half-density. Gives a second local test for all word frequencies.	verify_plain_blocks.py verify_marked_letter.py
 1	two_measurements.md	finite	Measures both two-count criteria on the classical word, with independent checks on short samples and supporting counts at larger sizes.	verify_two_samples.py verify_block_stops.py
 1	capped_words.md	mixed	Counts matching forward strings at six length caps and compares the distributions with full stopping words.	verify_capped_words.py verify_single_count.py
 1	stopped_discrepancy.md	criterion	Gives a single pair sum equivalent to canonical frequencies and relates its growth to squared errors for all strings at every cutoff.	verify_stopped_pairs.py

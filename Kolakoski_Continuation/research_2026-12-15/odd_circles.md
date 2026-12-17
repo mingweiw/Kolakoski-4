@@ -1,6 +1,6 @@
 # The odd circles and their first disagreement with the classical word
 
-16 December 2026 · Proposed proof and finite calculations
+17 December 2026 · Proposed proof and finite calculations
 
 Write \(I_c\) for reading a list of positive run lengths in alternating colors, starting with \(c\in\{1,2\}\). Put \(I=I_1\). Consider the circles with a marked seam from [the palindrome argument](orbit_palindromes.md#1-a-short-proof-of-the-positive-odd-expansion-conjecture),
 \[
@@ -51,6 +51,7 @@ The fraction \(m_{2j}/n_j\) tends to zero exponentially. For \(j\ge1\), \(w_j\) 
 | 22 | 181,424,193,406,557 | −3,007,569 | 147,322,647 |
 | 23 | 816,408,865,818,153 | 4,272,151 | 331,473,184 |
 | 24 | 3,673,839,902,589,915 | −3,220,291 | 745,810,892 |
+| 25 | 16,532,279,556,824,181 | 14,332,375 | 1,678,069,932 |
 
 The [match table](data/odd_matches.csv) runs independently to \(t=89\). For example the repeated \(w_{44}\) agrees for **8,246,642,749,237,014 digits**, then gives a 2 where \(K\) gives a 1. The table uses (2) and the [word index](word_index.md) to compute the sums. It does not store a circle of that length.
 
@@ -79,5 +80,7 @@ For each seed and each low list of \(d\) colors store the outgoing colors with t
 At depth zero the two stored excess sums are 1 and 0 for seeds 1 and 2. At each further depth a tile is one or two children of the first color. Use the first exit to enter the second, correct the sign as just described and add. The absolute excess sum at depth \(d\) is bounded by \(2^d\) by this recurrence. The per-copy accumulators use 64 bits and the final addition uses a signed 128-bit integer.
 
 The starting lists at depth \(d\) are already known from the preceding calculation. Scan copies independently with the final pair initialized alike, then correct their signs and exits in order. The code checks every boundary between copies. The exit at the halfway point must restore all the low bits and flip the last pair. The second half therefore supplies the remaining starting lists for the next step by that same flip. The vector implementation interleaves 64 copies and uses the same integer arithmetic.
+
+At round 25 the digit sum is 24,798,419,342,402,459. The [vectorized traversal](odd_circles.cpp) with starting round 13 also reproduces every row through 24 from the starting-round-12 traversal, and the latter reproduces all rows through 23 obtained with starting round 11. The independent match table checks the initial agreement of the periodic word with the classical one. Its computation does not use the new digit sum.
 
 [The released counts](data/odd_circles.csv) were compared through \(j=17\) with a separate traversal summing the lengths and digit sums of \(2^j\) individual tiles. The [Python verifier](verify_odd_circles.py) in extended mode also reads the actual circles back to the seed through \(j=10\), checks (1) including the signed sum on these circles, and checks the two competing infinite words literally through \(t=17\). The [reproduction guide](REPRODUCE.md) gives the larger jobs.

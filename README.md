@@ -4,6 +4,7 @@ The classical Kolakoski word begins `122112122...` and gives the lengths of its 
 
 * [Latest results and ongoing investigations](CHECKPOINTS.md)
 * [Illustrated research report](Kolakoski_Continuation/research_2026-12-15/reading/report.pdf)
+* [A half-density test using ordinary substrings](Kolakoski_Continuation/research_2026-12-15/plain_substrings.md) and [exact match counts](Kolakoski_Continuation/research_2026-12-15/data/plain_tests.csv)
 * [Two counts for growing words](Kolakoski_Continuation/research_2026-12-15/reading/blocks.pdf) and [measurements](Kolakoski_Continuation/research_2026-12-15/two_measurements.md)
 * [Counting forward matches](Kolakoski_Continuation/research_2026-12-15/reading/count.pdf) and [stronger density test with nested tiles](Kolakoski_Continuation/research_2026-12-15/persistent_marks.md)
 * [Unequal neighbors](Kolakoski_Continuation/research_2026-12-15/reading/changes.pdf) and [exact change counts](Kolakoski_Continuation/research_2026-12-15/data/bulk_changes.csv) for uniform smooth words

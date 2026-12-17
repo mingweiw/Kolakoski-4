@@ -619,6 +619,13 @@ python3 -B "$S/verify_parity_extrema.py" --raw tiny.csv top32.csv --extended \
   --index "$B/word_index" --depth 23 --all --sums
 ~~~
 
+For the exception at height 24 among the first \(2^{33}\) starts, use the same scan with both heights increased by one. The optional index replay here checks all 644 visits to the highest count. Add `--all` for the rest of the endpoints or `--sums` to follow the peak positions by individual prefix sums. Without any flags the verifier checks all three saved samples against the histograms.
+
+~~~sh
+"$B/parity_extrema" "$S/data/word_index.bin" 33 25 23 >top33.csv
+python3 -B "$S/verify_parity_extrema.py" --next top33.csv --index "$B/word_index" --depth 24
+~~~
+
 The [pair calculation](hamming_data.md) uses the complete transform through height 28 and splits it into pieces at higher levels. The first program needs about `12 * 2^N` bytes at its last height. The two programs give the same result where they overlap. Run the verifier without `--raw` to read the saved sums instead.
 
 ~~~sh
@@ -1059,23 +1066,48 @@ The last check works with Python alone and a copy of the summary table in the da
 
 ## Two counts for whole distributions
 
+The [comparison at two fixed heights](fixed_letters.md) and the [random local height](marked_letter.md) use the same Python check. In extended mode it constructs every slot at depths five through eight, compares both kinds of conditional test and checks projections on overlapping trit strings. The global and local string counts in the fixed version use the same sampling rules as the earlier aligned block calculation.
+
+The [interval optimization](interval_choice.md) allows arbitrary substrings at the lower scale. Its verifier compares every short interval with a search over consecutive occurrences and checks how the varying heights are charged on a common string of trits.
+
 The [ordinary tile test](two_samples.md) takes two inclusive depth arguments. The [aligned block test](two_blocks.md) takes the local depth and the final sample depth. Every run emits a header. The [measurements](two_measurements.md) describe the units and bounds for the integer summaries.
 
 ~~~sh
-"$B/two_samples" 3 26 >out/two_samples.csv
+python3 -B "$S/verify_marked_letter.py" --extended
+python3 -B "$S/verify_interval_choice.py" --extended
+"$B/two_samples" 3 27 >out/two_samples.csv
 cmp out/two_samples.csv "$S/data/two_samples.csv"
 python3 -B "$S/verify_two_samples.py" --path out/two_samples.csv --extended
-for h in $(seq 1 8) ; do
+for h in $(seq 1 9) ; do
     last=$((3*h+2))
-    if [ "$last" -gt 26 ]; then last=26; fi
+    if [ "$last" -gt 27 ]; then last=27; fi
     "$B/block_stops" "$h" "$last" >"out/block-$h.csv"
 done
 {
     head -n1 out/block-1.csv
-    for h in $(seq 1 8) ; do tail -n+2 "out/block-$h.csv"; done
+    for h in $(seq 1 9) ; do tail -n+2 "out/block-$h.csv"; done
 } >out/block_stops.csv
 cmp out/block_stops.csv "$S/data/block_stops.csv"
 python3 -B "$S/verify_block_stops.py" --path out/block_stops.csv --extended
+~~~
+
+## Fixed lengths in aligned blocks
+
+The [ordinary substring test](plain_substrings.md) uses the first scale of the global capped table at depths where no derivative threshold is reached. It also uses the complete ordinary tile and tail fields in the global census. To rebuild the local histograms and verify the paired table, run
+
+~~~sh
+for h in $(seq 1 7) ; do
+    last=$((3*h+2))
+    if [ "$last" -gt 22 ]; then last=22; fi
+    "$B/plain_blocks" "$h" "$last" 1 >"out/plain-$h.csv"
+done
+{
+    head -n1 out/plain-1.csv
+    for h in $(seq 1 7) ; do tail -n+2 "out/plain-$h.csv"; done
+} >out/plain_blocks.csv
+cmp out/plain_blocks.csv "$S/data/plain_blocks.csv"
+python3 -B "$S/verify_plain_blocks.py" --path out/plain_blocks.csv --extended
+python3 -B "$S/verify_marked_letter.py" --ordinary --extended
 ~~~
 
 ## A single pair sum at all block sizes

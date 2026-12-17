@@ -459,6 +459,13 @@ def measurements(out):
         a.append([str(n),str(k),f"{g/d:.6f}",f"{r/(d*10**9):.6f}",f"{c/(d*k*10**9):.6f}",
                   f"{f/(d*k*10**9):.6f}",f"{t/(k*10**9):.0f}"])
     lines("TwoTileRows",a[-6:])
+    a=[]
+    for v in table("plain_tests"):
+        n,h,l,d,b,L,m,p,u,s,z=map(int,v.values())
+        assert (d+b-1)//b>=l
+        a.append([str(n),fmt(b),fmt(l),str(L),f"{p/d:.6f}",f"{s/d:.6f}",str(u),str(z)])
+    lines("PlainRows",a[-6:])
+    number(out,"PlainStarts",d)
 
 
 def main():

@@ -59,14 +59,14 @@ def literal():
     return sorted(out,key=lambda r:(r[1],-r[2],r[3]))
 
 
-def inspect(visits):
+def inspect(visits,tasks=TASKS):
     records=defaultdict(list)
     for n,h,f,i,d in visits:
         assert 0<=i<2**n and 0<=f<2**h and d in (1,2) and i%2==f%2
         row=records[n,h,f]
         assert not row or row[-1][0]<i
         row.append((i,d))
-    hs={(n,j) for n,l,h in TASKS for j in range(l,h+1)}
+    hs={(n,j) for n,l,h in tasks for j in range(l,h+1)}
     assert {(n,j) for n,j,f in records}==hs
     bins=defaultdict(Counter)
     with gzip.open(DATA/HFILE,"rt") as f:
@@ -86,11 +86,16 @@ def inspect(visits):
                 assert len(matches)==c[v], (n,h,d,v,len(matches),c[v])
                 picked.update(matches)
     assert picked==set(records)
-    assert min(bins[32,23,0])==391 and max(bins[32,23,0])==643
-    assert bins[32,23,0][643]==1 and sum(v for t,v in bins[32,23,0].items() if t>640)==1
-    f,=(k[2] for k,v in records.items() if k[:2]==(32,23) and len(v)==643)
-    print("Only list beyond 640 at height 23:",f,format(f,"023b")[::-1],flush=True)
-    return records,(32,23,f)
+    n=tasks[-1][0]
+    h=n-9
+    lo,hi,label={32:(391,643,1602864),33:(390,644,6744462)}[n]
+    counts=bins[n,h,0]
+    assert min(counts)==lo and max(counts)==hi
+    assert sum(v for t,v in counts.items() if t>640)==1
+    f,=(k[2] for k,v in records.items() if k[:2]==(n,h) and len(v)==hi)
+    assert f==label
+    print("Only list beyond 640 at height",h,":",f,format(f,f"0{h}b")[::-1],flush=True)
+    return records,(n,h,f)
 
 
 def summary(records):
@@ -126,36 +131,50 @@ def check_index(records,target,program,depth,others,sums):
     print("All checked images, digits and requested sums agree.")
 
 
+def verify(rows,new,a):
+    tasks=[(33,23,25)] if new else TASKS
+    suffix="33" if new else ""
+    records,top=inspect(rows,tasks)
+    if new:
+        halves=Counter((i>>32,d) for i,d in records[top])
+        assert halves=={(0,1):145,(0,2):166,(1,1):173,(1,2):160}
+        assert top[2]%(1<<23)!=1602864
+    result=list(summary(records))
+    peak=next(r for r in result if r[:3]==top)
+    print("Peak",peak,flush=True)
+    z=records[top]
+    subset=[(*top,i,d,i-z[r-1][0] if r else 0) for r,(i,d) in enumerate(z)]
+    compare(a.out/("parity_extrema"+suffix+".csv"),HEADER,rows,a.write)
+    compare(a.out/("parity_summary"+suffix+".csv"),SUMMARY,result,a.write)
+    compare(a.out/f"parity_{len(z)}.csv",TARGET,subset,a.write)
+    print("Checked",len(rows),"site records in",len(records),"lists.",flush=True)
+    if a.index:
+        check_index(records,top,a.index,a.depth,a.all,a.sums)
+
+
 def main():
     p=ArgumentParser(description=__doc__)
     p.add_argument("--raw",type=Path,nargs=2,metavar=("TINY","FULL"))
+    p.add_argument("--next",type=Path,help="raw data from the scan of 2^33 positions")
     p.add_argument("--out",type=Path,default=DATA)
     p.add_argument("--write",action="store_true")
     p.add_argument("--extended",action="store_true")
     p.add_argument("--index",type=Path)
     p.add_argument("--depth",type=int,default=22)
     p.add_argument("--all",action="store_true",help="check all listed visits over the larger prefix")
-    p.add_argument("--sums",action="store_true",help="also follow the 643 chains one sum at a time")
+    p.add_argument("--sums",action="store_true",help="also follow each peak visit one sum at a time")
     a=p.parse_args()
-    assert not a.write or a.raw
+    assert not a.write or a.raw or a.next
     assert a.index or not (a.all or a.sums)
-    dest=a.out/"parity_extrema.csv"
-    rows=([z for f in a.raw for z in read(f)] if a.raw else list(read(dest)))
-    if a.extended:
-        assert [r for r in rows if r[0]==17]==literal()
-        print("All small endpoint visits agree with direct run sums.",flush=True)
-    records,top=inspect(rows)
-    result=list(summary(records))
-    peak=next(r for r in result if r[:3]==top)
-    print("Peak",peak,flush=True)
-    z=records[top]
-    subset=[(*top,i,d,i-z[r-1][0] if r else 0) for r,(i,d) in enumerate(z)]
-    compare(dest,HEADER,rows,a.write)
-    compare(a.out/"parity_summary.csv",SUMMARY,result,a.write)
-    compare(a.out/"parity_643.csv",TARGET,subset,a.write)
-    print("Checked",len(rows),"site records in",len(records),"lists.",flush=True)
-    if a.index:
-        check_index(records,top,a.index,a.depth,a.all,a.sums)
+    if a.raw or not a.next:
+        paths=a.raw or [a.out/"parity_extrema.csv"]
+        rows=[z for f in paths for z in read(f)]
+        if a.extended:
+            assert [r for r in rows if r[0]==17]==literal()
+            print("All small endpoint visits agree with direct run sums.",flush=True)
+        verify(rows,False,a)
+    if a.next or not a.raw:
+        verify(list(read(a.next or a.out/"parity_extrema33.csv")),True,a)
 
 
 if __name__=="__main__":

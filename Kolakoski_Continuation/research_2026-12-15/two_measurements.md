@@ -34,8 +34,9 @@ Use the cap \(\lfloor6q^h\rfloor\) at both depths. The following are site means 
 | 24 | 8 | 1.999596 | 1.983658 | 0.634934 | 10 | 10 |
 | 25 | 8 | 2.000024 | 1.983668 | 0.634932 | 10 | 10 |
 | 26 | 8 | 1.999993 | 1.983651 | 0.634936 | 11 | 10 |
+| 27 | 9 | 2.000065 | 1.999579 | 0.632158 | 11 | 13 |
 
-The last row uses 5,083,731,656,658 sites in 387,420,489 blocks. The sum of mean counts there is 3.983644. Although the mean depends on block size, it changes little across the last available samples sharing the same \(k\). Increasing \(k\) changes both the word read and the block size. These rows are highly dependent since they reuse the same word.
+The last row uses 15,251,194,969,974 sites in 387,420,489 blocks. The sum of mean counts there is 3.999644. Although the mean depends on block size, it changes little across the last available samples sharing the same \(k\). Increasing \(k\) changes both the word read and the block size. These rows are highly dependent since they reuse the same word.
 
 The [global counts](data/capped_words.csv) use the [six-cap scan](capped_words.md). The [local histograms](data/block_stops.csv) were obtained separately. At every local depth used here even the longest possible uncapped string fits the cap, as checked by enumerating all shifted types with their guards. There is thus one string per shifted slot. With \(s_j\) denoting the number of **sites** of multiplicity \(j\), the distinct count and ordered pair count are precisely
 \[
@@ -81,6 +82,7 @@ The proof uses \(C\log R\). For measurement we use the upper bound \(F'=C(R-1)\)
 | 24 | 8 | 1.999542 | 1.762611 | 1.214519 | 0.926178 | 511 |
 | 25 | 8 | 2.000066 | 1.508821 | 1.214522 | 0.617963 | 511 |
 | 26 | 8 | 2.000006 | 1.339382 | 1.214524 | 0.412184 | 511 |
+| 27 | 9 | 2.000109 | 1.690695 | 1.222084 | 0.844079 | 1023 |
 
 The maximum can be large even when the mean is small. A driver with just one letter yields \(R=2^{k+1}\), \(C=1\). Keeping a one-letter word for the first \(N-k\) steps is possible by choosing the seed and intermediate orientations appropriately. The complete enumeration, including rare types, determines each reported peak. The proof concerns sampling by site, so a maximum over types would be a substantially stronger requirement.
 

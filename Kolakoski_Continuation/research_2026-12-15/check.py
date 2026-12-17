@@ -196,8 +196,10 @@ def run(group, extended):
         plain["counts"].append(test + (" --extended" if extended else ""))
     plain["counts"].append("verify_joint_stops.py" + (" --extended" if extended else ""))
     for test in ("verify_stopping_counts.py", "verify_capped_words.py", "verify_stopped_pairs.py",
-                 "verify_two_samples.py", "verify_block_stops.py"):
+                 "verify_two_samples.py", "verify_block_stops.py", "verify_marked_letter.py",
+                 "verify_interval_choice.py", "verify_plain_blocks.py"):
         plain["counts"].append(test + (" --extended" if extended else ""))
+    plain["counts"].append("verify_marked_letter.py --ordinary" + (" --extended" if extended else ""))
     plain["counts"].append("verify_single_count.py" + (" --through 8" if extended else ""))
     plain["counts"].append("verify_persistent.py" + (" --through 9 --overlap 6" if extended else ""))
     for test in ("verify_squares.py", "interval_bounds.py", "verify_period_lengths.py",

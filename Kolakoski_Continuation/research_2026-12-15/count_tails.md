@@ -155,3 +155,21 @@ The [complete list](data/parity_643.csv) includes the gaps since the preceding v
 | Twos | 175 | 7,060,846 and 7,971,765 | 346 | 7,728,971 |
 
 A [separate traversal](parity_extrema.cpp) scans the entire prefix for the labels attaining both endpoints in all three experiments. It projects the top lists onto shorter ones, retaining ties. On the second pass it saves the positions of each chosen label. Each of the 32 pieces starts with an indexed value and the algorithm checks every join along with the initial value. Thus even if the proposed initial lists were wrong, the boundary conditions would detect that. The [summary](data/parity_summary.csv) and [positions](data/parity_extrema.csv) include heights 22 through 24 and a smaller test at \(2^{17}\) starts, with 14,711 position records across 38 lists. The [verifier](verify_parity_extrema.py) checks all the endpoint multiplicities against the independent histogram. It also has options to replay individual positions and the 23 successive sums for each of the 643 visits.
+
+## 9. Locating the count of 644
+
+At \(2^{33}\) starts, the unique exception to the same upper test at height 24 has label 6,744,462. Its 24 parities in order from \(i\) through \(S^{23}(i)\) are
+\[
+                     011100011001011101100110 .
+\]
+Dropping the last bit gives label 6,744,462 at height 23, since that bit was zero. The earlier exception at \(2^{32}\) had a different label. This new one has 311 visits in the first half and 333 in the second half, so the excess of four over the cutoff 640 combines a deficit of nine and a surplus of thirteen relative to 320. The first half has 145 ones and 166 twos among the visits. The second half has 173 ones and 160 twos.
+
+The [644 positions](data/parity_644.csv) start at 14,879,460 and end at 8,571,428,544. The shortest gap is 95,750 from 3,734,209,416 to 3,734,305,166. The longest is 75,922,032 from 7,395,742,006 to 7,471,664,038.
+
+| Observation at height 24 | Least count | Label | Greatest count | Label |
+|---|---:|---:|---:|---:|
+| All positions | 390 | 4,426,699 | 644 | 6,744,462 |
+| Ones | 174 | 9,509,124 | 352 | 895,167 |
+| Twos | 175 | 13,176,454 | 346 | 315,950 |
+
+The new [extrema](data/parity_summary33.csv) cover heights 23, 24 and 25, including ties. There are 11,050 [recorded visits](data/parity_extrema33.csv) in 19 lists. The endpoint multiplicities match the independent histograms at all three heights. Each list specifies the entire parity vector, with no restriction on the starting digit when collecting visits.

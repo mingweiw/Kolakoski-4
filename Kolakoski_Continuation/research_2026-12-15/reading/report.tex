@@ -1808,6 +1808,61 @@ The last row covers \(\TwoStarts\) sites. The counts reuse the same letters from
 The global test bounds how much a physical prefix can concentrate on rare slots. The cap also bounds the probability that a fair tile is unusually short. One large tile can meet many small blocks, but its length divided by \(D_k\) controls how many. Within each block, repeated copies of a smaller tile repeat all its forward strings at their matching offsets. This transfers the local test to counts within the larger tile.
 \source{See \file{two_blocks.md}, \file{two_measurements.md} and \file{verify_block_stops.py}.}
 
+\sheet{Density}{How large can the counts be?}{markcompare}
+Keep the two forward counts of the preceding page. Denote the global count by \(M\), the local one by \(J\). Both include the chosen start. Write \(A,B\ge1\) for cutoffs which may increase with \(N\).
+
+\focus{TWO FIXED HEIGHTS}{If
+\[
+ \Pr\{M>B\text{ or }J>A\}\to0,\qquad
+      B(1+\log B+\log A)=o(N),
+\]
+then every fixed word has its canonical frequency. In particular, growth of both counts more slowly than \(N/\log(N+1)\) in probability suffices. The global string can even be uncapped.}
+
+\sub{Following a particular letter}
+Choose a large tile and undo \(k\) integrations. Each resulting letter gives a small tile, with a type recording the letter and the \(k\) entering colors. Count the types and divide by the number of letters. At a uniform output site this distribution is weighted by tile length. A single long tile can matter much more than its count suggests.
+
+To test words at resolution \(m\), keep the earlier bits of a type and compare the last \(m+1\) bits with fair bits. Weight the outputs by length. The fair law assigns equal probabilities to all depth-\(m\) types with one marked offset. To make the same comparison at several resolutions, group by the earlier bits and by the position of the chosen ancestor in their image. These partitions refine one another. For each target type, stop in the first group where its probability passes the test.
+
+How many tests can fail? Along a path compare disjoint blocks of bits. Each poor comparison reduces the sum of the square roots of the products of the actual and fair probabilities. Multiplying these estimates makes many failures rare. At earlier rows of the tile we can test the same selected letter. Reading one common string of trits makes the failures at different heights count against the same bound.
+
+\sub{Choosing the local height at random}
+Choose a uniform integer height between \(\lceil N/6\rceil\) and \(\lfloor N/3\rfloor\), and count in blocks of the corresponding size. For resolution \(m\) the rate condition above becomes
+\[
+            B(m+1)(1+\log B+\log A)=o(N).
+\]
+This gives total variation convergence for all lengths \(o((3/2)^m)\). For example, if both counts divided by \(\sqrt N\) were tight, this would cover \(\log(\ell+1)=o(\sqrt N/\log N)\). Only this last version averages over local heights. All these asymptotic tests are open.
+\source{See \file{fixed_letters.md}, \file{marked_letter.md} and \file{verify_marked_letter.py}.}
+
+\sheet{Density}{A test with ordinary substrings}{plaintest}
+Take the first \(D_N=2\cdot3^N\) starts in \(W\). How many digits should we compare? Let \(S(t)\) be the sum of the first \(t\) digits. Starting with \(D_N\), replace the current number \(u\) by the first \(t\) with \(S(t)\ge u\). Repeat this operation \(N\) times in total. Call the result \(T_N\). Use
+\[
+    l=\min\big(\lfloor (3/2)^N\rfloor,\lceil D_N/T_N\rceil\big).
+\]
+
+\focus{ONE COUNT FOR DIGITS}{Choose a uniform start and count all starts with the same next \(l\) digits, including the chosen start. Call the count \(G\). A sufficient condition for ordinary half-density is that for every \(\epsilon>0\) there exists a constant \(B\) with
+\[
+              \Pr(G>B)<\epsilon\qquad\text{for all large }N.
+\]
+A bounded mean would suffice. This is an open condition.}
+
+\sub{A second count for longer words}
+Take \(k=\lfloor N/3\rfloor\). Use the same start, compare just the next \(l_k=\lfloor(3/2)^k\rfloor\) digits and count the matches in its block of \(D_k\) starts. Let \(J\) be this count. Words can extend past the last allowed start. If \(G\) and \(J\) both meet the condition, the whole distribution converges in total variation for words of any length \(n^{o(1)}\) at prefix size \(n\).
+
+\begin{center}\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+\(N\)&\(T_N\)&\(l\)&\(l_k\)&\hd{Mean \(G\)}&\hd{Mean \(J\)}&\hd{Peak \(G\)}&\hd{Peak \(J\)}\\
+\midrule
+\PlainRows
+\bottomrule
+\end{tabular}
+\end{center}
+The last row covers \(\PlainStarts\) starting sites. In all rows the minimum in the length formula takes the first value, possibly tied.
+
+\sub{Why use the endpoint?}
+For a word starting near the right edge of its tile, a marked position in that tile may give too few digits to compare. The endpoint \(T_N\) counts the tiles meeting the sample. The choice of length ensures that after a few more integrations the exposed positions have small total weight. Elsewhere the tile fixes every digit needed for the comparison.
+\source{See \file{plain_substrings.md}, \file{data/plain_tests.csv} and \file{verify_plain_blocks.py}.}
+
 \sheet{Density}{An estimate inside one tile}{tpools}
 There is also a finite bound using ordinary tiles with no length cap. Mark a physical site in the first \(D_N\) digits of \(W\). Take \(M\) to be the number of complete copies of its \(N\)-tile type. Undo the last \(k\) integrations. Among the resulting letters let \(p(v)\) be the fraction generating the type \(v\) at depth \(k\). Write \(L_i(v)\) for its length after just \(i\) integrations.
 \[

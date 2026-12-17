@@ -2,6 +2,35 @@
 
 The [source journal](Kolakoski_Continuation/README.md) is the extracted 14 December archive. The [continuation](Kolakoski_Continuation/research_2026-12-15/README.md) contains the research since then. Proofs are offered for review. The ordinary half-density conjecture for the classical sequence is still open. Times below are UTC. The [claims table](Kolakoski_Continuation/research_2026-12-15/claims.tsv) distinguishes proposed theorems, conditional tests and finite results. Use the Markdown sources for updates between PDF editions.
 
+## 17 December 2026, 17:50
+
+[Previous push](https://github.com/mingweiw/Kolakoski-4/commit/3e1518cd2d2bf0471471af112ec6515f46eaef2c) verified through both Git and GitHub on `research/continuation-2026-12`. The half-density conjecture remains open. All new implications are proposed proofs for review.
+
+**Ordinary digits and word frequencies**
+
+* [One ordinary substring length](Kolakoski_Continuation/research_2026-12-15/plain_substrings.md) suffices for a new conditional test of digit density. Start with twice a power of three. Use repeated inverse prefix sums to choose the length. Tightness of the match count would give half-density. A second count over short aligned blocks would give convergence of whole word distributions at lengths growing more slowly than every positive power of the prefix size. Section 5 replaces the global test by a linear bound on a weighted histogram of match lengths.
+* [Two fixed heights](Kolakoski_Continuation/research_2026-12-15/fixed_letters.md) allow both stopped-string counts to grow more slowly than N/log(N+1) in probability, still giving every fixed frequency. [A random local height](Kolakoski_Continuation/research_2026-12-15/marked_letter.md) improves the available lengths for growing counts. [Local choices](Kolakoski_Continuation/research_2026-12-15/interval_choice.md) allow each site to choose an ordinary substring and its own comparison interval. The proof uses two coverings, first in the physical row and then on trits.
+* [Ordinary counts](Kolakoski_Continuation/research_2026-12-15/data/plain_tests.csv) reach 62,762,119,218 starts. [Both stopped counts and ordinary tile averages](Kolakoski_Continuation/research_2026-12-15/two_measurements.md) reach 15,251,194,969,974 starts. At this last size the mean stopped counts are 2.000065 and 1.999579. These are finite calculations.
+* The conditional comparisons were checked on 18,496 probability trees and 217,485 ancestor comparisons **in each integration convention**. The interval test checks 5,935 covers and 196,605 schedules. The ordinary block checker compares 2,145,084 local starts directly as byte strings on small samples. The stopped block checker compares 115 histograms, including 102 overlaps with a separate pair table.
+
+**Other results**
+
+* [All 644 visits](Kolakoski_Continuation/research_2026-12-15/data/parity_644.csv) to the unique parity list above 640 at 24 bits in the first 2^33 starts. Its label is 6,744,462 with the initial parity at bit zero. There were 311 visits in the first half and 333 in the second. The endpoint check covers 11,050 records in 19 lists at heights 23 to 25.
+* [Odd circles](Kolakoski_Continuation/research_2026-12-15/odd_circles.md) now reach round 25. The round-25 circle has 16,532,279,556,824,181 positions and an excess of 14,332,375 twos. The separate initial agreement with the classical word has length 1,678,069,932.
+* The [illustrated report](Kolakoski_Continuation/research_2026-12-15/reading/report.pdf) has 65 pages. The collected volume has 1,103 pages, 352 indexed papers and 3,417 checked local links. [Reproduction guide](Kolakoski_Continuation/research_2026-12-15/REPRODUCE.md).
+
+**Investigations in progress**
+
+Continue the older open questions as well. The following are working ranges. The saved tables stop at their checked endpoints. For a restart, the commands for each family in the reproduction guide accept the new bounds, with the same lower bounds as the previous published run unless stated below.
+
+| Subject | Work to continue |
+|---|---|
+| Ordinary convergence | Bound the tails at the calibrated length, look for control without any prefix calibration, and try to remove the length quantile from the fixed-height estimate. The asymptotic hypotheses are open. |
+| Counts | Continue the ordinary substring block scans beyond 22, the stopped block scan at local height 9 through 28, the stopped pair rectangles through 22, both parity index replays and the joint stops. Develop a smaller-memory version of the ordinary tile calculation for 28. |
+| Repeats | Continue unrestricted fourth returns at height 24 on spans 1,554 to 2,280, the independent second enumeration of triples and the longer spacing search. |
+| Coverage and circles | Finish both height-32 coverage scans, then check the missing masks, extreme offsets and witnesses independently. Compare the reverse level-30 supplement scan, enumerate the faces at shortest-circle height 25 and continue the lifted index. |
+| Smooth and classical words | Extend the paired changes to one million. Continue the strong and single length histograms, factor scores at 34, the height-33 moments and aligned counts at 32 and 33. |
+
 ## 17 December 2026, 17:04
 
 [Previous push](https://github.com/mingweiw/Kolakoski-4/commit/4552bf699f609371cc7d47e5bba8141b3f9ef2cf) verified through both Git and GitHub. The branch is `research/continuation-2026-12`. The density conjecture remains open.

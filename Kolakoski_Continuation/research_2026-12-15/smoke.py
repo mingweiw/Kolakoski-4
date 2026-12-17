@@ -410,6 +410,8 @@ def test(bin_dir, tmp, avx):
         last=min(13,3*h+2)
         match("aligned forward counts",run("block_stops",h,last),
               subset("block_stops",lambda n,i,*_: int(n)<=last and int(i)==h))
+        match("aligned ordinary counts",run("plain_blocks",h,last,1),
+              subset("plain_blocks",lambda n,i,*_: int(n)<=last and int(i)==h))
     by_block=run("stopped_pairs",8)
     match("matching labels in aligned blocks",sorted(by_block),sorted(subset("stopped_pairs",through(8))))
     match("prefix-only labels",run("visible_pairs",8),subset("visible_pairs",through(8)))
