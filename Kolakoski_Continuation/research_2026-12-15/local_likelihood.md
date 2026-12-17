@@ -18,7 +18,7 @@ Then the ordinary frequency of twos in \(K\) tends to one half. In fact for ever
 
 For instance, if \(J\) is tight, \(M=o_{\rm p}(N)\) suffices for the digit conclusion. If \(J\) and \(M/N^\alpha\) are tight for fixed \(0\le\alpha<1\), this also gives **all** \(\log(w+1)=o(N^{1-\alpha})\). Choose \(m\) on an intermediate scale, and then choose the two cutoffs slowly enough. The [earlier comparison](before_expansion.md) required an extra \(\log B\) in the parentheses and used a bounded multiple of \(q^k\) as the local cap. Here both readings may be uncapped.
 
-The hypotheses on repetitions are open. In particular the proof does not estimate the two observed counts from the run equation alone. Section 5 gives a version with ordinary fixed-length strings at both scales.
+For fixed windows the [later comparison](linear_counts.md) permits tightness of \(M/N\) when \(J\) is tight. The hypotheses on repetitions are open. In particular the proof does not estimate the two observed counts from the run equation alone. Section 5 gives a version with ordinary fixed-length strings at both scales.
 
 ## 1. Marking a letter before expansion
 

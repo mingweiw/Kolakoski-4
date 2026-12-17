@@ -1069,6 +1069,19 @@ cmp out/factor_starts.csv "$S/data/factor_starts.csv"
 python3 -B "$S/verify_tree.py" --extended
 ~~~
 
+Optional speed and memory switches for the same search are described in the [score bounds](factor_scan.md). To test both switches against the saved rows, keep assertions enabled.
+
+~~~sh
+g++ -std=c++17 -O3 -UNDEBUG -DKOLA_FACTOR_SKIP -DKOLA_FACTOR_COMPACT "$S/factor_scores.cpp" -o "$B/factor_fast"
+for k in 18 20 21 22 26
+do
+    "$B/factor_fast" "$k" 28 --forward >out/fast.csv
+    "$B/factor_fast" "$k" 28 >out/fast2.csv
+    cmp out/fast.csv out/fast2.csv
+    head -n "$((1+6*(k+1)))" "$S/data/factor_scores.csv" | cmp - out/fast.csv
+done
+~~~
+
 ## Joint counts of stopping prefixes
 
 Use the setup at the top of the guide. The third argument to the first scanner sets the table depth. A smaller value costs more time. The second scanner makes two passes for each of two cut conventions and emits all three joint histograms.
@@ -1145,7 +1158,7 @@ The [ordinary substring test](plain_substrings.md) uses the first scale of the g
 ~~~sh
 for h in $(seq 1 8) ; do
     last=$((3*h+2))
-    if [ "$last" -gt 25 ]; then last=25; fi
+    if [ "$last" -gt 26 ]; then last=26; fi
     "$B/plain_blocks" "$h" "$last" 1 >"out/plain-$h.csv"
 done
 {
@@ -1157,6 +1170,8 @@ python3 -B "$S/verify_plain_blocks.py" --path out/plain_blocks.csv --extended
 python3 -B "$S/verify_marked_letter.py" --ordinary --extended
 python3 -B "$S/verify_before_expansion.py" --extended
 python3 -B "$S/verify_local_likelihood.py" --extended
+python3 -B "$S/verify_linear_counts.py" --extended
+python3 -B "$S/verify_likelihood_bands.py" --extended
 python3 -B "$S/verify_persistent.py" --ordinary --through 9 --overlap 6
 ~~~
 

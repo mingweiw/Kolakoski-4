@@ -199,7 +199,8 @@ def run(group, extended):
     for test in ("verify_stopping_counts.py", "verify_capped_words.py", "verify_stopped_pairs.py",
                  "verify_two_samples.py", "verify_block_stops.py", "verify_marked_letter.py",
                  "verify_interval_choice.py", "verify_plain_blocks.py", "verify_before_expansion.py",
-                 "verify_local_likelihood.py"):
+                 "verify_local_likelihood.py", "verify_linear_counts.py",
+                 "verify_likelihood_bands.py"):
         plain["counts"].append(test + (" --extended" if extended else ""))
     plain["counts"].append("ordinary_test.py " + ("13" if extended else "9") +
                            " --through --check data/plain_tests.csv")

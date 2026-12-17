@@ -105,12 +105,27 @@ struct Results {
 // Backward scan uses ends of runs. Forward scan instead stores the letters.
 struct Bits {
     std::vector<u64> data,base;
+#ifdef KOLA_FACTOR_COMPACT
+    // One absolute count per 65536 positions, then 16-bit word deltas.
+    std::vector<std::uint16_t> relative;
+#endif
     void set(u64 j) { data[j>>6]|=u64(1)<<(j&63); }
     int get(u64 j) const { return (data[j>>6]>>(j&63))&1; }
     u64 rank(u64 j) const {
-        return base[j>>6]+__builtin_popcountll(data[j>>6]&((u64(1)<<(j&63))-1));
+#ifdef KOLA_FACTOR_COMPACT
+        const u64 prefix=base[j>>16]+relative[j>>6];
+#else
+        const u64 prefix=base[j>>6];
+#endif
+        return prefix+__builtin_popcountll(data[j>>6]&((u64(1)<<(j&63))-1));
     }
-    Bits(u64 X,bool forward):data((X>>6)+1),base(data.size()) {
+    Bits(u64 X,bool forward):data((X>>6)+1) {
+#ifdef KOLA_FACTOR_COMPACT
+        base.resize((X>>16)+1);
+        relative.resize(data.size());
+#else
+        base.resize(data.size());
+#endif
         if (forward) {
             set(0);set(1);
             for (u64 i=1,j=2;j<X;++i) {
@@ -125,7 +140,18 @@ struct Bits {
                 flip^=get(i);
             }
         }
+#ifdef KOLA_FACTOR_COMPACT
+        u64 sum=0;
+        for (u64 i=0;i<data.size();i++) {
+            if (!(i&1023)) base[i>>10]=sum;
+            const u64 delta=sum-base[i>>10];
+            assert(delta<65536);
+            relative[i]=static_cast<std::uint16_t>(delta);
+            sum+=__builtin_popcountll(data[i]);
+        }
+#else
         for (u64 i=1;i<data.size();i++) base[i]=base[i-1]+__builtin_popcountll(data[i-1]);
+#endif
     }
 };
 
@@ -183,7 +209,59 @@ struct Level {
     i64 alternate=1;
 };
 
+#ifdef KOLA_FACTOR_SKIP
+// A sufficient integer test for all six scores to be at most three.
+// The six strictly better witnesses at the earlier cutoff are checked
+// in this very scan before printing. All earlier cutoffs are unfiltered.
+struct Guard {
+    static constexpr u64 first=u64(1)<<20;
+    struct Limit {u64 parity,error;};
+    Limit bins[17][2][37]{};
+    static u64 root(wide v) {
+        u64 x=0;
+        for (u64 y=u64(1)<<35;y;y>>=1) if (square(x+y)<=v) x+=y;
+        assert(square(x)<=v&&square(x+1)>v);
+        return x;
+    }
+    Guard() {
+        u64 p=1;
+        for (int h=0;h<=16;h++,p*=3) for (int t=0;t<=1;t++) {
+            const u64 d=p*(1+t);
+            for (int b=20;b<=36;b++) {
+                const u64 y=u64(1)<<b;
+                const u64 cost=d+(u64(1)<<h)+1;
+                const u64 a=root(wide(9)*(d+y)/d);
+                const u64 z=root(wide(9)*d*(d+y));
+                assert(a>1 && z>cost);
+                bins[h][t][b]={a-1,z-cost};
+            }
+        }
+    }
+    bool skip(u64 j,int h,int t,u64 d,Totals x) const {
+        if (j<=first||h>16) return false;
+        const auto& m=bins[h][t!=0][width(j)-1];
+        // d <= 2*3^16, g <= 2^36, and |s| <= g. Unsigned wrap
+        // in the two interval tests checks the lower endpoints too.
+        return u64(x.s)+m.parity<=2*m.parity && x.g*d-j+m.error<=2*m.error;
+    }
+    void certify(const Results& result) const {
+        if (result.X<=first) return;
+        for (int i=0;i<6;i++) {
+            bool found=false;
+            for (int b=0;b<=20;b++) {
+                const auto& r=result.band[b][i];
+                if (compare(r.a,r.b,9,1)>0) found=true;
+            }
+            assert(found);
+        }
+    }
+};
+#endif
+
 struct Search {
+#ifdef KOLA_FACTOR_SKIP
+    Guard guard;
+#endif
     int H,D;
     u64 X;
     Margins margins;
@@ -201,6 +279,9 @@ struct Search {
         }
     }
     void visit(u64 j,int h,u64 c,int t,u64 d,Totals x,u64 previous) {
+#ifdef KOLA_FACTOR_SKIP
+        if (guard.skip(j,h,t,d,x) && (d>Guard::first || previous>Guard::first)) return;
+#endif
         const bool e=initial(h,c,t);
         best.positive(0,j+1,h,c,t,d,x.g,x.s);
         best.positive(1,j+2,h,c,t,d,x.g+e,e-x.s);
@@ -259,6 +340,9 @@ struct Search {
                 }
             }
         }
+#ifdef KOLA_FACTOR_SKIP
+        guard.certify(best);
+#endif
         best.write();
     }
     void progress(u64 j) {

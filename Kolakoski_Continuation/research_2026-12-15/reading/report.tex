@@ -1834,6 +1834,28 @@ For \(k=\lfloor N/3\rfloor\), the same tail assumption with
 gives total variation convergence at all lengths \(o((3/2)^m)\). For example, tightness of \(J\) and \(M/\sqrt N\) would cover \(\log(\ell+1)=o(\sqrt N)\). An earlier version with \(k\) random in \([\lceil N/6\rceil,\lfloor N/3\rfloor]\) uses \(1+\log A+\log B\) in the parentheses.
 \source{See \file{local_likelihood.md}, \file{verify_local_likelihood.py} and \file{marked_letter.md}.}
 
+\sheet{Density}{A linear count at the larger scale}{linearcounts}
+There is a further improvement for fixed words. Keep the same counts \(M\) at depth \(N\) and \(J\) at depth \(\lfloor N/3\rfloor\). The sample has \(2\cdot3^N\) starts. We say a count is tight if any desired small tail probability can be achieved by a fixed cutoff for all sufficiently large samples.
+
+\focus{A SUFFICIENT TEST}{Suppose that \(M/N\) and \(J\) are tight. Then every fixed word has its canonical frequency. In particular the fraction of twos tends to \(1/2\). The two hypotheses remain open for the classical word.}
+
+\sub{Why compare two lists?}
+For a fixed event at a marked site, consider the fraction \(F\) of a tile that passes the event. In a canonical tile chosen by a uniform slot, the variance of \(F\) decreases with depth. If it tends to zero, the local count alone transfers the resulting concentration to the physical sample.
+
+If the variance stays positive, track the fractions in a large tile and one of its subtiles through many integrations. Under joint sampling those two records come close to one another in mean square. With independently drawn lists this agreement is exponentially unlikely. A fresh random position in the subtile gives a way to check the comparison without assuming the original positions are independent.
+
+The likelihood ratio on the preceding page is therefore typically exponentially large in this second case. Restart the estimate of the cost of increases three quarters of the way through the local depth. The cost for a fixed cutoff then tends to zero, which allows the linear global count.
+
+\sub{If the global count is larger}
+Allow each site to choose an interval for each comparison. Scale the number of matches by the usual block length divided by the length chosen. Even if \(M/(N(1+\log N))\) and \(J\) are the two quantities known to be tight, there is a restriction on the possible exceptions.
+
+For fixed word length and fixed positive tolerance, mark a band \(2^j\le N<2^{j+1}\) if the distribution misses the canonical law by more than that tolerance in total variation for any corresponding prefix. Then
+\[
+                          \sum_{\text{marked }j\ge1}1/j<\infty.
+\]
+This weaker assumption leaves open whether there can be infinitely many marked bands.
+\source{See \file{linear_counts.md}, \file{likelihood_bands.md} and their verification scripts.}
+
 \sheet{Density}{A test with ordinary substrings}{plaintest}
 Take the first \(D_N=2\cdot3^N\) starts in \(W\). How many digits should we compare? Let \(S(t)\) be the sum of the first \(t\) digits. Starting with \(D_N\), replace the current number \(u\) by the first \(t\) with \(S(t)\ge u\). Repeat this operation \(N\) times in total. Call the result \(T_N\). Use
 \[
@@ -1847,7 +1869,7 @@ Take the first \(D_N=2\cdot3^N\) starts in \(W\). How many digits should we comp
 A bounded mean would suffice. This condition remains open.}
 
 \sub{A second count for longer words}
-Take \(k=\lfloor N/3\rfloor\). Use the same start, compare just the next \(l_k=\lfloor(3/2)^k\rfloor\) digits and count the matches in its block of \(D_k\) starts. Let \(J\) be this count. Words can extend past the last allowed start. Use the preceding rate with \(M=G\) and \(1+\log A+\log B\) in the parentheses. To drop \(\log B\), apply the same prefix-sum length rule at \(k\) as well. If both counts are tight, the whole distribution converges in total variation for words of any length \(n^{o(1)}\) at prefix size \(n\).
+Take \(k=\lfloor N/3\rfloor\). Use the same start, compare just the next \(l_k=\lfloor(3/2)^k\rfloor\) digits and count the matches in its block of \(D_k\) starts. Let \(J\) be this count. Words can extend past the last allowed start. Use the growing-word rate with \(M=G\) and \(1+\log A+\log B\) in the parentheses. To drop \(\log B\), apply the same prefix-sum length rule at \(k\) as well. If both counts are tight, the whole distribution converges in total variation for words of any length \(n^{o(1)}\) at prefix size \(n\).
 
 \begin{center}\small
 \begin{tabular}{rrrrrrrr}

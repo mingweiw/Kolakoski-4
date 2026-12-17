@@ -2,6 +2,33 @@
 
 The [source journal](Kolakoski_Continuation/README.md) is the extracted 14 December archive. The [continuation](Kolakoski_Continuation/research_2026-12-15/README.md) contains the research since then. Proofs are offered for review. The ordinary half-density conjecture for the classical sequence is still open. Times below are UTC. The [claims table](Kolakoski_Continuation/research_2026-12-15/claims.tsv) distinguishes proposed theorems, conditional tests and finite results. Use the Markdown sources for updates between PDF editions.
 
+## 17 December 2026, 19:50
+
+[Previous checkpoint](https://github.com/mingweiw/Kolakoski-4/commit/ce9f62b4c3c7ed8a4a8093146be533bd674903bb) verified through Git and GitHub on `research/continuation-2026-12`. The ordinary half-density question remains open. The new proofs are for review.
+
+**Two counts and fixed words**
+
+* [A linear global threshold](Kolakoski_Continuation/research_2026-12-15/linear_counts.md) suffices for convergence to the canonical frequency of every fixed word if the local match count J and the global match count M divided by N are both tight. At a uniform site count matches among the first 2·3^N starts and within the aligned block of size 2·3^k, respectively using depths N and k = floor(N/3). Stopped readings and [calibrated ordinary strings](Kolakoski_Continuation/research_2026-12-15/plain_substrings.md) both work. The proof compares two lists of entering colors by resampling positions within a tile. The [extended checker](Kolakoski_Continuation/research_2026-12-15/verify_linear_counts.py) covered 347,480 list pairs and 6,045,084 outcomes with resampled positions per convention.
+* [Exceptional ranges of scales](Kolakoski_Continuation/research_2026-12-15/likelihood_bands.md) gives a summable error bound with no growth assumptions. One can choose the comparison intervals separately for each site and allow a range of local depths. If J and M/(N(1+log N)) are tight, the dyadic bands of N containing even one error above a fixed tolerance have indices with finite reciprocal sum. This allows isolated exceptions. The [second checker](Kolakoski_Continuation/research_2026-12-15/verify_likelihood_bands.py) covered 32,767 interval families and 1,126,400 threshold cases. It also ran 24,057 telescoping tests per convention. The actual repetition bounds in both applications remain unproved.
+
+**Computations**
+
+* The [ordinary measurements](Kolakoski_Continuation/research_2026-12-15/data/plain_tests.csv) now reach N = 26 with 5,083,731,656,658 starts, 37,876 global digits and 25 local digits. The mean counts are 47.489069 and 36.104897, with maxima 133 and 85. The earlier rows were reproduced exactly. The [validation](Kolakoski_Continuation/research_2026-12-15/verify_plain_blocks.py) checked 96 histograms, 24 paired experiments and 3,199,218 local starts by direct comparison.
+* The second traversal of the [factor search](Kolakoski_Continuation/research_2026-12-15/factor_scan.md) reproduced all 210 rows through 2^34 starts byte for byte. The optional compact rank table and integer comparison bounds gave identical rows in both directions for exponents 18, 20, 21, 22 and 26. The [guide](Kolakoski_Continuation/research_2026-12-15/REPRODUCE.md) gives the commands.
+* The [report](Kolakoski_Continuation/research_2026-12-15/reading/report.pdf) has 69 pages and the [collected papers](Kolakoski_Continuation/research_2026-12-15/reading/notes.pdf) have 1,143 pages. The index check verified 361 papers in 13 parts and 3,518 local links.
+
+**Investigations in progress**
+
+Keep all earlier investigations open. The table records where to continue. A test on a finite prefix supplies no asymptotic bound.
+
+| Subject | Status and next checks |
+|---|---|
+| Density | Seek bounds on observed counts. Investigate the logarithmic loss in the single-height test, the role of long subtiles inside a shorter normalized parent and the endpoint adjustment for ordinary readings. Continue checking the role of component dependence for general word frequencies. |
+| Aligned addresses | The [depth-33 segments](Kolakoski_Continuation/research_2026-12-15/data/aligned_jobs33.csv) now cover 101,563,187 blocks and 8,743,924,349,319,654 sites. The check with `python3 -B verify_aligned_jobs.py` passed. Resume at job 412330 with `--after-even` through 524288 exclusive. |
+| Other classical counts | Continue the two block experiments through 28, ordinary tile counts at 28, rectangles through 22, joint stops, parity replay and depth-33 moments. The next factor traversal is `35 38 --forward` with both switches. Compare all old rows, check a second traversal and replay the witnesses. |
+| Coverage and returns | Continue the two coverage passes and the lifted index. Retain the unrestricted search for four returns at height 24, the further triple replay and the spacing calculation through lag 8,192. |
+| Full language | Continue paired changes through one million, both length trees through generation 32, the analysis of endpoint laws and the full extended replay from the earlier archive. |
+
 ## 17 December 2026, 19:14
 
 [Previous checkpoint](https://github.com/mingweiw/Kolakoski-4/commit/7dfc93cb2b82d85a1a7fdd2351ad9a881935e041) verified through Git and GitHub on `research/continuation-2026-12`. These are proposed proofs and finite calculations. The classical density question remains open.
