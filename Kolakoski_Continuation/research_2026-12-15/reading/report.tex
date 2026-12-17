@@ -1814,24 +1814,25 @@ Keep the two forward counts of the preceding page. Denote the global count by \(
 \focus{TWO FIXED HEIGHTS}{If
 \[
  \Pr\{M>B\text{ or }J>A\}\to0,\qquad
-      B(1+\log B+\log A)=o(N),
+      B(1+\log A)=o(N),
 \]
-then every fixed word has its canonical frequency. In particular, growth of both counts more slowly than \(N/\log(N+1)\) in probability suffices. The global string can even be uncapped.}
+then every fixed word has its canonical frequency. For example, a tight local count and \(M/N\to0\) in probability suffice. Both stopped strings may be uncapped. The asymptotic tests remain open.}
 
 \sub{Following a particular letter}
-Choose a large tile and undo \(k\) integrations. Each resulting letter gives a small tile, with a type recording the letter and the \(k\) entering colors. Count the types and divide by the number of letters. At a uniform output site this distribution is weighted by tile length. A single long tile can matter much more than its count suggests.
+Choose a large tile and undo several integrations. Each letter in the earlier row gives a smaller tile, with a type recording that letter and its entering colors. Count the types and divide by the number of letters. At a uniform output site this distribution is weighted by tile length.
 
-For resolution \(m\) compare the last \(m+1\) bits of a type to fair bits, given the earlier ones. Count letters \emph{before} the final \(m\) integrations. Group by earlier bits and by position in their image. At successive resolutions these partitions refine one another. For each target type, stop in the first group where its probability passes the test. Each letter of that type gives one copy of every offset. The only expansion ratio left to check is the one for the whole tile.
+To see how the relative counts change, compare two experiments. In the first, choose the entering colors of the whole tile and track the type of a single letter as it expands. Weight the letter by its eventual length. In the second, generate the two color lists independently with their respective length weights.
 
-How many tests can fail? Along a path compare disjoint blocks of bits. Each poor comparison reduces the sum of the square roots of the products of the actual and fair probabilities. Multiplying these estimates makes many failures rare. At earlier rows of the tile we can test the same selected letter. Reading one common string of trits makes the failures at different heights count against the same bound.
+\sub{A ratio with a simple count}
+After revealing \(i\) inner bits, suppose \(c\) letters have the observed prefix. Write \(L\) for the length of the whole tile after \(i\) more integrations from the earlier row. The likelihood ratio of the two experiments is exactly \(3^i c/L\). A concave function of its reciprocal bounds the cost of repeated increases while the ratio stays below a cutoff. One local measurement controls this cutoff at many different resolutions.
 
-\sub{Growing words with fixed or random local height}
-Keep \(k=\lfloor N/3\rfloor\) or choose it uniformly from \(\lceil N/6\rceil\) through \(\lfloor N/3\rfloor\). Count in blocks of the corresponding size. At resolution \(m\) use
+\sub{Growing words}
+For \(k=\lfloor N/3\rfloor\), the same tail assumption with
 \[
-            B(m+1)(1+\log B+\log A)=o(N).
+            B(m+1)(1+\log A)=o(N)
 \]
-This gives total variation convergence for all lengths \(o((3/2)^m)\). For example, if both counts divided by \(\sqrt N\) were tight, this would cover \(\log(\ell+1)=o(\sqrt N/\log N)\). The asymptotic tests remain open.
-\source{See \file{before_expansion.md}, \file{marked_letter.md} and \file{verify_before_expansion.py}.}
+gives total variation convergence at all lengths \(o((3/2)^m)\). For example, tightness of \(J\) and \(M/\sqrt N\) would cover \(\log(\ell+1)=o(\sqrt N)\). An earlier version with \(k\) random in \([\lceil N/6\rceil,\lfloor N/3\rfloor]\) uses \(1+\log A+\log B\) in the parentheses.
+\source{See \file{local_likelihood.md}, \file{verify_local_likelihood.py} and \file{marked_letter.md}.}
 
 \sheet{Density}{A test with ordinary substrings}{plaintest}
 Take the first \(D_N=2\cdot3^N\) starts in \(W\). How many digits should we compare? Let \(S(t)\) be the sum of the first \(t\) digits. Starting with \(D_N\), replace the current number \(u\) by the first \(t\) with \(S(t)\ge u\). Repeat this operation \(N\) times in total. Call the result \(T_N\). Use
@@ -1846,7 +1847,7 @@ Take the first \(D_N=2\cdot3^N\) starts in \(W\). How many digits should we comp
 A bounded mean would suffice. This condition remains open.}
 
 \sub{A second count for longer words}
-Take \(k=\lfloor N/3\rfloor\). Use the same start, compare just the next \(l_k=\lfloor(3/2)^k\rfloor\) digits and count the matches in its block of \(D_k\) starts. Let \(J\) be this count. Words can extend past the last allowed start. The preceding page's fixed-height rates apply with \(M=G\). If both counts are tight, the whole distribution converges in total variation for words of any length \(n^{o(1)}\) at prefix size \(n\).
+Take \(k=\lfloor N/3\rfloor\). Use the same start, compare just the next \(l_k=\lfloor(3/2)^k\rfloor\) digits and count the matches in its block of \(D_k\) starts. Let \(J\) be this count. Words can extend past the last allowed start. Use the preceding rate with \(M=G\) and \(1+\log A+\log B\) in the parentheses. To drop \(\log B\), apply the same prefix-sum length rule at \(k\) as well. If both counts are tight, the whole distribution converges in total variation for words of any length \(n^{o(1)}\) at prefix size \(n\).
 
 \begin{center}\small
 \begin{tabular}{rrrrrrrr}
@@ -1862,6 +1863,37 @@ The last row covers \(\PlainStarts\) starting sites. In all rows the minimum in 
 \sub{Why use the endpoint?}
 For a word starting near the right edge of its tile, a marked position in that tile may give too few digits to compare. The endpoint \(T_N\) counts the tiles meeting the sample. The choice of length ensures that after a few more integrations the exposed positions have small total weight. Elsewhere the tile fixes every digit needed for the comparison.
 \source{See \file{plain_substrings.md}, \file{before_expansion.md} and \file{ordinary_test.py}.}
+
+\sheet{Density}{One count across a range of heights}{bandtest}
+Choose one of the first \(m=2\cdot3^N\) starts in \(W\) uniformly. Independently choose a uniform height \(h\) from \(\lceil N/2\rceil,\ldots,N\). Read up to \(\lfloor6(3/2)^h\rfloor\) digits, stopping earlier if \(h\) trimmed run derivatives give a singleton. Count matches of that stopped string, including the original start.
+
+\focus{A SUFFICIENT CONDITION}{Let \(Z\) be the count on the whole sample times \(3^{h-N}\). Alternatively use just the count in the site's own aligned block of \(2\cdot3^h\) starts. Either choice would prove ordinary half-density if \(Z/N\) were tight, meaning
+\[
+               \lim_{A\to\infty}\limsup_N\Pr\{ Z>AN\}=0 .
+\]
+The growth condition remains open.}
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(N\)&\hd{Starts}&\hd{Heights}&\hd{Global mean \(Z\)}&\hd{Block mean \(Z\)}\\
+\midrule
+\BandRows
+\bottomrule
+\end{tabular}
+\end{center}
+Each entry averages over the tested heights. The global and block means use different normalizations because the numbers of available starts differ.
+
+\sub{Why the whole range helps}
+There is a summable sequence \(F_h\) independent of the sample. For each height \(h\le N\), write \(Z_h\) for the count with that height held fixed. Then the largest absolute digit excess over all prefixes through \(m\), divided by \(m\), is at most
+\[
+  \frac{1+2^h}{m}+3\Pr(Z_h>A)+\sqrt{A F_h}.
+\]
+The proof places each tile's digit excess on sites whose slots determine the tested string. A concave function of normalized length bounds the sum of the costs over heights. Averaging the inequality at \(A=cN\) makes the square-root term tend to zero for each fixed \(c\).
+
+\sub{How much choice is necessary?}
+Any growing number of distinct heights suffices if that number replaces \(N\) as the divisor of \(Z\). The paper gives a version for ordinary strings and a separate summability conclusion at \(h=N\) alone.
+\source{See \file{band_counts.md}, \file{data/band_counts.csv} and \file{verify_band_counts.py}.}
 
 \sheet{Density}{An estimate inside one tile}{tpools}
 There is also a finite bound using ordinary tiles with no length cap. Mark a physical site in the first \(D_N\) digits of \(W\). Take \(M\) to be the number of complete copies of its \(N\)-tile type. Undo the last \(k\) integrations. Among the resulting letters let \(p(v)\) be the fraction generating the type \(v\) at depth \(k\). Write \(L_i(v)\) for its length after just \(i\) integrations.
@@ -1966,6 +1998,34 @@ Choose \(h\) uniformly from \(1,\ldots,H\) and then a word as above. The followi
 They are also equivalent to the minimal second moment exponent \(\Psi(2)=2\log(3/2)\) for ordinary integrations. The experiment samples the full smooth language. The corresponding hypotheses are open.
 \source{See \file{endpoint_test.md}, \file{height_intervals.md} and the table \file{data/endpoint_test.csv}.}
 
+\sheet{Sampling}{What the two ends share}{harmonictest}
+Keep the derivative height \(h\) fixed but now sample a smooth word with weight proportional to the reciprocal of its length. A second version halves this weight if the final derivative is a singleton. In either version the observed ends have a joint limit in the proposed proof.
+
+\focus{TWO WINDOWS FROM ONE COMPONENT}{Draw an ergodic component \(e\) of the canonical stationary law \(\rho\) with its usual probability. Sample two windows independently from \(e\). This gives the limiting distribution of the first and last windows of the sampled word at any fixed sizes. The empirical frequencies throughout that word converge in law to the same random \(e\).}
+
+\sub{A test of ergodicity}
+For length \(k\), compare the probability that the two windows agree with the corresponding probability for two independent canonical rows. The difference tends to
+\[
+  \sum_{|u|=k}\left(\E\,e[u]^2-\rho[u]^2\right)
+      =\sum_{|u|=k}\operatorname{Var}(e[u]).
+\]
+All of these limits vanish exactly when \(\rho\) is ergodic. The case \(k=1\) only tests whether the components have balanced digits.
+
+\sub{What happens before the limit?}
+Let \(r_h^*\) be the probability of equal end digits minus that of unequal end digits. Its limit is also the limit of the mean squared digit bias, where bias is the excess of twos divided by the word length. Here we halve the weights for singleton terminals. The last two columns are in millionths.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\hd{Height}&\hd{Words}&\hd{\(10^6 r_h^*\)}&\hd{\(10^6\) mean squared bias}\\
+\midrule
+\HarmRows
+\bottomrule
+\end{tabular}
+\end{center}
+The two quantities can have opposite signs at finite heights. Their common limit is unknown. These assertions concern sampling from the entire smooth language and leave the question of ordinary density along \(K\) open.
+\source{See \file{harmonic_ends.md}, \file{data/harmonic_ends.csv} and \file{verify_harmonic_ends.py}.}
+
 \sheet{Sampling}{The shortest circles need not all balance}{shortest}
 A circle containing every smooth word of length \(n\) may include extra windows. The \emph{local} version requires every window to be smooth. Each problem also makes sense on a line, counting only windows that fit. The entries below are the smallest numbers of sites for those four tasks.
 
@@ -1996,7 +2056,7 @@ For a line one pair may be left unmatched and the first \(n-1\) digits must be s
 \sub{Counting entire sets of optimal solutions}
 The vector of occurrence counts has one entry for each required word. At order 279 there are precisely \(81\cdot2^{32}\) optimal local vectors and \(11/27\) of them are balanced. An example attaining the largest excess has 177,149 twos. Raising the order by one leaves \(2^{28}\) vectors, all balanced. By order 285 just one remains, through order 301.
 
-The compressed graph records how long each vector remains optimal. At order 54,946 it gives \(3^{36}2^{227524}\) optimal vectors, all balanced. By order 56,372 there is just one. These counts distinguish vectors. Many Euler circuits can realize the same vector.
+The compressed graph records how long each vector remains optimal. At order 82,420 it gives \(3^{88}2^{455288}\) optimal vectors, all balanced. By order 84,561 there is just one. These counts distinguish vectors. Many Euler circuits can realize the same vector.
 \source{See \file{reading/cover.pdf}, \file{cover_faces.md} and \file{data/cover_faces.csv}. Run \file{python3 -B check.py --only shortest}.}
 
 \sheet{Circles}{What a periodic sample adds to a prefix}{supplement}

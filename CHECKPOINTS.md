@@ -2,6 +2,33 @@
 
 The [source journal](Kolakoski_Continuation/README.md) is the extracted 14 December archive. The [continuation](Kolakoski_Continuation/research_2026-12-15/README.md) contains the research since then. Proofs are offered for review. The ordinary half-density conjecture for the classical sequence is still open. Times below are UTC. The [claims table](Kolakoski_Continuation/research_2026-12-15/claims.tsv) distinguishes proposed theorems, conditional tests and finite results. Use the Markdown sources for updates between PDF editions.
 
+## 17 December 2026, 19:14
+
+[Previous checkpoint](https://github.com/mingweiw/Kolakoski-4/commit/7dfc93cb2b82d85a1a7fdd2351ad9a881935e041) verified through Git and GitHub on `research/continuation-2026-12`. These are proposed proofs and finite calculations. The classical density question remains open.
+
+**Ordinary digits and word frequencies**
+
+* [A local likelihood test](Kolakoski_Continuation/research_2026-12-15/local_likelihood.md) removes the logarithm of the global cutoff B from the two-count condition. Measure multiplicities globally at depth N and within the chosen site's block at depth k = floor(N/3). If the counts exceed B or A, respectively, with vanishing probability and B(m+1)(1+log A) = o(N), the word distributions converge in total variation at lengths o((3/2)^m). The stopped readings can be uncapped. When the local count is tight, a global count divided by N tending to zero in probability suffices for every fixed word. Both ordinary readings also work if their lengths are calibrated by prefix sums. The [checker](Kolakoski_Continuation/research_2026-12-15/verify_local_likelihood.py) tested 338,520 pairs of list prefixes and 39,804 slot comparisons for each integration convention.
+* [One count at a random height](Kolakoski_Continuation/research_2026-12-15/band_counts.md) gives a second way to weaken the required bounds. Choose uniformly from any growing set of heights between one and N. Tightness of the normalized count divided by the number of heights suffices for half-density. A summable energy estimate also controls exceptional sizes when testing just height N. On 20,920,706,406 starts at N = 21, the [exact means](Kolakoski_Continuation/research_2026-12-15/data/band_counts.csv) over heights 11–21 are approximately 1.136449 globally after normalization and 1.999481 within aligned blocks. The [finite tests](Kolakoski_Continuation/research_2026-12-15/verify_band_counts.py) include 928 mixed decompositions with shifted integration and 1,008 with ordinary integration. Neither new count hypothesis has been proved for the classical word.
+
+**Smooth words and shortest circles**
+
+* [What the two ends share](Kolakoski_Continuation/research_2026-12-15/harmonic_ends.md). Sample smooth words at a given derivative height with weights proportional to reciprocal length. In the proposed limit the empirical distribution identifies a random ergodic component of the canonical law, and the ends are conditionally independent given that component. Comparing matching windows to independent canonical rows gives a test for ergodicity. The uniform-word version assumes a bounded normalized second moment. The [integer calculation](Kolakoski_Continuation/research_2026-12-15/data/harmonic_ends.csv) covers 16,729,418,602 words at height 15. With the weight halved for singleton terminals, the end-digit correlation is about 7.46 × 10⁻¹⁰ and the mean squared bias about 8.99 × 10⁻⁶. They have the same limit in the proof. The value of that limit is unknown.
+* [All optimal count vectors](Kolakoski_Continuation/research_2026-12-15/cover_faces.md) at height 25 have now been enumerated over 2,092 intervals of orders. At the first full cost, order 82,420, there are exactly 3^88 times 2^455288 vectors, all balanced. Eight of the 96 exceptional components have dimension two. Only swaps remain from 82,536. A single vector remains from 84,561 through 87,990. The [threshold table](Kolakoski_Continuation/research_2026-12-15/data/cover_plateau.csv) and [component table](Kolakoski_Continuation/research_2026-12-15/data/cover_faces.csv) both include these orders.
+* The updated [report](Kolakoski_Continuation/research_2026-12-15/reading/report.pdf) has 68 pages. The collected notes have 1,133 pages with 359 indexed papers in 13 parts. The index check verified 3,501 local links. See the [reproduction guide](Kolakoski_Continuation/research_2026-12-15/REPRODUCE.md) for the code and checks.
+
+**Investigations in progress**
+
+Retain all earlier open questions. Continue the following runs and verify overlaps before merging new ranges.
+
+| Subject | Status and next checks |
+|---|---|
+| Density and windows | Bound the observed repetitions. Investigate the remaining loss in the one-count test, the need for prefix calibration and the behavior of the likelihood ratio over a range of depths. For smooth words study component dependence and control of length moments. |
+| Aligned addresses | The [partial table at 33](Kolakoski_Continuation/research_2026-12-15/data/aligned_jobs33.csv) now covers 99,545,385 blocks and 8,570,204,829,865,170 sites. Check with `python3 -B verify_aligned_jobs.py`. The next segment starts at job 404138. Continue with `--after-even` to 524288 exclusive. |
+| Other classical counts | Continue ordinary and stopped block tests through 28, ordinary tile tests at 28, pair rectangles through 22, joint stops, parity replay, height-33 moments and factor scores at 34. |
+| Coverage and returns | Continue both depth-32 coverage passes and the lifted index. Continue the unrestricted four-site return search at height 24, the additional triples replay and the spacing calculation through lag 8,192. |
+| Full language | Continue paired changes through one million and both length trees through generation 32. Cross-check overlaps, totals and boundary terms. The full extended software replay from the earlier archive is also in progress. |
+
 ## 17 December 2026, 18:35
 
 [Previous checkpoint](https://github.com/mingweiw/Kolakoski-4/commit/d6576999c3ceed5e59687a7a190a930db513610c) verified through Git and GitHub on `research/continuation-2026-12`. These are proposed proofs and finite calculations. The ordinary half-density conjecture for the classical sequence remains open.

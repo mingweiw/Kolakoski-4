@@ -29,6 +29,23 @@ def number(out, name, value):
 
 
 def plot(out):
+    bandrows=[]
+    bands=list(table("band_counts"))
+    for row in bands:
+        n,m,h,k,a,b,c,d=map(int,row.values())
+        assert m==2*3**n and h==(n+1)//2 and k==n-h+1 and 1<=a/b<=c/d
+        if n in (4,8,12,16,18,20,int(bands[-1]["N"])):
+            bandrows.append(f"{n}&{fmt(m)}&{h}--{n}&{a/b:.6f}&{c/d:.6f}"+r"\\")
+    tex(out,"BandRows","\n".join(bandrows))
+    harmrows=[]
+    heights=list(table("height_counts"))
+    tests=list(table("harmonic_ends"))
+    for row in tests:
+        h,n,m,a,b,c,d,t,u,r=map(int,row.values())
+        assert n==int(heights[h]["words"]) and abs(2*m-2*a-b-c)<=4
+        if h in set(range(9,14))|{int(tests[-1]["h"])}:
+            harmrows.append(f"{h}&{fmt(n)}&"+rf"\({d/1e12:.3f}\)&\({u/1e12:.3f}\)\\")
+    tex(out,"HarmRows","\n".join(harmrows))
     band,endpoint=[],[]
     for v in table("prefix"):
         n=int(v["N"])

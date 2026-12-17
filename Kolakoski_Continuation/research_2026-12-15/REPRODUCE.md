@@ -312,7 +312,7 @@ python3 -B "$S/count_faces.py" --binary "$B/cover_plateau"
 python3 -B "$S/verify_plateau_edges.py" --extra "$S/data/cover_plateau25.csv"
 ~~~
 
-The command using `count_faces.py` rebuilds the compressed components and verifies the solutions for the listed ranges. The final data columns give each number as an odd part times a power of two. The additional edge check reconstructs only the vertices needed for each negative cycle, including the standalone first pass at height 25. To regenerate that row and continue the enumeration of optimal vectors in a fresh output directory, use
+The command using `count_faces.py` rebuilds the compressed components and verifies the solutions for the listed ranges. The final data columns give each number as an odd part times a power of two. The additional edge check reconstructs only the vertices needed for each negative cycle, and checks the saved first pass at height 25 against the combined table. To regenerate that row and the count table in a fresh output directory, use
 
 ~~~sh
 "$B/cover_plateau" 25 25 < "$S/data/strong_levels.csv" >out/plateau25.csv
@@ -320,6 +320,8 @@ cmp out/plateau25.csv "$S/data/cover_plateau25.csv"
 { head -n25 "$S/data/cover_plateau.csv"; tail -n1 out/plateau25.csv; } >out/through25.csv
 python3 -B "$S/count_faces.py" --through 25 --binary "$B/cover_plateau" \
     --levels out/through25.csv --path out --write
+cmp out/through25.csv "$S/data/cover_plateau.csv"
+cmp out/cover_faces.csv "$S/data/cover_faces.csv"
 ~~~
 
 For a fresh optimization at 1,019 allow more than 10 GB of free memory and use the selected-order mode.
@@ -971,6 +973,7 @@ gzip -cd out/strong31_hist.csv.gz | cmp - <(gzip -cd "$S/data/strong31_hist.csv.
 python3 -B "$S/verify_endpoints.py" --extended
 python3 -B "$S/verify_height_intervals.py" --extended
 python3 -B "$S/verify_height_windows.py" --extended
+python3 -B "$S/verify_harmonic_ends.py" --extended
 "$B/seed_hist" 31 28 seed.csv >out/seed_levels.csv
 for stem in single strong seed; do
   gzip -cd "$S/data/$stem"_hist.csv.gz | cmp - "$stem.csv"
@@ -1089,9 +1092,10 @@ The six caps at depth $N$ are the integer parts of $s(3/2)^N$ for $1\le s\le6$. 
 python3 -B "$S/verify_capped_words.py" --raw out/capped_hist.csv --extended
 python3 -B "$S/verify_single_count.py" --through 8
 python3 -B "$S/verify_persistent.py" --through 9 --overlap 6
+python3 -B "$S/verify_band_counts.py" --extended
 ~~~
 
-The last check works with Python alone and a copy of the summary table in the data directory. It also works without the table, in which case it omits the comparisons against archived rows.
+The single-height checker can also run without the summary table, in which case it omits the comparisons against archived rows. The band checker combines the cap summary and the pair table, replays short words independently, and checks both ordinary and shifted tiles.
 
 ## Two counts for whole distributions
 
@@ -1152,6 +1156,7 @@ cmp out/plain_blocks.csv "$S/data/plain_blocks.csv"
 python3 -B "$S/verify_plain_blocks.py" --path out/plain_blocks.csv --extended
 python3 -B "$S/verify_marked_letter.py" --ordinary --extended
 python3 -B "$S/verify_before_expansion.py" --extended
+python3 -B "$S/verify_local_likelihood.py" --extended
 python3 -B "$S/verify_persistent.py" --ordinary --through 9 --overlap 6
 ~~~
 

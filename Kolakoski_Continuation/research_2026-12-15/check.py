@@ -198,7 +198,8 @@ def run(group, extended):
     plain["counts"].append("verify_joint_stops.py" + (" --extended" if extended else ""))
     for test in ("verify_stopping_counts.py", "verify_capped_words.py", "verify_stopped_pairs.py",
                  "verify_two_samples.py", "verify_block_stops.py", "verify_marked_letter.py",
-                 "verify_interval_choice.py", "verify_plain_blocks.py", "verify_before_expansion.py"):
+                 "verify_interval_choice.py", "verify_plain_blocks.py", "verify_before_expansion.py",
+                 "verify_local_likelihood.py"):
         plain["counts"].append(test + (" --extended" if extended else ""))
     plain["counts"].append("ordinary_test.py " + ("13" if extended else "9") +
                            " --through --check data/plain_tests.csv")
@@ -206,6 +207,7 @@ def run(group, extended):
     plain["counts"].append("verify_single_count.py" + (" --through 8" if extended else ""))
     plain["counts"].append("verify_persistent.py --ordinary" + (" --through 9 --overlap 6" if extended else ""))
     plain["counts"].append("verify_persistent.py" + (" --through 9 --overlap 6" if extended else ""))
+    plain["counts"].append("verify_band_counts.py" + (" --extended" if extended else ""))
     for test in ("verify_squares.py", "interval_bounds.py", "verify_period_lengths.py",
                  "verify_thirds.py", "verify_third_hits.py", "verify_prefix_cover.py",
                  "verify_marked_mass.py", "verify_triples.py", "verify_triple_hits.py"):
@@ -220,6 +222,7 @@ def run(group, extended):
     plain["words"].append("verify_endpoints.py" + (" --extended" if extended else ""))
     plain["words"].append("verify_height_intervals.py" + (" --extended" if extended else ""))
     plain["words"].append("verify_height_windows.py" + (" --extended" if extended else ""))
+    plain["words"].append("verify_harmonic_ends.py" + (" --extended" if extended else ""))
     plain["words"].append("verify_iterate_extrema.py" + (" --extended" if extended else ""))
     plain["words"].append("verify_lines.py" + (" --extended" if extended else ""))
     plain["words"].append("verify_siblings.py" + (" --extended" if extended else ""))

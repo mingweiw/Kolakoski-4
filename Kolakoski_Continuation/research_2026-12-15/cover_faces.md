@@ -62,6 +62,12 @@ At \(h=20,21,22,23,24\) each exceptional component has 50 vertices, dimension si
 | 36,626 | 24 | \(3^{24}\cdot2^{115216}\) |
 | 54,946 | 36 | \(3^{36}\cdot2^{227524}\) |
 
+At height 25 two types of exceptional component occur together. Of the 96 exceptional components, 88 have the preceding form and eight have 32 vertices, dimension two and one swap. Each of the latter gives four choices, all balanced. At order 82,420 the resulting number of optimal vectors is
+\[
+              2^{454920}\,48^{88}\,4^8=3^{88}\,2^{455288}.
+\]
+The period is 1,694,577,218,886. In this case all vectors already balance when the full cost is first required. Only swaps remain from 82,536. Just one count vector remains from 84,561 through 87,990. The computation divides the full-cost range into 2,092 constant intervals.
+
 The [table](data/cover_faces.csv) lists one row per constant interval and excess. Its last two columns give the exponent \(p\) and odd part \(m\) of the count \(m2^p\). Endpoints are inclusive. The [raw data](data/cover_faces.txt.gz) from the [compiled graph](cover_plateau.cpp) give each height, the exceptional components, retained edges, grouped swap expiries in the other components and the totals. The [checker](count_faces.py) runs the enumeration, verifies all three thresholds at and beyond the first full cost, and compares the distributions to direct word-graph counts whenever available. It can also regenerate all the compressed graphs.
 
 ## 4. Constructing the extreme example

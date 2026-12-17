@@ -8,7 +8,7 @@ from make_count import render
 from report_data import table
 
 NAMES=["two_blocks","two_samples","tile_tails","two_measurements","single_count",
-       "marked_letter","fixed_letters"]
+       "marked_letter","fixed_letters","local_likelihood"]
 INTRO=r"""
 \input{book-style.tex}
 \hypersetup{pdftitle={Kolakoski | Two counts for growing words},pdfsubject={A sufficient condition for convergence in total variation}}
@@ -28,7 +28,7 @@ INTRO=r"""
 \fill[Light] (0,0) rectangle (16.1,2.55);
 \fill[Sea] (0,0) rectangle (.09,2.55);
 \node[anchor=west,text width=15.15cm,align=left] at (.34,1.28) {%
-\textsf{\textbf{Proposed result}}\enspace If both counts divided by \(N/\log(N+1)\) tend to zero in probability, every fixed word has its canonical frequency. Tightness gives convergence in total variation even for lengths \(n^{o(1)}\). Both tests remain open.};
+\textsf{\textbf{Proposed result}}\enspace If the local count is tight and the global count divided by \(N\) tends to zero in probability, every fixed word has its canonical frequency. If both are tight, this extends to lengths \(n^{o(1)}\). Both tests remain open.};
 \end{tikzpicture}\par
 Choose a uniform start in the first \(D_N=2\cdot3^N\) sites after removing the initial 1. Count equal strings globally and within aligned blocks of \(D_k\) sites, \(k=\lfloor N/3\rfloor\). Both counts include the sampled start. At depth \(h=N\) or \(k\), stop when \(h\) trimmed run derivatives leave one digit or after \(\lfloor6(3/2)^h\rfloor\) digits.\par
 \vspace{1mm}
@@ -40,7 +40,7 @@ Choose a uniform start in the first \(D_N=2\cdot3^N\) sites after removing the i
 {\color{Faint}\rule{\linewidth}{.6pt}}\par
 {\sffamily\bfseries\color{Sea}Read the proofs and check the counts}\par
 %LINKS%
-{\small The fifth note gives the cutting rule. The last two proofs track a marked letter and allow both counts to grow. The companion files include the tables and checks.}\par
+{\small The fifth note gives the cutting rule. The last proof allows uncapped readings at both scales.}\par
 """
 
 
