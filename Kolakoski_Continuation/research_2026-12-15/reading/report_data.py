@@ -99,7 +99,60 @@ def walk_information(out):
     tex(out,"WalkMoments","\n".join(table_rows))
 
 
+def phase_chart():
+    """Root of collision probabilities, distinguishing actual meetings."""
+    rows = [tuple(map(int, r.values())) for r in table("walk_matches")]
+    assert rows[-1][0] >= 13
+    top = rows[-1][0]
+    draw = [r"\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\scriptsize]"]
+
+    def y(z):
+        return .55+7.65*(z-.2)
+
+    def x(n):
+        return 1.15+10.55*(n-2)/(top-2)
+
+    def point(n, z):
+        return f"({x(n):.4f},{y(z):.4f})"
+
+    for z in (.2,.3,.4,.5,.6,.7,.8):
+        draw.append(r"\draw[Stone!21] "+point(top, z)+"--"+point(2, z)+
+                    r" node[left,text=Stone]{"+f"{z:.1f}"+"};")
+    for n in range(2, top+1):
+        draw.append(r"\node[below,text=Stone] at "+point(n,.2)+" {"+str(n)+"};")
+    draw.append(r"\node[text=Stone,anchor=north west] at (12,.60) {Steps \(n\)};")
+    for z, label in ((.75785,"Walk test"),(.7002,"Canonical test")):
+        draw.append(r"\draw[densely dashed,Stone] "+point(2,z)+"--"+point(top,z)+
+                    r" node[right,text=Stone]{"+label+"};")
+    same, diff = [], []
+    for n,m,s,l,q,a,b,u,peak,g in rows[1:]:
+        assert n==m and l==2*3**n and s==l-2**n
+        assert 0 < (a << m)+b < 2**(3*n+m)
+        same.append(point(n,(a/8**n)**(1/n)))
+        diff.append(point(n,(b/2**(3*n+m))**(1/n)))
+    for seq,color,label in ((same,"Coral","Same site"),(diff,"Sea","Different sites")):
+        draw.append(r"\draw[line width=1.2pt,line join=round,"+color+
+                    "] plot coordinates {"+" ".join(seq)+"};")
+        draw.extend(r"\fill["+color+"] "+z+" circle (1.6pt);" for z in seq)
+        anchor = "north west" if color == "Coral" else "west"
+        draw.append(r"\node[anchor="+anchor+",text="+color+"] at "+seq[-1]+
+                    r" {\bfseries "+label+"};")
+    draw.append(r"\end{tikzpicture}\end{center}")
+    return "\n".join(draw)
+
+
 def plot(out):
+    high=[]
+    for label,n,r in zip((r"2\cdot3^{34}",r"2^{56}",r"10^{17}",r"2\cdot3^{35}"),
+                         (2*3**34,2**56,10**17,2*3**35),table("high_samples"),strict=True):
+        w,k,c,d=(int(r[z]) for z in ("w_sum","k_sum","w_excess","k_excess"))
+        assert int(r["length"])==n and 2*w-3*n==c and 2*k-3*n==d
+        assert k==w+1-int(r["window"][0])
+        if n==10**17:
+            assert k-n==50000000022520652
+        high.append(r"\("+label+r"\) & "+" & ".join(map(fmt,(n,c,d)))+r"\\")
+    tex(out,"HighRows","\n".join(high))
+    tex(out,"PhaseChart",phase_chart())
     walk_information(out)
     tex(out,"WalkChart",walk_chart())
     walk=[]

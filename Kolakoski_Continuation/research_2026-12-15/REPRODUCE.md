@@ -835,6 +835,28 @@ python3 -B "$S/verify_spans.py" --write --binary "$B/word_index" --depth 22 \
 for t in span_hits span_first span_queries; do cmp "out/$t.csv" "$S/data/$t.csv"; done
 ~~~
 
+### Four prefixes near the end of the new passes
+
+The [prefix counts](high_samples.md) can be checked locally using the [selected cuts](data/high_anchors.csv). The standalone C++17 replay starts with the fixed point 22 and reads no directory or other project headers. The initial gains in speed at larger dictionary sizes come with a higher memory cost. The tested depths 20 and 21 suffice.
+
+~~~sh
+python3 -B "$S/verify_high_samples.py"
+for h in 20 21; do
+  "$B/high_samples" "$h" <"$S/data/high_anchors.csv" >"out/high_$h.csv"
+  cmp "out/high_$h.csv" "$S/data/high_samples.csv"
+done
+~~~
+
+To reproduce the absolute anchors as well, retain both liftcheck CSV files from above. The batched lifting passes are long computations. The verification compares every saved anchor with its two consecutive raw records and their images on the next pass. It queries the packed directory separately for W and K. The final command also checks positions outside the four selected samples.
+
+~~~sh
+"$B/lift_lanes" 31 29 liftcheck2.csv liftcheck3.bin liftcheck4.bin
+python3 -B "$S/long_index.py" out/word_index_four.bin liftcheck{1,2}.csv liftcheck{3,4}.bin --binary "$B/word_index"
+python3 -B "$S/verify_high_samples.py" --raw liftcheck{1,2}.csv liftcheck{3,4}.bin \
+  --index out/word_index_four.bin --binary "$B/word_index" --depth 24
+python3 -B "$S/verify_long.py" "$B/word_index" out/word_index_four.bin liftcheck{1,2}.csv liftcheck{3,4}.bin -n 10 --depth 22
+~~~
+
 ## Larger phase matches and physical records
 
 The height-38 base uses all \(2^{27}\) initial positions. A table depth of 27 controls speed and memory independently of this count. The second step uses the height-31 directory to extend the surviving positions. The full physical replay decodes more than 22 billion digits. Without the binary options the verifiers check the saved tables and their relations.
@@ -1213,6 +1235,29 @@ python3 -B "$S/verify_walk_fixed.py" --extended --data out/walk_fixed.csv
 
 A case consists of a nonconstant top triple and an entering color at the left shifted cut of every new level. The third column counts cases having at least one path whose endpoint and both following sites all report a reset. The next four columns give the minimum number of such paths, the first minimizing input key, the maximum and the total. The final three columns use just the endpoint, which does not suffice to control later walks. The Python calculation combines shifted tiles as bit sets independently, checking all columns through depth 14. At depth eight it also compares counts from the matrix formula at every position of all three tiles. A short check runs without the extended option.
 
+### Matching phases and path multiplicities
+
+The [four papers](reading/rates.pdf) study the [information retained by phases](walk_tail.md), [odd graph gaps](walk_energy.md), [path multiplicity under canonical sampling](walk_typical.md) and [matches at distinct sites](walk_matches.md). Regenerate their tables with assertions enabled.
+
+~~~sh
+"$B/walk_matches" 13 >out/walk_matches.csv
+"$B/walk_typical" 21 >out/walk_typical.csv
+"$B/walk_columns" 21 >out/walk_columns.csv
+"$B/walk_majorant" 18 >out/walk_majorant.csv
+for x in matches typical columns majorant; do
+  cmp "out/walk_$x.csv" "$S/data/walk_$x.csv"
+done
+python3 -B "$S/verify_walk_matches.py" --extended --data out/walk_matches.csv
+python3 -B "$S/verify_walk_typical.py" --extended --logs out/walk_typical.csv \
+  --bits out/walk_columns.csv --majorant out/walk_majorant.csv
+"$B/walk_matches" 6 2 >out/walk_plus_two.csv
+python3 -B "$S/verify_walk_matches.py" --data out/walk_plus_two.csv --delta 2 --extended
+~~~
+
+The [collision census](data/walk_matches.csv) uses n side choices and m remaining colors. The optional last argument sets m minus n, which defaults to zero. The sites column sums the number of reachable positions over the first n colors. The next two columns sum tile widths and squared widths over both seeds as well. Divide coincident by $8^n$, distinct_paths by $2^{3n+m}$ and distinct_sites by $2^{n+m+1}(3/2)^{2n}$ for the three reported statistics. The final two entries give the greatest raw ordered path count in any one column for a match at distinct sites, and the largest set of reachable sites with equal phases. The independent check propagates the path distribution by inverse permutations and also integrates each starting list literally through step seven.
+
+The [row table](data/walk_typical.csv) reports bounds in nats with 48 fractional bits. The [column table](data/walk_columns.csv) reports the finite increments in bits with 40 fractional bits, and the [third calculation](data/walk_majorant.csv) gives upper bounds for the limit on the same binary scale. The verifier checks that both programs computing the increments agree throughout their certified intervals. It also enumerates shorter cases from the integration rule without merging columns or terminating the calculation at resets. The two programs using binary logs share [an interval routine](walk_bits.hpp).
+
 ## Two counts for whole distributions
 
 The [comparison at two fixed heights](fixed_letters.md) and the [random local height](marked_letter.md) use the same Python check. In extended mode it constructs every slot at depths five through eight, compares both kinds of conditional test and checks projections on overlapping trit strings. The global and local string counts in the fixed version use the same sampling rules as the earlier aligned block calculation.
@@ -1310,6 +1355,7 @@ python3 -B "$S/reading/make_periods.py" --work "$R/periods"
 python3 -B "$S/reading/make_count.py" --work "$R/count"
 python3 -B "$S/reading/make_blocks.py" --work "$R/blocks"
 python3 -B "$S/reading/make_walk.py" --work "$R/walk"
+python3 -B "$S/reading/make_rates.py" --work "$R/rates"
 python3 -B "$S/reading/make_plain.py" --work "$R/plain"
 python3 -B "$S/reading/make_cover.py" --work "$R/cover"
 python3 -B "$S/reading/make_changes.py" --work "$R/changes"

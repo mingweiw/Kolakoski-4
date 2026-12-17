@@ -2,6 +2,37 @@
 
 The [source journal](Kolakoski_Continuation/README.md) is the extracted 14 December archive. The [continuation](Kolakoski_Continuation/research_2026-12-15/README.md) contains the research since then. Proofs are offered for review. The ordinary half-density conjecture for the classical sequence is still open. Times below are UTC. The [claims table](Kolakoski_Continuation/research_2026-12-15/claims.tsv) distinguishes proposed theorems, conditional tests and finite results. Use the Markdown sources for updates between PDF editions.
 
+## 17 December 2026, 22:41
+
+The [previous checkpoint](https://github.com/mingweiw/Kolakoski-4/commit/617681eb5c420d58b6a8a7c65f7ab521e618b27d) was verified by Git and the GitHub reference on the public branch `research/continuation-2026-12`. The classical half-density problem remains open.
+
+**Four exact prefix counts**
+
+At exactly 100,000,000,000,000,000 digits the classical sequence K has **50,000,000,022,520,652 twos** and **49,999,999,977,479,348 ones**. The excess of twos is 45,041,304. Deleting the leading 1 and taking the same length of W gives an excess of 45,041,306. These are finite observations.
+
+* The [calculation](Kolakoski_Continuation/research_2026-12-15/high_samples.md) also covers twice the 34th and 35th powers of three and the 56th power of two. The [table](Kolakoski_Continuation/research_2026-12-15/data/high_samples.csv) gives the sums, excesses and surrounding strings.
+* The [standalone replay](Kolakoski_Continuation/research_2026-12-15/high_samples.cpp) reproduced all four counts using three dictionary heights, 20 through 22. It uses the same [absolute cuts](Kolakoski_Continuation/research_2026-12-15/data/high_anchors.csv) as the large calculation. It generates its own driver from the run equation and checks both ends of each interval, the intervening colors, and a 33-digit window. All selected cuts and their images matched the raw files. The [query check](Kolakoski_Continuation/research_2026-12-15/verify_high_samples.py) agreed for both K and W.
+
+**Four papers on phases, proposed for review**
+
+* The [invariant events](Kolakoski_Continuation/research_2026-12-15/walk_tail.md) of the random walk law equal those determined by increasingly remote observations of the starting phase list and the past. The information per output color that survives in the limit is either zero or at least three fifths of a bit. The zero case is equivalent to horizontal ergodicity. If the law is nonergodic, the [odd phase graph gaps](Kolakoski_Continuation/research_2026-12-15/walk_energy.md) at exponentially growing ranks have summable maxima over dyadic bands.
+* At a [canonical site](Kolakoski_Continuation/research_2026-12-15/walk_typical.md) the log path count from the largest possible ancestor grows at a rate between 0.24812995 and 0.24855260 nats per step. Two integer calculations using [column products](Kolakoski_Continuation/research_2026-12-15/data/walk_columns.csv) and [row products](Kolakoski_Continuation/research_2026-12-15/data/walk_typical.csv) agree on all finite increments through 21 trits of earlier history. The [upper estimate](Kolakoski_Continuation/research_2026-12-15/data/walk_majorant.csv) covers 387,420,489 blocks at depth 18.
+* For two paths through the same random column, count [matches at distinct sites](Kolakoski_Continuation/research_2026-12-15/walk_matches.md) of the next n colors after n steps. A lower limit of the nth roots of these probabilities at most 0.7002 would prove horizontal ergodicity of both the canonical and random walk laws. A bound of 0.75785 would suffice for the walk law alone. At 13 steps the [census](Kolakoski_Continuation/research_2026-12-15/data/walk_matches.csv) covers all 67,108,864 initial lists and gives a root of about 0.49794. An [independent computation](Kolakoski_Continuation/research_2026-12-15/verify_walk_matches.py) checks every list through seven steps. The asymptotic bounds remain open.
+* The [short edition](Kolakoski_Continuation/research_2026-12-15/reading/rates.pdf) has 14 pages. The [report](Kolakoski_Continuation/research_2026-12-15/reading/report.pdf) has 78, with the new results on pages 69–71. The [collected notes](Kolakoski_Continuation/research_2026-12-15/reading/notes.pdf) have 1,189 pages, with 374 notes and 3,710 checked local links. The [instructions](Kolakoski_Continuation/research_2026-12-15/REPRODUCE.md) include both local replays and full recomputation commands. The extended checks of the [earlier snapshot](https://github.com/mingweiw/Kolakoski-4/commit/d6576999c3ceed5e59687a7a190a930db513610c) completed successfully in 268 minutes.
+
+**Investigations in progress**
+
+All earlier investigations are preserved. The large scans below continue separately from these completed calculations.
+
+| Subject | Current status |
+|---|---|
+| Index and direct counts | The third and fourth lifts reached 159,402,716,181,288,305 digits. The packed directory has 2,681,902 main and 30,109 driver records. The general replay has matched 39 queries in the earlier reader and the saved lifts. Its remaining expansion and boundary checks are running. Retain the four-pass directory until that audit finishes. Its SHA-256 is `56954bee0d157318490a914efdf20bf7486b735ebbe18a0d976edec6bc6b2573`. |
+| Phase lists | Continue the census to depth 14, investigate upper bounds for repeated phases and how much information can survive. Determine whether endpoint laws are unique in fixed columns. |
+| Ordinary frequencies | Continue the global match criterion, control of intermediate tile lengths, upper-parent tails, two-height localization, and the transfer to digit and word frequencies for W. Both ordinary and shifted tile scans to 28 are running. The saved tables extend through 27. |
+| Aligned addresses | The [depth-33 table](Kolakoski_Continuation/research_2026-12-15/data/aligned_jobs33.csv) covers 9,091,365,368,377,788 sites through job 428713. The next segment is 428714 through 436905, with a final target of 524288 exclusive. |
+| Factors and coverage | Forward factor scan with arguments `35 38 --forward`, planned reverse replay, both coverage passes, parity comparisons, ordinary substring tests, stopped blocks, joint stopping counts, rectangles through 22 and depth-33 moments remain active. |
+| Returns and full language | Continue the height-24 four-return and triple counts, spacing through lag 8,192, paired changes through a million, and both length trees through generation 32. |
+
 ## 17 December 2026, 21:59
 
 The [previous checkpoint](https://github.com/mingweiw/Kolakoski-4/commit/b8bb8dbfd68ce536fe8b265df21b732bccbddcd0) was verified by Git and the GitHub reference on the public branch `research/continuation-2026-12`. The ordinary half-density problem remains open. The [seven papers on the boundary walk](Kolakoski_Continuation/research_2026-12-15/reading/walk.pdf) contain proposed proofs for review.

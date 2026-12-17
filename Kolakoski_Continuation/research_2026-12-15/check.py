@@ -203,7 +203,7 @@ def run(group, extended):
                  "verify_likelihood_bands.py", "verify_relative_lengths.py",
                  "verify_shifted_cuts.py", "verify_cut_walk.py", "verify_walk_words.py",
                  "verify_walk_phases.py", "verify_walk_law.py", "verify_walk_shift.py",
-                 "verify_walk_fixed.py"):
+                 "verify_walk_fixed.py", "verify_walk_matches.py", "verify_walk_typical.py"):
         plain["counts"].append(test + (" --extended" if extended else ""))
     plain["counts"].append("walk_moments.py --check data/walk_moments.csv" +
                            (" --through 24 --literal 10" if extended else ""))
@@ -233,7 +233,7 @@ def run(group, extended):
     plain["words"].append("verify_lines.py" + (" --extended" if extended else ""))
     plain["words"].append("verify_siblings.py" + (" --extended" if extended else ""))
     plain["words"].append("verify_sibling_cost.py")
-    plain["words"].extend(["long_index.py data/word_index_long.bin","verify_spans.py",
+    plain["words"].extend(["long_index.py data/word_index_long.bin","verify_high_samples.py","verify_spans.py",
                            "million_pair.py"])
     for test in ("verify_spacing.py","verify_distance.py","verify_boxes.py",
                  "spacing_targets.py","verify_axes.py","verify_circle_gaps.py"):

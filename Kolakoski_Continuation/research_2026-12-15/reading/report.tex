@@ -2079,6 +2079,74 @@ Each case specifies a top triple and the entering colors. At depth 14 the minimu
 Every limit has a unique two-sided extension almost surely. Moving by any fixed number of sites preserves null sets. Its local probability ratio can be computed from a finite string by reading to a common reset. It remains open whether the walk has a unique limit. Ordinary horizontal sampling gives a different probability law and the ordinary density question remains open.
 \source{See \file{walk_fixed.md}, \file{walk_fixed.cpp}, \file{verify_walk_fixed.py} and \file{data/walk_fixed.csv}.}
 
+\sheet{Phase lists}{When two different sites agree}{phasematches}
+Write down the colors that a site would see at the next \(n\) run starts, always moving to the beginning of its run. Can two paths retain the same list even after they separate?
+
+\sub{Share the colors, toss the coins separately}
+Choose \(2n\) fair integration colors at the successive starts from one site. Walk \(n\) steps twice, tossing an independent coin each time to visit a run start or the site immediately before it. Compare the \(n\) remaining colors at the two endpoints. Write \(D_n\) for the probability of a match at \emph{different} sites.
+
+\focus{A SUFFICIENT TEST}{If \(\liminf_n D_n^{1/n}\le 0.7002\), both the canonical law and the random walk law are horizontally ergodic. A bound of \(0.75785\) would suffice for the walk law alone. Neither bound has been proved.}
+
+\sub{Taking the \(n\)-th root of each probability}
+\PhaseChart
+The dashed levels apply to the green series in the limit. A meeting at the same site always gives a match. Those meetings alone have exponential factor about \(0.708635\), so including them would make the stronger test impossible.
+
+\sub{What the computation checked}
+At step 13 the enumeration covers all \(67\,108\,864\) starting lists. Among \(2^{52}\) ordered experiments, \(520\,973\,298\,976\) agree at different sites. The probability is about \(0.000116\), against \(0.006500\) for the same site. The maximum number of reachable sites with any one list is five. A separate calculation checked every starting list through step seven.
+\source{See \file{walk_matches.md}, \file{data/walk_matches.csv} and \file{verify_walk_matches.py}.}
+
+\sheet{Phase lists}{Information that survives the walk}{phaseinfo}
+The random walk law uses fresh integration colors and sides. The canonical law assigns equal probability to every address of a given depth. The two laws assign very different probabilities to long strings. The previous page gives a common finite experiment for testing them.
+
+\sub{The random walk law}
+Fix the number \(m\) of output colors. Start from a fair list of \(n+m\) colors. After \(n\) random sides, how much can the remaining \(m\) colors tell us about the initial list? First send \(n\) to infinity, then let \(m\) grow.
+
+\focus{AN INFORMATION GAP}{The limiting information per output color is either zero or at least three fifths of a bit. Zero is equivalent to horizontal ergodicity of the walk law.}
+
+A horizontal component records the events unchanged when the observation point moves by one digit. Some parent components have two possible child components. In the random walk model these two are equally likely. The fraction of parents with a split equals the limiting information per color. A parity argument comparing two complementary descendants gives the three-fifths lower bound whenever splitting occurs.
+
+If splitting occurs, many eigenvalues of the phase graph must approach one. Even the largest gap from one among the first \(\lfloor 2^{0.59h}\rfloor\) odd eigenvalues, in decreasing order, must have summable maxima over dyadic bands of heights \(h\).
+
+\sub{The canonical law}
+An address specifies a digit and a list of decisions with three choices at each step. Under the canonical law the decisions are independent and uniform. How many paths \(M_n\) come to the chosen site from its largest possible ancestor \(n\) steps back?
+
+\[
+       \frac{\log M_n}{n}\longrightarrow\ell,\qquad
+                   0.24812995<\ell<0.24855260 .
+\]
+
+Adding older trits can only increase the factor by which a new final trit multiplies the path count. Two paths reversing order must have crossed at a common site, where they can exchange their remaining steps. This gives a monotone lower bound. Two integer programs verify it through 21 decisions of earlier history. A third bounds the contribution of the next decision uniformly in all prior states.
+
+If the canonical law were nonergodic, a typical long tile would have to contain many repeats of a shorter address. The path estimate gives many routes to both members of most matching pairs. Counting those routes gives the \(0.7002\) threshold. Ordinary frequencies in the prescribed sequence still require a transfer from the canonical law.
+\source{See \file{walk_tail.md}, \file{walk_energy.md}, \file{walk_typical.md} and \file{verify_walk_typical.py}.}
+
+\sheet{Density}{A hundred quadrillion digits}{highsamples}
+How many twos are there in the first \(10^{17}\) digits of \(K=122112122\ldots\)? The sequence is too large to store digit by digit in the present computation. Instead we track run boundaries and integrate only small stretches at full resolution.
+
+\focus{ONE EXACT PREFIX}{There are \(50\,000\,000\,022\,520\,652\) twos and \(49\,999\,999\,977\,479\,348\) ones. The share of twos is \(0.50000000022520652\).}
+
+\sub{Four finite observations}
+For each length the table gives the excess of twos over ones. Deleting the initial 1 gives \(W\). Using \(W\) at the same length can increase the excess by two.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\hd{Length}&\hd{Digits}&\hd{Excess in \(W\)}&\hd{Excess in \(K\)}\\
+\midrule
+\HighRows
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Two cuts determine the part to expand}
+Let \(S(t)\) be the sum of the first \(t\) digits of \(W\). This is also the start of run \(t\) when numbering the runs from zero. Keep the positions \(x=S^{31}(t)\) of a sparse collection of cuts. Applying \(S\) to both ends of each pair \((t,x)\) gives \(u=S(t)\) and \(y=S(x)=S^{31}(u)\). Lifting a whole list of cuts this way extends its range. At the end of four passes the last image is \(159\,402\,716\,181\,288\,305\).
+
+The two cuts surrounding \(10^{17}\) are \(31\,805\,363\,260\) digits apart in \(W\) but just \(110\,565\) letters apart in the driver 31 levels above. At the left cut we know the sum \(y\) exactly. Integrating the driver segment with the recorded colors and adding up to the target gives the sum at \(10^{17}\). Continue to the right cut and check the position, sum and all colors.
+
+\sub{What the independent check uses}
+A standalone program starts from the same four pairs of cuts. It reconstructs the driver intervals from the run equation and repeats the counts with two different dictionary heights. The results agree with the directory queries. To check the absolute values of the cuts themselves one can rerun the longer lift computations. The four observations do not bound intermediate fluctuations or establish the limiting proportion.
+\source{See \file{high_samples.md}, \file{high_samples.cpp}, \file{data/high_anchors.csv} and \file{data/high_samples.csv}.}
+
 \sheet{Density}{An estimate inside one tile}{tpools}
 There is also a finite bound using ordinary tiles with no length cap. Mark a physical site in the first \(D_N\) digits of \(W\). Take \(M\) to be the number of complete copies of its \(N\)-tile type. Undo the last \(k\) integrations. Among the resulting letters let \(p(v)\) be the fraction generating the type \(v\) at depth \(k\). Write \(L_i(v)\) for its length after just \(i\) integrations.
 \[
