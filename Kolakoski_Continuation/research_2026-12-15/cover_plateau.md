@@ -80,6 +80,7 @@ The [threshold table](data/cover_plateau.csv) gives the first order in each colu
 | 20 | 9,792–11,594 | 10,847 | 10,847 | 10,854 | 11,121 |
 | 22 | 22,047–26,082 | 24,412 | 24,412 | 24,442 | 25,043 |
 | 23 | 33,076–39,113 | 36,626 | 36,626 | 36,672 | 37,571 |
+| 24 | 49,621–58,667 | 54,946 | 54,946 | 55,022 | 56,372 |
 
 For instance at \(n=7,229\), there are exactly \(2^{7612}\) optimal count vectors, all balanced, at period 2,324,522,934. At \(n=279\) the dimension is 40 with only 36 independent swaps. Some optimal circles have nonzero digit excess even at the full cost. At \(n=10,847\) there are also four extra dimensions, yet every optimum is balanced. The [complete counts](cover_faces.md) show exactly how many choices remain at each subsequent order.
 

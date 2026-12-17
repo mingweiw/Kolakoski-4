@@ -1815,6 +1815,109 @@ Take \(k=\lfloor N/3\rfloor\). The last two columns concern \(F'=C(R-1)\), a rat
 The entropy lost relative to fair bits in the sample \(p\) is at most \(\log R\). In each precursor, replace its final \(m+1\) bits by fresh fair bits. Averaged over the precursor levels, the cost of this change in relative entropy is at most \((m+1)\log R/(k-m)\). The replacement gives exactly uniform \(m\)-slots after weighting by length. Controlling the change in this weighting and sliding overlapping trit windows give the bound above.
 \source{See \file{two_samples.md}, \file{tile_tails.md} and \file{verify_two_samples.py}.}
 
+\sheet{Smooth words}{Testing balance with two neighbors}{changes}
+Choose a uniform smooth word of length \(n\) and then a uniform one of its \(n-1\) adjacent pairs. Write \(P(n)\) for the number of words and \(A(n)\) for the total number of changes over those words. A word contributes one per unequal pair, without wrap-around. Define
+\[
+   c(n)=\frac{A(n)}{(n-1)P(n)},\qquad
+   D(n)=3A(n)-2(n-1)P(n).
+\]
+\focus{A ONE-SIDED TEST}{The proposed proof gives \(c(n)\ge 2/3\) for \(n\equiv0,1\bmod 3\). At the remaining lengths it gives \(c(n)\ge 2/3-2/((n+4)(n-1))\). Convergence to \(2/3\) along the multiples of three alone is equivalent to digit proportions concentrating about one half at \emph{every} large length in this experiment.}
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\hd{Length}&\hd{Words}&\hd{Changes}&\hd{Residual \(D(n)\)}\\
+\midrule
+32&782&16,152&\( -28\)\\
+48&2,154&67,520&84\\
+100&13,810&911,548&264\\
+1,000&6,867,214&4,573,591,528&81,012\\
+10,000&3,515,336,926&23,433,250,238,492&42,869,328\\
+100,000&1,713,660,526,850&114,242,898,860,353,448&18,532,114,044\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only seven lengths through 300 have a negative residual. They are \(2,5,14,20,23,29,32\). At length \(100{,}000\) the change probability is about \(3.60\cdot10^{-8}\) above two thirds.
+
+\sub{Why right-special words matter}
+A word is right special when both digits can follow it. Its suffixes are also right special. The tree obtained by extending these words on the left branches exactly at the strong words. Assign one new path at each branch, with the first extension chosen to increase the magnitude of the digit excess. These disjoint paths preserve much of any large imbalance for many steps. An exact identity after exchanging the digits then bounds that imbalance using \(D(n)\).
+
+Every smooth word of length at least two can be written as two overlapping pieces, the first right special and the second left special. Across all inverse-derivative families each possible first piece occurs exactly twice before the second is chosen. This yields the needed comparison of second and third moments. The direct verification reconstructs 82,148 words of lengths 2 to 64.
+
+\sub{What convergence would give}
+Under the equivalent conditions the full counting exponent takes its minimal value \(1+\log_{3/2}2\). For each fixed window length the first, last and uniformly placed windows all approach their canonical laws. The limit of \(c(n)\) is unknown here. Even a proof of this convergence would concern uniform smooth words, leaving the prescribed classical word to be studied separately.
+\source{See the ten-paper edition \file{reading/changes.pdf}, especially \file{bulk_equivalence.md}. Run \file{python3 -B check.py --only changes --extended}.}
+
+\sheet{Sampling}{The shortest circles need not all balance}{shortest}
+A circle containing every smooth word of length \(n\) may include extra windows. The \emph{local} version requires every window to be smooth. Each problem also makes sense on a line, counting only windows that fit. The entries below are the smallest numbers of sites for those four tasks.
+
+\begin{center}\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(n\)&\hd{Words}&\hd{Free circle}&\hd{Local circle}&\hd{Free line}&\hd{Local line}\\
+\midrule
+6&18&18&18&23&23\\
+11&62&88&98&92&100\\
+52&2,666&4,052&4,366&4,056&4,311\\
+279&223,242&340,246&354,294&340,254&353,859\\
+300&266,250&354,294&354,294&354,330&354,359\\
+679&2,398,298&3,188,344&3,188,646&3,188,359&3,188,782\\
+1,019&7,178,510&9,563,954&9,565,938&9,563,962&9,566,141\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\focus{THE FIRST EXCEPTION}{Every shortest free circle has equally many ones and twos. With the local rule, a shortest circle can be unbalanced. The first case is \(n=52\), with 2,182 ones and 2,184 twos. Among the first 300 orders, 32 admit an unbalanced shortest local circle.}
+
+\sub{How the four costs are certified}
+Represent every required word as an arrow from its prefix of length \(n-1\) to its suffix of that length. An exact-frequency circuit shows that these arrows form a connected graph. A circular walk needs equal numbers of arrivals and departures at every vertex. At a vertex with one excess arrival, buy a path to some vertex with one excess departure. Minimize the sum of the path lengths over all pairings. For the local rule use only the required arrows. For the free rule allow all binary arrows.
+
+For a line one pair may be left unmatched and the first \(n-1\) digits must be supplied. This is why an optimal local line can sometimes be shorter than an optimal local circle. The stored certificates give actual digit strings and lower bounds.
+
+\sub{Counting entire sets of optimal solutions}
+The vector of occurrence counts has one entry for each required word. At order 279 there are precisely \(81\cdot2^{32}\) optimal local vectors and \(11/27\) of them are balanced. An example attaining the largest excess has 177,149 twos. Raising the order by one leaves \(2^{28}\) vectors, all balanced. By order 285 just one remains, through order 301.
+
+The compressed graph records how long each vector remains optimal. At order 54,946 it gives \(3^{36}2^{227524}\) optimal vectors, all balanced. By order 56,372 there is just one. These counts distinguish vectors. Many Euler circuits can realize the same vector.
+\source{See \file{reading/cover.pdf}, \file{cover_faces.md} and \file{data/cover_faces.csv}. Run \file{python3 -B check.py --only shortest}.}
+
+\sheet{Circles}{What a periodic sample adds to a prefix}{supplement}
+Use the odd circle at round 24. Its length is \(L=3{,}673{,}839{,}902{,}589{,}915\). Take the first \(L\) digits of \(K\) as a second sample. A word must lie entirely within either sample, with wrap-around allowed on the circle. Both samples contain every smooth word of derivative height at most 29.
+
+\sub{Height 30 at equal sample sizes}
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\hd{Where the word occurs}&\hd{Distinct words}\\
+\midrule
+Both samples&105,091,992,717,349,395,955\\
+Classical prefix alone&11,941,318,957,929,476\\
+Circle alone&12,001,171,001,071,705\\
+Neither&1,247,799,764,850\\
+\bottomrule
+\end{tabular}
+\end{center}
+The common omissions occupy just 34 inverse-derivative families. Each family allows a range of left and right endpoints. Counting their pairs gives the large number of words in the last row. The shortest common omission has length 464,421.
+
+\sub{A longer prefix}
+Next take a prefix of \(D_{33}=11{,}118{,}121{,}133{,}111{,}046\) digits with the same circle. Here the prefix by itself covers every smooth word through height 30. At height 31 the two samples together miss 26,799 families. They fail together on exactly one word at the first missing length 668,429.
+\focus{LENGTH ONE MILLION}{Of 912,143,297,883,050 smooth words, the prefix misses 76,586,305,405. The circle supplies 72,701,983,652 of those, leaving 3,884,321,753 missing.}
+
+\sub{The shortest prefix when the circle is available}
+Through length 445,685 the circle suffices by itself. The shortest classical prefix needed after that has length \(n+u+1\) on each of 27 intervals, through length 1,001,871. For instance at length 500,000 the prefix needs exactly 4,057,861,563,004,332 digits. Among the last intervals are
+\begin{center}\small
+\begin{tabular}{@{}rr@{}}
+\toprule
+\hd{Interval of \(n\)}&\hd{Offset \(u\)}\\
+\midrule
+668,429--669,479 &11,158,632,068,781,771\\
+690,052--701,480 &19,102,104,572,381,767\\
+701,481--1,001,871&31,518,785,095,253,056\\
+\bottomrule
+\end{tabular}
+\end{center}
+\source{See \file{circle30.md}, \file{circle31.md}, \file{circle_supplement.md} and \file{data/supplement_all.csv}. Run \file{python3 -B check.py --only supplements}.}
+
 \sheet{Guide}{How to check the work}{guide}
 The archive contains the original journal in \file{Kolakoski_Continuation} and the additional work in the subdirectory \file{research_2026-12-15}. The proofs are working papers and have not been independently peer-reviewed.
 

@@ -52,7 +52,7 @@ All four exceptional options expire at 280. The next table gives total counts at
 | 282–284 | 16 | 1 |
 | 285–301 | 1 | 1 |
 
-At \(h=20,21,22,23\) each exceptional component has 50 vertices, dimension six and five swaps. Each gives 48 choices at the first full-cost order, with 16 choices outside the swap family. They all have zero excess. In particular there are balanced vectors that cannot be obtained by swapping.
+At \(h=20,21,22,23,24\) each exceptional component has 50 vertices, dimension six and five swaps. Each gives 48 choices at the first full-cost order, with 16 choices outside the swap family. They all have zero excess. In particular there are balanced vectors that cannot be obtained by swapping.
 
 | First full-cost order | Exceptional components | All vectors |
 |---:|---:|---:|
@@ -60,6 +60,7 @@ At \(h=20,21,22,23\) each exceptional component has 50 vertices, dimension six a
 | 16,273 | 4 | \(81\cdot2^{29608}\) |
 | 24,412 | 8 | \(6561\cdot2^{58864}\) |
 | 36,626 | 24 | \(3^{24}\cdot2^{115216}\) |
+| 54,946 | 36 | \(3^{36}\cdot2^{227524}\) |
 
 The [table](data/cover_faces.csv) lists one row per constant interval and excess. Its last two columns give the exponent \(p\) and odd part \(m\) of the count \(m2^p\). Endpoints are inclusive. The [raw data](data/cover_faces.txt.gz) from the [compiled graph](cover_plateau.cpp) give each height, the exceptional components, retained edges, grouped swap expiries in the other components and the totals. The [checker](count_faces.py) runs the enumeration, verifies all three thresholds at and beyond the first full cost, and compares the distributions to direct word-graph counts whenever available. It can also regenerate all the compressed graphs.
 

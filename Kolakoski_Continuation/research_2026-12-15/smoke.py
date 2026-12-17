@@ -120,6 +120,53 @@ def word_tests(run, tmp):
     assert first[4] == subset("appearance_summary", only(13))[1].split(",")[5]
 
 
+def change_and_circle_tests(run,tmp):
+    """Changes, shortest tours, circle keys and the wide phase representation."""
+    strong=(DATA/"strong_levels.csv").read_text()
+    for mode in ([9],["--raw",4]):
+        match("all adjacent changes",run("bulk_counts",*mode,*range(1,301),stdin=strong),
+              subset("bulk_changes",through(300)))
+    match("four minimum lengths",run("cover_tours",52,"tours.txt"),
+          subset("cover_tours",through(52)))
+    match("weighted tree",run("cover_tree",52,*range(1,53)),subset("cover_tree",through(52)))
+    sample="\n".join((tmp/"tours.txt").read_text().splitlines()[-7:])+"\n"
+    cert=run("cover_tree",52,"--check",stdin=sample)
+    assert cert[0]=="n,words,variant,sites,covered,extra_starts"
+    rows=[list(map(int,x.split(","))) for x in cert[1:]]
+    n,p,_,*sizes=map(int,subset("cover_tours",only(52))[1].split(","))
+    assert [r[:5] for r in rows]==[[n,p,i,k,p] for i,k in enumerate(sizes)]
+    assert rows[1][5]==rows[3][5]==0
+    match("cost thresholds",run("cover_plateau",14,stdin=strong),
+          subset("cover_plateau",through(14)))
+    ask="height,key\n"+"".join(f"9,{k}\n" for k in range(1<<10))
+    direct=run("circle_targets",9,4,stdin=ask)
+    assert len(direct)==1025
+    match("reverse circular phases",run("circle_targets",9,4,"reverse",stdin=ask),direct)
+    ix=DATA/"word_index.bin"
+    long_ix=DATA/"word_index_long.bin"
+    ask="j,height,key\n"+"".join(f"9,9,{k}\n" for k in range(1<<10))
+    hits=run("first_supplement",ix,9,60001,stdin=ask)
+    assert len(hits)==1025
+    match("supplementary cuts",run("first_supplement",ix,9,60001,"reverse",stdin=ask),hits)
+    h=14
+    sites=2*3**(h+2)
+    ref=run("two_prefixes",ix,h,sites)
+    assert len(ref)>1
+    for mode in ([],["reverse"]):
+        match("wide phase mask",run("cover32",ix,long_ix,h,*mode),ref)
+    rows=run("range_sets",h,sites,stdin="\n".join(ref)+"\n")
+    gaps=[f"{h+2},{h},"+",".join(r[:2]+r[3:]) for r in (x.split(",") for x in rows[1:])]
+    with gzip.open(DATA/"missing.csv.gz","rt") as stream:
+        next(stream)
+        wanted=[]
+        for line in stream:
+            n,t=map(int,line.split(",",2)[:2])
+            if n>h+2:break
+            if n==h+2 and t==h:wanted.append(line.strip())
+    assert wanted
+    match("wide gap rectangles",[""]+sorted(gaps),[""]+sorted(wanted))
+
+
 def test(bin_dir, tmp, avx):
     env = {**os.environ, "OMP_NUM_THREADS": "2", "OMP_DYNAMIC": "FALSE"}
     def run(prog, *args, stdin=None):
@@ -531,6 +578,7 @@ def test(bin_dir, tmp, avx):
                 for k in (6, 10, 14, n-1):
                     match("batch uneven split", run("nested", path, k, "--batch"),
                           run("nested", path, k))
+    change_and_circle_tests(run, tmp)
     word_tests(run, tmp)
     for last, depth in ((16, 15), (17, 16)):
         path = tmp / f"lanes-{depth}.csv"

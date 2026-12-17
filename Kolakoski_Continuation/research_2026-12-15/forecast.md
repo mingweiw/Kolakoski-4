@@ -39,7 +39,7 @@ The [prediction criterion](moving_prediction.md) can use either binary gain. By 
 
 ## 2. Seven statistics
 
-The [score file](data/forecast.csv) covers \(5\le N\le32,\ 1\le h\le N-4\). An integer \(d\) in any of the last seven columns means that the **total** lies in \([d,d+1]10^{-9}\). Before the three gains come the two scores
+The [score file](data/forecast.csv) covers \(5\le N\le33,\ 1\le h\le N-4\). An integer \(d\) in any of the last seven columns means that the **total** lies in \([d,d+1]10^{-9}\). Before the three gains come the two scores
 \[
               \sum_{z_k>0}\frac{(x_k-y_k)^2}{z_k},\qquad
               \sum_{c_k>0}\frac{(3x_k-c_k)^2}{c_k}.
@@ -62,6 +62,7 @@ The second total gives the [physical graph error](physical_gap.md) upon division
 | 30 | 26 | .518735 | .513921 | 1.032656 | .535023 | .535078 |
 | 31 | 27 | .518829 | .514064 | 1.032893 | .535088 | .535104 |
 | 32 | 28 | .518873 | .514128 | 1.033001 | .535221 | .535237 |
+| 33 | 29 | .518964 | .514198 | 1.033163 | .535306 | .535314 |
 | Poisson | | .519036 | .514261 | 1.033296 | .535389 | .535389 |
 
 The largest observed repeat gain per list over the **whole** table is about \(0.938470\) at \(N=25,h=5\). The largest digit gain per list is about \(0.720036\) at \(N=22,h=4\). No uniform upper bound over uncomputed prefixes follows.
@@ -75,7 +76,7 @@ Write \(Z_m\) for a Poisson variable of mean \(m\) and \(A_m=E f(Z_m)-f(m)\). Su
 \]
 For either square-root column use \(2E(\sqrt{Z_\mu}-\sqrt\mu)^2\), with the same marginal for counts sampled either uniformly or with length weights. Thus the comparison needs no joint Poisson assumption. Convergence in distribution to those marginals, together with uniform integrability of the corresponding \(f\)'s, would imply the first three limits at fixed \(\mu\). For the square-root columns, uniform integrability of the counts suffices. No such convergence is proved here.
 
-The [distance file](data/phase_poisson.csv) uses \(N-h=4,\ldots,8\) and gives eight total variation distances to the specified Poisson laws. The columns are for \(y,x\), both digits pooled, \(z,c,b\), the pooled counts weighted by \(L_a\), and the output counts weighted by child lengths. For instance at \(N=29,h=25\), the distances for the pooled counts, list counts and length-weighted pooled counts are \(0.000148590,\ 0.000379843,\ 0.000161322\), respectively. At \(N=32,h=28\) the corresponding distances are \(0.000087663,\ 0.000085129,\ 0.000087031\). The first and last use mean eight, the middle one mean sixteen. See [one-sided tests](count_tails.md) for the distinction between the behavior of an unlabeled histogram and a conclusion about actual word frequencies.
+The [distance file](data/phase_poisson.csv) uses \(N-h=4,\ldots,8\) and gives eight total variation distances to the specified Poisson laws. The columns are for \(y,x\), both digits pooled, \(z,c,b\), the pooled counts weighted by \(L_a\), and the output counts weighted by child lengths. For instance at \(N=29,h=25\), the distances for the pooled counts, list counts and length-weighted pooled counts are \(0.000148590,\ 0.000379843,\ 0.000161322\), respectively. At \(N=32,h=28\) the corresponding distances are \(0.000087663,\ 0.000085129,\ 0.000087031\). At \(N=33,h=29\) they are \(0.000051437,\ 0.000080206,\ 0.000046242\). The first and last use mean eight, the middle one mean sixteen. See [one-sided tests](count_tails.md) for the distinction between the behavior of an unlabeled histogram and a conclusion about actual word frequencies.
 
 ## 4. Checks and precision
 

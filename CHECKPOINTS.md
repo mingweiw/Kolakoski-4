@@ -2,6 +2,29 @@
 
 The [source journal](Kolakoski_Continuation/README.md) is the extracted 14 December archive. The [continuation](Kolakoski_Continuation/research_2026-12-15/README.md) contains the research since then. Proofs are offered for review. The ordinary half-density conjecture for the classical sequence is still open. Times below are UTC. The [claims table](Kolakoski_Continuation/research_2026-12-15/claims.tsv) distinguishes proposed theorems, conditional tests and finite results. Use the Markdown sources for updates between PDF editions.
 
+## 17 December 2026, 16:30
+
+[Previous checkpoint](https://github.com/mingweiw/Kolakoski-4/commit/19254ec5092659ba940c11d07919638d340a64b4) verified by matching the local commit, Git remote branch and GitHub ref. All work stays on `research/continuation-2026-12`. The original archive is unchanged.
+
+**Recorded.** The [new criterion](Kolakoski_Continuation/research_2026-12-15/bulk_equivalence.md) equates concentration of digit proportions about one half in uniform smooth words with a one-sided bound on the mean probability of a change at lengths divisible by three. The proof uses overlapping right- and left-special words. The related estimate covers first, last and uniformly placed windows. The setting is the full finite language. The classical word still requires a separate argument.
+
+* Two recursions reproduce all eight columns of the 411-row [table of changes](Kolakoski_Continuation/research_2026-12-15/data/bulk_changes.csv) through length 100,000. Direct tests of the overlap argument cover 82,148 words at lengths 2–64.
+* The shortest-circle calculation now reaches height 24. At order 54,946 all the optimal local count vectors are balanced. The reverse search of the level-31 circle targets reproduces the 3,106,783 rows in the forward run byte for byte.
+* The [larger triple search](Kolakoski_Continuation/research_2026-12-15/triple_extension.md) finds 40,480 candidates through lag 1,536. The two lift procedures agree at all 80,836 nodes. The claimed last block length with span at most 50 times the length remains 105,228 through the larger bound of 10^12807. Two intervals of the minimum-span calculation have only upper bounds. The earlier candidate tables and identifiers are preserved.
+* The enlarged phase-count data cover 372,484 histogram rows, 1,080 Poisson comparisons and 5,220 tail tests. Every earlier row is preserved.
+* The collected notes and index include 345 papers. The report has 62 pages. The triple extension brings the Markdown count to 346 with 3,334 checked local links. The extended checks for changes, shortest circles and circle supplements passed, as did both generations of the triple checker. Use the [reproduction guide](Kolakoski_Continuation/research_2026-12-15/REPRODUCE.md) for the precise tests.
+
+**In progress.** Earlier investigations continue unless recorded complete above. Scratch files from active computations are kept separate from the data tables.
+
+| Investigation | Resume and verification |
+|---|---|
+| Typical balance | Seek a bound on the right-special second moment and study the converse from the minimal exponent. The larger change calculation uses cut 23, overlaps at length 100,000 and targets one million. |
+| Triple enumeration | The early 5,880 cases agree across two traversals. The additional 34,600 come from the height-ten traversal. Independently enumerate every even lag 1,026–1,536 with the height-nine traversal and compare sorted rows. Check compatible overlapping triples and the wider index for classical examples. |
+| First appearances | Complete both directions of the height-32 coverage scan at prefix level 34. Compare missing masks, calculate interval offsets and isolate the first gap. The strong height-31 and singleton height-32 histograms are running. |
+| Finite circles | Finish the level-30 reverse supplemental scan. Compute height-25 thresholds, then reconstruct all optimal count vectors in compressed form. |
+| Forward tests | The phase-count histograms through prefix length 2^33 now pass the replay, derived tables and overlap checks. Investigate the lone count of 644 at height 24. Continue the level-27 two-sample counts, aligned counts, stopped rectangles and joint stops. |
+| Longer checks | Continue lifts, residue and parity counts, aligned passes, moments, spacing boxes, odd-frequency and factor calculations. The prior extended validation and a new build from source are running. |
+
 ## 17 December 2026, 15:45
 
 **Recorded.** The 87 checksums in the original journal pass. The continuation has 339 indexed notes in 13 parts, 3,252 verified local links, a report, an offline word explorer, the collected notes, computation sources and the tables used in the proofs. The latest individual notes extend beyond the collected PDF. See the [reproduction guide](Kolakoski_Continuation/research_2026-12-15/REPRODUCE.md) for commands, treatment of endpoints and resource requirements.

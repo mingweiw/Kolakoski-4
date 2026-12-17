@@ -93,7 +93,7 @@ def render(work,names,stem,intro):
     items,links=[],[]
     for i,name in enumerate(names,1):
         title,src=note(NOTES/(name+".md"),work,True)
-        code="0"+str(i)
+        code=f"{i:02d}"
         dest=address(name)
         links.append(r"\ArticleLine{"+code+"}{"+dest+"}{"+raw(title)+"}")
         content=src.read_text()

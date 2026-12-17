@@ -132,6 +132,8 @@ The [tail table](data/count_tails.csv) takes \(1/\eta=2,4,8,16\) and the three c
 
 At \(N=29,\ h=20\), all \(1\,048\,576\) lists have counts between 407 and 628. The mean is 512. At \(h=21\) the mean falls to 256 and 26 lists have fewer than 192 occurrences. The largest height tested with every count within a quarter of its mean is 20 for all positions and 19 for either single digit at this prefix. In each case the next height fails. Failure persists at every greater height by projection, since averaging numbers in the target interval preserves the interval.
 
+At \(N=33,\ h=24\) the minimum and maximum of the 16,777,216 counts are 390 and 644. A single list exceeds 640, and none fall below 384. At height 23 all counts lie in \([868,1205]\) and at height 25 there are 395 below 192. The largest passing height for all positions is therefore 23 for the two-sided quarter test and 24 for the lower test.
+
 At \(N=32,\ h=23\), **one** of the \(8\,388\,608\) lists prevents the upper quarter test from holding. It has count 643 against a threshold of 640. The smallest count is 391, above the lower threshold 384. At \(h=22\), the counts lie in \([869,1191]\) around the mean 1,024. Thus the largest two-sided height here is 22. If only the lower tail is checked it is 23, since 203 lists at height 24 fall below 192.
 
 The [exact checks](verify_count_tails.py) also verify monotonicity of both truncated excesses under each projection. Nothing in the finite cutoff at a fixed tolerance bounds its asymptotic growth.

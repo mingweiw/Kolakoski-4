@@ -204,6 +204,7 @@ def run(group, extended):
                  "verify_thirds.py", "verify_third_hits.py", "verify_prefix_cover.py",
                  "verify_marked_mass.py", "verify_triples.py", "verify_triple_hits.py"):
         plain["words"].append(test + (" --extended" if extended else ""))
+    plain["words"].append("verify_triples.py --long" + (" --extended" if extended else ""))
     for test in ("verify_front.py", "verify_higher.py", "verify_long_pairs.py"):
         plain["words"].append(test)
     plain["words"].append("verify_stopping.py" + (" --extended" if extended else ""))
@@ -233,6 +234,20 @@ def run(group, extended):
     for test in ("verify_odd_circles.py", "verify_rotations.py", "verify_tree_extensions.py",
                  "verify_tree_averages.py", "verify_majorization.py", "verify_periodic_paths.py"):
         plain["phases"].append(test + (" --extended" if extended else ""))
+    extra=" --extended" if extended else ""
+    plain["changes"]=["verify_dirichlet.py"+extra,
+                      "verify_bulk.py --table data/bulk_changes.csv"+extra,
+                      "verify_overlaps.py"+extra]
+    plain["shortest"]=[
+        "verify_tours.py"+(" --through 100" if extended else ""),
+        "verify_cover_tree.py"+(" --through 100 --enumerate 40" if extended else ""),
+        "verify_tour_balance.py"+(" --through 100" if extended else ""),
+        "count_shortest.py"+(extra or " --through 26"),
+        "verify_plateau.py"+(" --through 16 --extended" if extended else ""),
+        "count_faces.py", "extreme_local.py 279"]
+    plain["supplements"]=["verify_circle30.py"+extra, "verify_supplement.py"+extra,
+                          "verify_circle31.py"+extra, "verify_supplement31.py",
+                          "verify_minima31.py"+extra]
     for name, commands in plain.items():
         if group and name not in group:
             continue
@@ -255,6 +270,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--extended", action="store_true", help="increase the size of literal comparisons")
     parser.add_argument("--only", nargs="+", choices=("counts", "bounds", "returns", "words",
-                                                    "phases", "residues", "lengths"))
+                                                    "phases", "residues", "lengths", "changes",
+                                                    "shortest", "supplements"))
     options = parser.parse_args()
     run(options.only, options.extended)

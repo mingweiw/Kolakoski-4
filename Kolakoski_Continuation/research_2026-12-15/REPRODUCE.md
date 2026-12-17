@@ -22,6 +22,9 @@ Choose one check command. The last includes longer literal comparisons, extra en
 | phases | Spectral witnesses, weighted powers, lifts, group actions, optimal list sizes and canonical random laws |
 | residues | Pair counts, potentials, alternating sums and odd alphabets |
 | lengths | Growth, word counts, pressures, coding rates and inverse profiles |
+| changes | Two-digit test, word-count identities, moment transfers and endpoint decompositions |
+| shortest | Four minimum lengths, certificates, balance, cost thresholds and optimal count vectors |
+| supplements | Joint omissions of the periodic and classical samples, including the short height-31 families |
 
 `check.py` prints the underlying commands. For more detail run a named command from this directory with `--help`. The tests have different force. Reading coverage of the state ranges from a CSV guards against missing pieces. It cannot by itself show that the maximum in every piece is correct. The independent small computations and the selected long replays test the enumeration. The integer bounds downstream of those maxima are independently recomputed. For a theorem with an infinite quantifier, read the argument too.
 
@@ -254,6 +257,98 @@ python3 -B "$S/verify_axes.py" --extended --log axes23.log axes23b.log
 python3 -B "$S/verify_circle_gaps.py" --lost out/tree_lost23.csv --targets miss23.targets
 "$B/span_scan" "$S/data/word_index.bin" miss23.targets 26 9650000000 26 >miss23.hits
 python3 -B "$S/verify_circle_gaps.py" --scan miss23.hits --binary "$B/word_index" --depth 22 --extended
+~~~
+
+## Changes in all words of a given length
+
+The [individual proof](bulk_pointwise.md) gives a two-thirds bound and the [overlap proof](bulk_sides.md) concerns the whole distribution of digit counts. The published table counts **linear** pairs of consecutive digits. The last four columns are defined in the [algorithm](bulk_counts.md). The sharp-cutoff and linear-weight identities for windows are tested on every admissible string of up to six digits.
+
+~~~sh
+python3 -B "$S/check.py" --only changes --extended
+"$B/bulk_counts" 21 $(tail -n+2 "$S/data/bulk_changes.csv" | cut -d, -f1) \
+  < "$S/data/strong_levels.csv" > changes.csv
+cmp changes.csv "$S/data/bulk_changes.csv"
+for d in 4 9 15; do
+  "$B/bulk_counts" "$d" $(seq 1 250) 400 500 700 1000 \
+    < "$S/data/strong_levels.csv" > changes"$d".csv
+  cmp changes4.csv changes"$d".csv
+done
+"$B/bulk_counts" --raw 4 $(seq 1 250) 400 500 700 1000 \
+  < "$S/data/strong_levels.csv" | cmp - changes4.csv
+~~~
+
+The depth parameter trades memory against time. The last command checks the original four-root recursion independently of the paired traversal and precomputed full levels. The extended Python verification compares all word counts against the histograms, reconstructs the two-to-one maps through length 64 and enumerates the complete set of right-special descendants through eight stages.
+
+## Shortest circles and balance
+
+Use the [overview of the four minima](cover_paths.md) to distinguish allowing extra windows, requiring all windows to be smooth, and the analogous problems on a line. At 52 and 279 there are unbalanced solutions to the local problem. Different maximizing vectors and Euler circuits can give different correct digit strings. Compare their coverage, length and excess. The saved strings and the dual certificates can be checked without repeating the original optimization.
+
+~~~sh
+python3 -B "$S/check.py" --only shortest
+"$B/cover_tours" 300 tours.txt > tours.csv
+cmp tours.csv "$S/data/cover_tours.csv"
+python3 -B "$S/verify_tours.py" --through 300 --cert tours.txt
+"$B/cover_tree" 300 $(seq 1 300) > tree.csv
+cmp tree.csv "$S/data/cover_tree.csv"
+"$B/cover_tree" 1019 299 300 301 450 451 452 677 678 679 1017 1018 1019 \
+  > tree-large.csv
+cmp tree-large.csv "$S/data/cover_large.csv"
+for n in 679 1019; do
+  gzip -dc "$S/data/cover_$n.txt.gz" | "$B/cover_tree" "$n" --check \
+    | cmp - "$S/data/cover_$n.csv"
+done
+python3 -B "$S/verify_tour_balance.py" --through 300
+python3 -B "$S/count_shortest.py" --extended
+python3 -B "$S/extreme_local.py" 279 --literal --output local279.txt
+gzip -dc "$S/data/unbalanced279.txt.gz" | cmp - local279.txt
+H=$(tail -n1 "$S/data/cover_plateau.csv" | cut -d, -f1)
+"$B/cover_plateau" "$H" < "$S/data/strong_levels.csv" \
+    | cmp - "$S/data/cover_plateau.csv"
+python3 -B "$S/verify_plateau.py" --through 17 --extended
+python3 -B "$S/count_faces.py" --binary "$B/cover_plateau"
+~~~
+
+The last command rebuilds the compressed components and verifies the solutions for all listed ranges. The final data columns give each number as an odd part times a power of two. For a fresh optimization at 1,019 allow more than 10 GB of free memory and use the selected-order mode.
+
+~~~sh
+"$B/cover_tours" 1019 cert1019.txt 1019 > opt1019.csv
+"$B/cover_tree" 1019 --check < cert1019.txt | cmp - "$S/data/cover_1019.csv"
+tail -n+2 opt1019.csv | cmp - <(head -n1 cert1019.txt)
+~~~
+
+## Combining round 24 with a prefix of the classical word
+
+See [height 30](circle30.md), [height 31](circle31.md) and [the supplement](circle_supplement.md). The three Python comparisons with the compiled index replay actual word positions. The reverse runs scan from the opposite end of each checkpoint interval. Use Bash and preserve the full input headers.
+
+~~~sh
+python3 -B "$S/check.py" --only supplements
+IX="$S/data/word_index.bin"
+"$B/two_prefixes" "$IX" 30 3673839902589915 3706040377703682 > two30.csv
+{ gzip -dc "$S/data/tree_lost24.csv.gz"; cat two30.csv; } | \
+  "$B/range_sets" 30 24 3673839902589915 3706040377703682 > full30.csv
+gzip -dc "$S/data/circle30_ranges.csv.gz" | cmp - full30.csv
+{ echo N,height,phase,seed,minimum,left,right
+  awk -F, 'NR>1{print "32,30," $1 "," $2 "," $4 "," $5 "," $6}' full30.csv
+} | "$B/verify_ranges" 21
+python3 -B "$S/verify_circle30.py" --raw two30.csv --ranges full30.csv \
+  --binary "$B/word_index" --extended
+for mode in "" reverse; do
+  gzip -dc "$S/data/tree_lost24.csv.gz" | \
+    "$B/first_supplement" "$IX" 30 19327348979 $mode > first30"$mode".csv
+  gzip -dc "$S/data/supplement_first.csv.gz" | cmp - first30"$mode".csv
+done
+python3 -B "$S/verify_supplement.py" --first first30.csv --extended \
+  --binary "$B/word_index"
+"$B/short_minima" 31 671499 > short31.csv
+gzip -dc "$S/data/minima31.csv.gz" | cmp - short31.csv
+python3 -B "$S/verify_minima31.py" --raw short31.csv --targets need31.csv --extended
+for mode in "" reverse; do
+  "$B/circle_targets" 24 15 $mode < need31.csv > candidates31"$mode".csv
+  gzip -dc "$S/data/circle31_targets.csv.gz" | cmp - candidates31"$mode".csv
+done
+python3 -B "$S/verify_circle31.py" --raw candidates31.csv --need need31.csv \
+  --short short31.csv --binary "$B/word_index" --extended
+python3 -B "$S/verify_supplement31.py" --raw candidates31.csv --binary "$B/word_index"
 ~~~
 
 ## Canonical circular samples
@@ -498,11 +593,11 @@ python3 "$S/verify_clocks.py" --extended --write
 python3 -B "$S/verify_skew.py" --extended --write
 python3 -B "$S/verify_relative.py" --extended
 mkdir -p marg
-for h in {1..28}; do
+for h in {1..29}; do
   "$B/dyadic" "$h" "marg/$h.csv" "marg/$h.hist"
   awk -F, -v n="$((h+4))" 'NR==1 || $1==n' "$S/data/dyadic.csv" | cmp - "marg/$h.csv"
 done
-python3 -B "$S/verify_forecast.py" --extended --write --raw marg --top 28
+python3 -B "$S/verify_forecast.py" --extended --write --raw marg --top 29
 python3 -B "$S/verify_phase_poisson.py" --write
 python3 -B "$S/verify_count_tails.py" --write
 python3 -B "$S/verify_split_information.py" --write
@@ -565,6 +660,28 @@ A second driver enumeration accepts every even lag and tests the height-ten traj
 LC_ALL=C sort out/driver.csv >out/driver.sorted
 LC_ALL=C sort out/threes24.csv >out/threes.sorted
 cmp out/driver.sorted out/threes.sorted
+~~~
+
+For the [extended calculation](triple_extension.md), preserve the earlier identifiers by appending the new cases. The complete traversal through lag 1,536 can take hours. The level-24 mass comparison covers the first 512 even lags. All 768 also have independent word counts from the strong histograms. To use the saved calculations directly, run the final Python command without `--raw out/long`.
+
+~~~sh
+mkdir -p out/long
+"$B/triple_driver" 24 2 1536 out/long/driver.audit >out/driver1536.csv
+awk -F, 'NR==1 || $1<=1024' out/driver1536.csv | LC_ALL=C sort >out/early.sorted
+cmp out/early.sorted out/threes.sorted
+{ cat out/threes24.csv; awk -F, 'NR>1 && $1>1024' out/driver1536.csv; } >out/long/threes24.csv
+"$B/triple_lift" 24 42 22 <out/long/threes24.csv >out/long/raised24.csv
+"$B/triple_images" 24 36 <out/long/threes24.csv >out/long/length3.csv
+"$B/triple_windows" out/long/threes24.csv <out/long/raised24.csv >out/long/windows3.csv
+python3 -B "$S/verify_triples.py" --long --extended --raw out/long
+~~~
+
+A separate replay of the new lags starts over at each eligible endpoint and lifts from height nine. This is substantially slower. The comparison below is an additional check on the prefix traversal.
+
+~~~sh
+seq 1026 2 1536 | "$B/returns" 24 1536 --triples 1026 >out/again1536.csv
+awk -F, 'NR==1 || $1>1024' out/driver1536.csv | LC_ALL=C sort >out/extra.sorted
+LC_ALL=C sort out/again1536.csv | cmp - out/extra.sorted
 ~~~
 
 The checks of the exhibited classical positions are much faster than the search. The first command reads the three full blocks for each saved occurrence. The second reconstructs all twenty targets. The last two commands are optional. They scan candidate cuts and write examples to a separate directory for comparison. Additional occurrences are possible as the scanned prefix grows.
@@ -963,12 +1080,14 @@ node "$S/reading/verify_explorer.cjs" --extended
 
 ## Reading edition
 
-To produce the separate editions on near squares, the single-count criterion and the two-count criteria, use the same typesetting tools as for the main notes.
+Use the same typesetting tools for the short editions and the collected notes.
 
 ~~~sh
 python3 -B "$S/reading/make_periods.py" --work "$R/periods"
 python3 -B "$S/reading/make_count.py" --work "$R/count"
 python3 -B "$S/reading/make_blocks.py" --work "$R/blocks"
+python3 -B "$S/reading/make_cover.py" --work "$R/cover"
+python3 -B "$S/reading/make_changes.py" --work "$R/changes"
 ~~~
 
 The documents are readable as Markdown. Typesetting is optional and separate from the mathematical checks. The edition uses Pandoc, XeLaTeX, Noto Serif, Noto Sans and DejaVu Sans Mono. The required TeX packages are listed at the top of the style and report sources. Use a fresh output directory or `--refresh` after editing the conversion rules. Two passes resolve the cross-references.

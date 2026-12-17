@@ -96,6 +96,7 @@ part	source	status	result_or_question	finite_checks
 3	third_locations.md	mixed	Determines first occurrences of all 1,422 optimal words for 347 displacements admitting matches of a third of their separation.	verify_third_hits.py verify_thirds.py
 3	triple_returns.md	mixed	Reduces three equal strings to two simultaneous phase returns, with a uniform lower bound beyond the enumerated lags.	verify_triples.py interval_bounds.py
 3	triple_spans.md	finite	Determines the largest three-copy block with outer starts at most fifty block lengths apart through length 10^9361, including a witness in K.	verify_triples.py triple_example.py verify_triple_hits.py
+3	triple_extension.md	mixed	Extends the last three-copy length for span at most fifty block lengths through 10^12807 and gives exact minimum spans on 8,799,357 lengths.	verify_triples.py verify_triple_hits.py
 3	lag_cuts.md	finite	Replays matches at a fixed displacement using sparse cuts of the prescribed sequence.	verify_lags.py lag_cuts.py lag_paths.py
 3	prefix_motion.md	criterion	Ordinary digit frequency of any value requires the product of prefix length and the indicated phase movement to diverge.	verify_motion.py
 3	motion_scan.md	finite	Finds the first positive prefixes fixing all seven-bit and all eight-bit phases and counts the exceptions to quarter movement through the stated cutoffs.	verify_motion.py
@@ -207,6 +208,12 @@ part	source	status	result_or_question	finite_checks
 8	dirichlet_windows.md	mixed	Computes an exact overlap and bounds total variation on growing windows of the Dirichlet sample, with numerical bounds from the all-interval estimate.	verify_dirichlet.py
 8	bulk_changes.md	theorem	Relates the density of changes in all smooth words under critical sampling to the complexity exponent and the digit variance on right-special words.	verify_bulk.py
 8	bulk_windows.md	criterion	Converts convergence of the change rate into total variation estimates for growing windows at a uniform site or at the start of a smooth word.	verify_bulk.py
+8	bulk_pointwise.md	theorem	Bounds the average linear change probability at each individual length and gives a sign constraint in two of the three residue classes.	verify_bulk.py
+8	bulk_variance.md	theorem	Transfers moments along disjoint paths and improves the full-language bound relating the critical change frequency to the complexity exponent.	verify_bulk.py
+8	bulk_counts.md	mixed	Combines four right-special roots in one interval of suffix lengths and counts linear changes exactly at selected lengths through 100,000.	verify_bulk.py
+8	bulk_sides.md	theorem	Splits each smooth word into two overlapping pieces with bounded multiplicity and compares typical digit biases in the whole language and the right-special subset.	verify_overlaps.py
+8	bulk_equivalence.md	theorem	Proposes equivalence between digit concentration at individual lengths and a one-sided test of the mean fraction of unequal neighbors along multiples of three.	verify_overlaps.py verify_bulk.py
+8	bulk_individual_windows.md	criterion	Derives total variation bounds for the first, last and uniformly positioned windows of a uniform smooth word of an individual length from the right-special variance.	verify_overlaps.py verify_bulk.py
 8	variational.md	theorem	Expresses the full complexity exponent and extreme growth rates through entropy and length growth.	-
 8	fair_speed.md	theorem	Proves an almost sure growth rate for fair integrations simultaneously for all finite starting words.	-
 8	fair_windows.md	theorem	Characterizes the fair growth rate using two-letter frequencies along the integrations.	-

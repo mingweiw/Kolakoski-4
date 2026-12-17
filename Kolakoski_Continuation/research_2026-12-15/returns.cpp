@@ -15,7 +15,7 @@ using u128 = __uint128_t;
 
 namespace {
 constexpr int max_depth = 24;
-constexpr int max_lag = 1024;
+constexpr int max_lag = 1536;
 
 std::string decimal(u128 x) {
     std::string answer;
