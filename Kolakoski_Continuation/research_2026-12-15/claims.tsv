@@ -1,5 +1,5 @@
 part	source	status	result_or_question	finite_checks
-1	censuses.md	finite	Counts global and local address multiplicities in specified prefixes. Extrapolation to all heights is open.	verify.py verify_observations.py occupancy.py
+1	censuses.md	finite	Counts global and local address multiplicities in specified prefixes. Extrapolation to all heights is open.	verify.py verify_observations.py occupancy.py verify_aligned_jobs.py
 1	stopping_test.md	criterion	Two forward string counts give half-depth tests with local cutoff 1.13675 to the power k. The stronger count bound permits five choices in either direction.	verify_stopping.py verify_stopping_counts.py
 1	stopping_counts.md	finite	Counts both stopping rules throughout large prefixes. A second enumeration records global and aligned local multiplicities at the same starting digit.	verify_stopping_counts.py verify_joint_stops.py
 1	single_count.md	criterion	Reduces half-density to slow growth in probability of one count of forward strings and proves stability under edits.	verify_single_count.py
@@ -11,6 +11,7 @@ part	source	status	result_or_question	finite_checks
 1	fixed_letters.md	criterion	Bounds every fixed word frequency using the same two counts at heights N and floor(N/3), allowing both to grow more slowly than N/log N in probability.	verify_marked_letter.py
 1	interval_choice.md	criterion	Each site can minimize its local count over raw substring lengths and comparison intervals in the two-count test for canonical frequencies.	verify_interval_choice.py verify_marked_letter.py
 1	plain_substrings.md	criterion	Ordinary substrings of one length adjusted by a prefix endpoint suffice to test half-density. Gives a second local test for all word frequencies.	verify_plain_blocks.py verify_marked_letter.py
+1	before_expansion.md	criterion	Controls growing word distributions using two counts at fixed heights without a separate length quantile. Also gives a single ordinary substring test for half-density with growing counts.	verify_before_expansion.py verify_persistent.py
 1	two_measurements.md	finite	Measures both two-count criteria on the classical word, with independent checks on short samples and supporting counts at larger sizes.	verify_two_samples.py verify_block_stops.py
 1	capped_words.md	mixed	Counts matching forward strings at six length caps and compares the distributions with full stopping words.	verify_capped_words.py verify_single_count.py
 1	stopped_discrepancy.md	criterion	Gives a single pair sum equivalent to canonical frequencies and relates its growth to squared errors for all strings at every cutoff.	verify_stopped_pairs.py
@@ -237,6 +238,9 @@ part	source	status	result_or_question	finite_checks
 9	marked_orders.md	theorem	Compares the two scales governing the asymptotic information of a marked word.	-
 9	marked_scales.md	theorem	Orders marked laws by convexity at fixed physical length ratio and relates their excess entropy and counts to the length martingale.	verify_marked_mass.py
 9	height_moments.md	theorem	Counts all lengths at fixed derivative height, identifies every moment exponent and gives a harmonic formula for the canonical speed.	verify_heights.py
+9	endpoint_test.md	mixed	Relates two endpoint signs to the second moment of ordinary tile lengths. Bounded signed sums force absolute summability even within the separate rectangles.	verify_endpoints.py
+9	height_intervals.md	theorem	Balance of uniform smooth words at a fixed derivative height is equivalent to a successive second moment ratio. Averaging over heights tests the minimal exponent at parameter two.	verify_height_intervals.py
+9	height_windows.md	theorem	Gives a total variation estimate for first, last and interior windows, joint with tests of log length, under uniform sampling at a given height.	verify_height_windows.py
 9	height_coverage.md	finite	Counts every distinct smooth word of height 31 and finds the first prefix containing them all, including the 414,497 simultaneous final arrivals.	verify_heights.py verify_index.py
 9	next_digit.md	theorem	The minimum canonical next-digit error is half a hitting-time transform of the strong tree and is between 1.2 and 2 divided by past length plus four.	verify_prediction.py
 9	sequential.md	theorem	One pass with logarithmic memory makes at most one mistake per derivative height plus a possible initial error. Gives a canonical fluctuation law and an encoder.	verify_sequential.py
@@ -255,7 +259,7 @@ part	source	status	result_or_question	finite_checks
 9	cover_paths.md	mixed	Solves the two circle and two line problems by matching and supplies both literal samples and optimality certificates through 300 and at 679 and 1019.	verify_tours.py
 9	cover_support.md	mixed	Determines excess support and dimension, proves agreement through seven and bounds variation of all growing sublinear windows between near-minimizers.	verify_cover_tree.py
 9	cover_balance.md	finite	Counts optimal locally smooth vectors and circles by digit excess through 52, the first order with unbalanced optima.	verify_tour_balance.py count_shortest.py
-9	cover_plateau.md	mixed	A weighted graph on 2^h states computes when all local optima cost the full period and when their word counts become canonical.	verify_plateau.py
+9	cover_plateau.md	mixed	A weighted graph on 2^h states computes when all local optima cost the full period and when their word counts become canonical.	verify_plateau.py verify_plateau_edges.py
 9	cover_faces.md	mixed	Counts optimal local word vectors by digit excess over entire full-cost intervals, including the balanced fraction 11/27 at order 279.	count_faces.py verify_tour_balance.py extreme_local.py
 9	circle_census.md	mixed	Computes exact minima, maxima and canonical means of address coverage over all smooth windows at fixed height and locates the extrema in the classical sequence.	verify_circle_census.py verify_circle_locations.py
 9	common_orbits.md	theorem	Gives exact dimensions after revealing all component choices and counts the joint classes for finitely many top rows at a typical list of colors.	-

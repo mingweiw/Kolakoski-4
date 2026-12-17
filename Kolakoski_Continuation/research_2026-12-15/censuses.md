@@ -41,6 +41,17 @@ The largest nested multiplicity \(l\) at all three heights below is five. At \(N
 
 The measured \(B_{33}(1)\) is \(6{,}961{,}856{,}247{,}837{,}272/11{,}118{,}121{,}133{,}111{,}046\), about \(0.626172\). At the threshold six the score is the full distinct-address fraction, about \(0.632117\).
 
+## The aligned test at \(N=32\)
+
+The new sample has \(43,046,721\) aligned blocks with \(86,093,442\) sites each. The threshold now rises to six. The passing fraction is
+\[
+      \frac{3,703,844,208,880,078}{3,706,040,377,703,682}
+                     =0.999407408285
+\]
+rounded to twelve decimal places. The lowest passing count in any block is \(85,857,443\). The minimum distinct count is \(52,637,067\), first attained at block \(35,840,280\) counting from zero. The maximum multiplicity is 15 and its bin contains \(48,495\) sites.
+
+The [job records](data/aligned_jobs32.csv) retain all twenty parts. Every part owns the blocks whose **starting sites** fall in its range. The [join](join_aligned.py) checks consecutive block numbers and the individual histograms before merging. A scan for 33 can take this entire row as its initial segment, since the block length and threshold agree. The [continuation records](data/aligned_jobs33.csv) start at the first block beyond the level-32 sample.
+
 ## The aligned test at \(N=31\)
 
 Here the prefix splits into \(43,046,721\) aligned blocks of \(28,697,814\) sites each. The exact passing count is

@@ -36,7 +36,7 @@ def prefix(lines):
     return result
 
 
-def join(records, previous=None):
+def join(records, previous=None, *, progress=False):
     rows = sorted(records, key=lambda a: a["job0"])
     assert rows
     n = rows[0]["N"]
@@ -69,6 +69,9 @@ def join(records, previous=None):
         assert sum(i*v for i,v in enumerate(hist,1)) <= b*row["max_collision_numerator"]
         assert 0 <= row["blocks_with_clip"] <= b
         job, block = row["job1"], row["block1"]
+    if progress:
+        assert block*d <= size(n)
+        return job, block
     assert block*d == size(n)
     if previous is not None:
         rows.insert(0, previous)

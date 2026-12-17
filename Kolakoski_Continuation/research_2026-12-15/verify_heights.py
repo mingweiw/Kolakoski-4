@@ -23,13 +23,12 @@ SCALE = 10**24
 def levels(data, name, height):
     if name == "strong":
         yield (0, 1, 0, 0, 1, 0, 0), array("q", [1])
-    headers = rows(data/f"{name}_levels.csv")
-    files = [data/f"{name}_hist.csv.gz"]
-    if name == "single" and height > 30:
-        files.append(data/"single31_hist.csv.gz")
-    for path in files:
-        if path == files[-1] and len(files) > 1:
-            headers = rows(data/"single31.csv")
+    last = height - int(name == "strong")
+    sources = [(data/f"{name}_levels.csv", data/f"{name}_hist.csv.gz")]
+    for j in range(31, last+1):
+        sources.append((data/f"{name}{j}.csv", data/f"{name}{j}_hist.csv.gz"))
+    for summary, path in sources:
+        headers = rows(summary)
         with gzip.open(path, "rt") as stream:
             assert next(stream).rstrip() == "j,length,words"
             lines = (tuple(map(int, row.split(","))) for row in stream)

@@ -181,6 +181,7 @@ def run(group, extended):
         plain["words"][plain["words"].index("verify_line.py")] += " --extended"
         plain["words"][plain["words"].index("verify_prediction.py")] += " --extended"
         plain["words"][plain["words"].index("verify_sequential.py")] += " --extended"
+    plain["counts"].append("verify_aligned_jobs.py")
     plain["counts"].append("verify_clocks.py" + (" --extended" if extended else ""))
     plain["counts"].append("verify_skew.py" + (" --extended" if extended else ""))
     plain["counts"].append("verify_relative.py" + (" --extended" if extended else ""))
@@ -197,10 +198,13 @@ def run(group, extended):
     plain["counts"].append("verify_joint_stops.py" + (" --extended" if extended else ""))
     for test in ("verify_stopping_counts.py", "verify_capped_words.py", "verify_stopped_pairs.py",
                  "verify_two_samples.py", "verify_block_stops.py", "verify_marked_letter.py",
-                 "verify_interval_choice.py", "verify_plain_blocks.py"):
+                 "verify_interval_choice.py", "verify_plain_blocks.py", "verify_before_expansion.py"):
         plain["counts"].append(test + (" --extended" if extended else ""))
+    plain["counts"].append("ordinary_test.py " + ("13" if extended else "9") +
+                           " --through --check data/plain_tests.csv")
     plain["counts"].append("verify_marked_letter.py --ordinary" + (" --extended" if extended else ""))
     plain["counts"].append("verify_single_count.py" + (" --through 8" if extended else ""))
+    plain["counts"].append("verify_persistent.py --ordinary" + (" --through 9 --overlap 6" if extended else ""))
     plain["counts"].append("verify_persistent.py" + (" --through 9 --overlap 6" if extended else ""))
     for test in ("verify_squares.py", "interval_bounds.py", "verify_period_lengths.py",
                  "verify_thirds.py", "verify_third_hits.py", "verify_prefix_cover.py",
@@ -213,6 +217,9 @@ def run(group, extended):
         plain["words"].append(test)
     plain["words"].append("verify_stopping.py" + (" --extended" if extended else ""))
     plain["words"].append("verify_heights.py" + (" --extended" if extended else ""))
+    plain["words"].append("verify_endpoints.py" + (" --extended" if extended else ""))
+    plain["words"].append("verify_height_intervals.py" + (" --extended" if extended else ""))
+    plain["words"].append("verify_height_windows.py" + (" --extended" if extended else ""))
     plain["words"].append("verify_iterate_extrema.py" + (" --extended" if extended else ""))
     plain["words"].append("verify_lines.py" + (" --extended" if extended else ""))
     plain["words"].append("verify_siblings.py" + (" --extended" if extended else ""))
@@ -248,6 +255,7 @@ def run(group, extended):
         "verify_tour_balance.py"+(" --through 100" if extended else ""),
         "count_shortest.py"+(extra or " --through 26"),
         "verify_plateau.py"+(" --through 16 --extended" if extended else ""),
+        "verify_plateau_edges.py --extra data/cover_plateau25.csv",
         "count_faces.py", "extreme_local.py 279"]
     plain["supplements"]=["verify_circle30.py"+extra, "verify_supplement.py"+extra,
                           "verify_circle31.py"+extra, "verify_supplement31.py",

@@ -170,14 +170,14 @@ The [paired tests](data/plain_tests.csv) use \(H=N,\ k=\lfloor N/3\rfloor\). The
 
 | \(N\) | \(T_N\) | \(l_N\) | \(l_k\) | Mean \(G\) | Mean \(J\) | Peak \(G\) | Peak \(J\) |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 16 | 131,075 | 656 | 7 | 47.018798 | 21.791111 | 112 | 33 |
-| 17 | 262,163 | 985 | 7 | 47.100089 | 21.791203 | 118 | 33 |
-| 18 | 524,309 | 1,477 | 11 | 47.264686 | 25.433955 | 120 | 38 |
 | 19 | 1,048,573 | 2,216 | 11 | 47.367447 | 25.434096 | 130 | 38 |
 | 20 | 2,097,274 | 3,325 | 11 | 47.387347 | 25.434110 | 122 | 38 |
 | 21 | 4,194,500 | 4,987 | 17 | 47.429285 | 29.572749 | 127 | 72 |
 | 22 | 8,388,967 | 7,481 | 17 | 47.452604 | 29.572685 | 128 | 72 |
+| 23 | 16,777,857 | 11,222 | 17 | 47.468328 | 29.572692 | 124 | 72 |
+| 24 | 33,555,452 | 16,834 | 25 | 47.474018 | 36.104892 | 125 | 85 |
+| 25 | 67,110,555 | 25,251 | 25 | 47.482206 | 36.104917 | 133 | 85 |
 
-The last row compares 62,762,119,218 starting positions in 14,348,907 blocks. The [sample endpoint](data/global.csv) is the number of complete ordinary tiles plus one if the tail has positive length. The [global count](data/capped_words.csv) is taken from scale one. Through this range the earlier stopping rule never intervenes, as checked from the zero count reaching its singleton threshold.
+The last row compares 1,694,577,218,886 starting positions in 129,140,163 blocks. The [sample endpoint](data/global.csv) is the number of complete ordinary tiles plus one if the tail has positive length. The [global count](data/capped_words.csv) is taken from scale one. Through this range the earlier stopping rule never intervenes, as checked from the zero count reaching its singleton threshold.
 
 For the [local histograms](data/plain_blocks.csv) the [program](plain_blocks.cpp) uses shifted tiles purely to compress the finite calculation. It generates the [guarded words](single_count.md) and verifies they reach the requested length at every offset. Associate to each ordinary word the multiset of all tile types supplying it, repeated once per contributing offset. Words with equal multisets have the same number of occurrences in the complete tiles of any block. Evaluate that sum once per group and add its contribution with the number of words in the group. Finally correct the individual word counts for both partial tiles, combining the two corrections before updating the histogram if a word occurs at both ends. The [checker](verify_plain_blocks.py) compares byte strings directly for small samples, inverts the literal prefix sums at small depths, and checks the groups and the two resulting tables. Running the [conditional tests](verify_marked_letter.py) with `--ordinary` checks the change of integration convention in §3. The finite calculations give no uniform bound on the counts.

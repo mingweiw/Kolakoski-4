@@ -172,4 +172,4 @@ The [644 positions](data/parity_644.csv) start at 14,879,460 and end at 8,571,42
 | Ones | 174 | 9,509,124 | 352 | 895,167 |
 | Twos | 175 | 13,176,454 | 346 | 315,950 |
 
-The new [extrema](data/parity_summary33.csv) cover heights 23, 24 and 25, including ties. There are 11,050 [recorded visits](data/parity_extrema33.csv) in 19 lists. The endpoint multiplicities match the independent histograms at all three heights. Each list specifies the entire parity vector, with no restriction on the starting digit when collecting visits.
+The new [extrema](data/parity_summary33.csv) cover heights 23, 24 and 25, including ties. There are 11,050 [recorded visits](data/parity_extrema33.csv) in 19 lists. The endpoint multiplicities match the independent histograms at all three heights. An additional [index](word_index.md) pass checked the depth-24 images and the starting digits at all 644 peak visits. Each list specifies the entire parity vector, with no restriction on the starting digit when collecting visits.

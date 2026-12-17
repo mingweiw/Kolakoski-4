@@ -2,6 +2,39 @@
 
 The [source journal](Kolakoski_Continuation/README.md) is the extracted 14 December archive. The [continuation](Kolakoski_Continuation/research_2026-12-15/README.md) contains the research since then. Proofs are offered for review. The ordinary half-density conjecture for the classical sequence is still open. Times below are UTC. The [claims table](Kolakoski_Continuation/research_2026-12-15/claims.tsv) distinguishes proposed theorems, conditional tests and finite results. Use the Markdown sources for updates between PDF editions.
 
+## 17 December 2026, 18:35
+
+[Previous checkpoint](https://github.com/mingweiw/Kolakoski-4/commit/d6576999c3ceed5e59687a7a190a930db513610c) verified through Git and GitHub on `research/continuation-2026-12`. These are proposed proofs and finite calculations. The ordinary half-density conjecture for the classical sequence remains open.
+
+**Classical sequence**
+
+* [Compare before the last integrations](Kolakoski_Continuation/research_2026-12-15/before_expansion.md). With global and local counts below B and A except on a vanishing fraction of sites, the condition B(m+1)(1+log B+log A) = o(N) gives convergence in total variation for lengths o((3/2)^m). The local height is fixed. The proof works both for stopped strings and ordinary substrings, with no extra quantile for abstract tile lengths. For half-density alone the ordinary global count can grow more slowly than N/log(N+1) in probability. The required bounds on the observed counts remain open.
+* [Ordinary substrings](Kolakoski_Continuation/research_2026-12-15/reading/plain.pdf), [paired counts](Kolakoski_Continuation/research_2026-12-15/data/plain_tests.csv) and [standalone calculator](Kolakoski_Continuation/research_2026-12-15/ordinary_test.py). At N = 25 there are 1,694,577,218,886 starts in 129,140,163 local blocks. The lengths compared are 25,251 and 25. The means are 47.482206 and 36.104917. Direct byte comparisons reproduced the complete global and local histograms through N = 13. The compressed table checker tested 3,199,218 local starts. The two conventions in the proof each passed 347,238 slot comparisons.
+* [Aligned addresses](Kolakoski_Continuation/research_2026-12-15/censuses.md). All twenty pieces of the N = 32 calculation join exactly. Among 3,706,040,377,703,682 sites, 3,703,844,208,880,078 have local multiplicity at most six. The new [smaller table option](Kolakoski_Continuation/research_2026-12-15/two_samples.cpp) for the separate ordinary tile experiment agrees with the existing calculation through 17 and at 24.
+* Independent replays confirmed all 644 [exceptional parity visits](Kolakoski_Continuation/research_2026-12-15/data/parity_644.csv) and their digits. The reverse height-30 first-hit scan agreed byte for byte with all 286,180 entries of the [saved table](Kolakoski_Continuation/research_2026-12-15/data/supplement_first.csv.gz), including the 34 missing keys.
+
+**Full smooth language**
+
+* [First and last digits](Kolakoski_Continuation/research_2026-12-15/endpoint_test.md). For uniform words at derivative height h, let r be the probability that the end digits agree minus the probability they differ. Upper bounded signed partial sums of r would imply absolute summability, even taking absolute values before combining the individual rectangles. The proof uses a second moment of tile lengths. The [signed differences](Kolakoski_Continuation/research_2026-12-15/data/endpoint_test.csv) use counts through height 31. Both edge distributions were checked on 24,570 rectangles.
+* [Balance on every interval](Kolakoski_Continuation/research_2026-12-15/height_intervals.md). Choosing a height uniformly through H and then a uniform smooth word gives concentration of its digit proportion about one half exactly when the second moment exponent is minimal. This is also equivalent to the average of the absolute end correlations tending to zero. At individual heights the criterion uses successive ratios instead. The tests include 28,426 words and 8,190 tile types.
+* [First, last and interior windows](Kolakoski_Continuation/research_2026-12-15/height_windows.md). The proposed estimate controls total variation and joint tests of log length. Bounded second moments of normalized tile lengths suffice all the way to window lengths o((3/2)^H). The calculation verified slot uniformity for each upper length, over fifteen splits of H into two integration depths.
+* The [generation-31 histogram](Kolakoski_Continuation/research_2026-12-15/data/strong31_hist.csv.gz) extends [smooth word counts](Kolakoski_Continuation/research_2026-12-15/data/complexity_extra.csv) to length 2,252,494. At that length there are 8,230,680,765,565,178 words. The first two differences and the sums of truncated linear functions agreed at 199 selected lengths.
+* The [height-25 first pass](Kolakoski_Continuation/research_2026-12-15/data/cover_plateau25.csv) reports the first full cost at order 82,420. The [independent edge check](Kolakoski_Continuation/research_2026-12-15/verify_plateau_edges.py) reconstructed 2,528 edges in 25 negative cycles. At order 82,419 the 130-edge cycle saves 52,956 sites, giving a feasible length of 1,694,577,165,930. This last witness verifies a strict saving, leaving the full count of optimal vectors at 25 to the separate run.
+* The illustrated [report](Kolakoski_Continuation/research_2026-12-15/reading/report.pdf) has 66 pages. The collected notes have 1,120 pages and 356 indexed articles in 13 parts. [Reproduction guide](Kolakoski_Continuation/research_2026-12-15/REPRODUCE.md).
+
+**Investigations in progress**
+
+Keep the earlier open questions and runs. The following are working ranges. Use the corresponding families in the reproduction guide with the bounds below. Incomplete results are separate from the final measurements.
+
+| Subject | Status and next checks |
+|---|---|
+| Ordinary digits and windows | Bound the observed tails, try to remove the logarithmic loss from the single global test, and study the need for the ordinary prefix calibration. For smooth words investigate the limiting length distribution jointly with digit windows and when an individual word is typical. |
+| Aligned addresses | The [saved parts at 33](Kolakoski_Continuation/research_2026-12-15/data/aligned_jobs33.csv) follow the full 32 calculation and end at job 395,946 exclusive. Verify with `python3 -B verify_aligned_jobs.py`. Resume with `--after-even` from job 395946 to 524288 exclusive. The live run is continuing. |
+| Other classical counts | Continue the ordinary block calculations at local heights 8 and 9 through 28, stopped blocks through 28, the low-memory ordinary tile run at 28, pair rectangles through 22, joint stops, the separate direct parity replay, factor scores at 34 and the height-33 moments. |
+| Circles and coverage | Continue the enumeration of all optimal count vectors at height 25, the two height-32 coverage passes and the lifted index. Audit the first missing words and all extremal offsets. |
+| Repeated words | Continue unrestricted four-site returns at height 24, the independent rerun of additional triples and the spacing calculation through lag 8,192. |
+| Smooth counts | Continue paired changes to one million and both length trees through generation 32. Check overlap with the previous generation and compare the height counts by two methods. |
+
 ## 17 December 2026, 17:50
 
 [Previous push](https://github.com/mingweiw/Kolakoski-4/commit/3e1518cd2d2bf0471471af112ec6515f46eaef2c) verified through both Git and GitHub on `research/continuation-2026-12`. The half-density conjecture remains open. All new implications are proposed proofs for review.

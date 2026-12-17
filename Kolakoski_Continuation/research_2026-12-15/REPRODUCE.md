@@ -309,9 +309,20 @@ H=$(tail -n1 "$S/data/cover_plateau.csv" | cut -d, -f1)
     | cmp - "$S/data/cover_plateau.csv"
 python3 -B "$S/verify_plateau.py" --through 17 --extended
 python3 -B "$S/count_faces.py" --binary "$B/cover_plateau"
+python3 -B "$S/verify_plateau_edges.py" --extra "$S/data/cover_plateau25.csv"
 ~~~
 
-The last command rebuilds the compressed components and verifies the solutions for all listed ranges. The final data columns give each number as an odd part times a power of two. For a fresh optimization at 1,019 allow more than 10 GB of free memory and use the selected-order mode.
+The command using `count_faces.py` rebuilds the compressed components and verifies the solutions for the listed ranges. The final data columns give each number as an odd part times a power of two. The additional edge check reconstructs only the vertices needed for each negative cycle, including the standalone first pass at height 25. To regenerate that row and continue the enumeration of optimal vectors in a fresh output directory, use
+
+~~~sh
+"$B/cover_plateau" 25 25 < "$S/data/strong_levels.csv" >out/plateau25.csv
+cmp out/plateau25.csv "$S/data/cover_plateau25.csv"
+{ head -n25 "$S/data/cover_plateau.csv"; tail -n1 out/plateau25.csv; } >out/through25.csv
+python3 -B "$S/count_faces.py" --through 25 --binary "$B/cover_plateau" \
+    --levels out/through25.csv --path out --write
+~~~
+
+For a fresh optimization at 1,019 allow more than 10 GB of free memory and use the selected-order mode.
 
 ~~~sh
 "$B/cover_tours" 1019 cert1019.txt 1019 > opt1019.csv
@@ -459,8 +470,18 @@ python3 "$S/join_aligned.py" --prefix a32.csv large/al33_*.csv >a33.csv
 for n in 32 33; do
   "$B/nested" "all$n.nib" --batch >"z$n.csv"
 done
-python3 "$S/collect.py" --raw . --maxima 33 33 33 --data out
+python3 "$S/collect.py" --raw . --maxima 33 32 33 --data out
 python3 "$S/type_profile.py" . --max 33 --data out
+~~~
+
+This edition uses all of 32 and a contiguous part of 33. The command above for `a33.csv` computes the optional full extension. To use the saved computation instead, the following commands check the completed parts, regenerate 32, and complete only the missing interval in 33. Use `--maxima 33 33 33` after the full extension. The program checks block numbers on both sides of the shared cut. Leave the continuation file out of the merge if rerunning the full calculation from job 174762.
+
+~~~sh
+python3 -B "$S/verify_aligned_jobs.py"
+python3 -B "$S/join_aligned.py" "$S/data/aligned_jobs32.csv" >a32.csv
+next=$(tail -n1 "$S/data/aligned_jobs33.csv" | cut -d, -f2)
+"$B/aligned_lanes" 33 survey/cuts33.csv "$next" 524288 --after-even >large/extra.csv
+python3 -B "$S/join_aligned.py" --prefix a32.csv "$S/data/aligned_jobs33.csv" large/extra.csv >a33.csv
 ~~~
 
 The serial aligned program is simple and slow. A faster equivalent for a large single height is `aligned_lanes` with just the height and a covering cuts file, followed by `join_aligned.py` on its output. To reproduce every witness position use a second index for the smaller heights. The difference between the cut height and the requested height may be at most 19.
@@ -942,6 +963,14 @@ awk -F, 'NR==1 || $1==31' single-full.csv | gzip -n >out/single31_hist.csv.gz
 cmp out/single31.csv "$S/data/single31.csv"
 gzip -cd out/single31_hist.csv.gz | cmp - <(gzip -cd "$S/data/single31_hist.csv.gz")
 python3 "$S/verify_heights.py" --extended
+"$B/complexity" 31 26 strong-full.csv >out/strong-full-levels.csv
+awk -F, 'NR==1 || $1==31' out/strong-full-levels.csv >out/strong31.csv
+awk -F, 'NR==1 || $1==31' strong-full.csv | gzip -n >out/strong31_hist.csv.gz
+cmp out/strong31.csv "$S/data/strong31.csv"
+gzip -cd out/strong31_hist.csv.gz | cmp - <(gzip -cd "$S/data/strong31_hist.csv.gz")
+python3 -B "$S/verify_endpoints.py" --extended
+python3 -B "$S/verify_height_intervals.py" --extended
+python3 -B "$S/verify_height_windows.py" --extended
 "$B/seed_hist" 31 28 seed.csv >out/seed_levels.csv
 for stem in single strong seed; do
   gzip -cd "$S/data/$stem"_hist.csv.gz | cmp - "$stem.csv"
@@ -1091,23 +1120,39 @@ cmp out/block_stops.csv "$S/data/block_stops.csv"
 python3 -B "$S/verify_block_stops.py" --path out/block_stops.csv --extended
 ~~~
 
+To bound the memory used by the transition table, compile the optional version below. It retains the same CSV format. For large runs use it in place of `"$B/two_samples"` above. The short example should agree exactly.
+
+~~~sh
+g++ -O3 -std=c++17 -DKOLA_SHORT_TABLE "$S/two_samples.cpp" -o "$B/two_samples_short"
+"$B/two_samples_short" 3 12 >out/two_samples_short.csv
+head -n11 "$S/data/two_samples.csv" | cmp - out/two_samples_short.csv
+~~~
+
 ## Fixed lengths in aligned blocks
+
+For a small example run the [ordinary calculator](ordinary_test.py) with `python3 -B ordinary_test.py 10 --histogram`. It generates the actual digits and compares the byte strings. The following command also compares the two complete histograms with the independent tables at each depth. The calculator needs time and memory exponential in the depth.
+
+~~~sh
+python3 -B "$S/ordinary_test.py" 13 --through --check "$S/data/plain_tests.csv"
+~~~
 
 The [ordinary substring test](plain_substrings.md) uses the first scale of the global capped table at depths where no derivative threshold is reached. It also uses the complete ordinary tile and tail fields in the global census. To rebuild the local histograms and verify the paired table, run
 
 ~~~sh
-for h in $(seq 1 7) ; do
+for h in $(seq 1 8) ; do
     last=$((3*h+2))
-    if [ "$last" -gt 22 ]; then last=22; fi
+    if [ "$last" -gt 25 ]; then last=25; fi
     "$B/plain_blocks" "$h" "$last" 1 >"out/plain-$h.csv"
 done
 {
     head -n1 out/plain-1.csv
-    for h in $(seq 1 7) ; do tail -n+2 "out/plain-$h.csv"; done
+    for h in $(seq 1 8) ; do tail -n+2 "out/plain-$h.csv"; done
 } >out/plain_blocks.csv
 cmp out/plain_blocks.csv "$S/data/plain_blocks.csv"
 python3 -B "$S/verify_plain_blocks.py" --path out/plain_blocks.csv --extended
 python3 -B "$S/verify_marked_letter.py" --ordinary --extended
+python3 -B "$S/verify_before_expansion.py" --extended
+python3 -B "$S/verify_persistent.py" --ordinary --through 9 --overlap 6
 ~~~
 
 ## A single pair sum at all block sizes
@@ -1141,6 +1186,7 @@ Use the same typesetting tools for the short editions and the collected notes.
 python3 -B "$S/reading/make_periods.py" --work "$R/periods"
 python3 -B "$S/reading/make_count.py" --work "$R/count"
 python3 -B "$S/reading/make_blocks.py" --work "$R/blocks"
+python3 -B "$S/reading/make_plain.py" --work "$R/plain"
 python3 -B "$S/reading/make_cover.py" --work "$R/cover"
 python3 -B "$S/reading/make_changes.py" --work "$R/changes"
 python3 -B "$S/reading/make_matches.py" --work "$R/matches"

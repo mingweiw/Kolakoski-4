@@ -6,7 +6,7 @@ from itertools import product
 from math import isqrt
 
 
-def build(bits):
+def build(bits, ordinary=False):
     # Every output letter remembers its full ascent as trits. Keep the
     # partitions into all nested subtiles independently of these trits.
     letters = [(bits[0], ())]
@@ -18,7 +18,7 @@ def build(bits):
         L = len(letters)
         precursors.append(F(2*sum(a == 2 for a, _ in letters)-L, L)**2)
         for a, ascent in letters:
-            below.append((3-color, (a-1,) + ascent))
+            below.append((color if ordinary else 3-color, (a-1,) + ascent))
             if a == 2:
                 below.append((color, (2,) + ascent))
             color = 3-color
@@ -46,7 +46,7 @@ def ceil_root(x):
     return a + (a*a*d != n)
 
 
-def experiment(last, overlap):
+def experiment(last, overlap, ordinary=False):
     full = {}
     mins = {}
     for N in range(last+1):
@@ -54,7 +54,7 @@ def experiment(last, overlap):
         kinds = set()
         bound = 0
         for bits in product((1, 2), repeat=N+1):
-            letters, nested, precursors = build(bits)
+            letters, nested, precursors = build(bits, ordinary)
             # exp(u/72) <= 1/(1-u/72) for every squared mean u.
             value = F(len(letters)*2**N, 3**N)
             for u in precursors:
@@ -95,9 +95,10 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--through", type=int, default=6)
     p.add_argument("--overlap", type=int, default=4)
+    p.add_argument("--ordinary", action="store_true", help="use ordinary run integration")
     a = p.parse_args()
     assert __debug__ and 0 <= a.overlap <= a.through
-    experiment(a.through, a.overlap)
+    experiment(a.through, a.overlap, a.ordinary)
 
 
 if __name__ == "__main__":

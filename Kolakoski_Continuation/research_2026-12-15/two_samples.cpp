@@ -30,6 +30,45 @@ struct Record {
     u32 next=0,width=0;
 };
 
+// In the small-memory build, generate the top few steps recursively.
+// A single table of at most 2^23 states handles the bottom part.
+struct Full {
+    unsigned n,cut;
+    Table row;
+    explicit Full(unsigned h):n(h),
+#ifdef KOLA_SHORT_TABLE
+        cut(std::min(h,23u)),
+#else
+        cut(h),
+#endif
+        row(cut) {}
+    Entry visit(unsigned h,u32 v) const {
+        if(h==cut)return row.lookup(v);
+        auto z=visit(h-1,v>>1);
+        if(v&1) {
+            auto t=visit(h-1,z.next|((v>>1)&1));
+            z.length+=t.length;
+            z.next=t.next;
+        }
+        z.next=(z.next<<1)|((~v)&2);
+        return z;
+    }
+    Entry lookup(u32 v) const {
+        return n==cut?row.lookup(v):visit(n,v);
+    }
+};
+
+#ifdef KOLA_SHORT_TABLE
+// In the long inner loop read eight letters at once. The ordered
+// type list keeps all collisions, including within this group of eight.
+using Half=std::uint16_t;
+struct alignas(64) Octet {
+    Half values[2*K]{};
+    Half index[8]{};
+    Half next=0,width=0;
+};
+#endif
+
 struct Local {
     const unsigned k;
     const u32 types;
@@ -38,6 +77,35 @@ struct Local {
     Wide rsum=0,csum=0,fsum=0;
     u64 mass=0,nmax=0,peak=0;
     u32 arg=0;
+#ifdef KOLA_SHORT_TABLE
+    std::vector<Octet> batch;
+    u32 limit=0;
+    void prepare() {
+        batch.resize((types/2)*256);
+        for(u32 s=0;s<types;s+=2) for(u32 bits=0;bits<256;bits++) {
+            auto& t=batch[(s<<7)|bits];
+            u32 p=s;
+            auto add=[&](Half& a,u64 b) {
+                assert(a+b<=65535);
+                a+=b;
+                limit=std::max(limit,u32(a));
+            };
+            for(unsigned j=0;j<8;j++) {
+                u32 v=p|((bits>>j)&1);
+                const auto& u=data[v];
+                t.index[j]=v;
+                for(u32 i=0;i<k;i++) {
+                    add(t.values[i],u.sum[i]);
+                    add(t.values[i+K],u.square[i]);
+                }
+                add(t.width,u.width);
+                p=u.next;
+            }
+            t.next=p;
+        }
+        std::fprintf(stderr,"k=%u octet max %u\n",k,limit);
+    }
+#endif
     explicit Local(unsigned depth):
         k(depth),types(2u<<k),data(types),hist(types) {
         Table row(0);
@@ -54,13 +122,35 @@ struct Local {
             }
             if(h<k) row.grow();
         }
+#ifdef KOLA_SHORT_TABLE
+        prepare();
+#endif
     }
 
     void add(u32 key,u32 phase,const std::vector<Byte>& word,u64 mult,u32 expected) {
         std::fill(hist.begin(),hist.end(),0);
         Record total{};
         u64 collisions=0;
-        for(Byte d:word) {
+        unsigned j=0;
+#ifdef KOLA_SHORT_TABLE
+        u32 part[2*K]{};
+        assert((word.size()/8)*u64(limit)<=UINT32_MAX);
+        for(;j+8<=word.size();j+=8) {
+            u32 bits=0;
+            for(unsigned i=0;i<8;i++) bits|=u32(word[j+i])<<i;
+            const auto& r=batch[(phase<<7)|bits];
+            for(unsigned i=0;i<2*K;i++) part[i]+=r.values[i];
+            for(u32 z:r.index) collisions+=1+2*hist[z]++;
+            phase=r.next;
+            total.width+=r.width;
+        }
+        for(unsigned i=0;i<k;i++) {
+            total.sum[i]=part[i];
+            total.square[i]=part[i+K];
+        }
+#endif
+        for(;j<word.size();j++) {
+            const Byte d=word[j];
             const u32 t=phase|d;
             collisions+=1+2*hist[t]++;
             const auto& r=data[t];
@@ -95,7 +185,7 @@ struct Local {
 
 void test(unsigned n,unsigned k) {
     const u64 stop=size_at(n);
-    Table full(n);
+    Full full(n);
     // Group the two final orientations when doing the local sums.
     // Each color change permutes the k-types by flipping the same bit.
     const u32 flip=1u<<n;

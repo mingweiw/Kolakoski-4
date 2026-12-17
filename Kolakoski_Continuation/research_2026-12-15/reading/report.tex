@@ -1821,17 +1821,17 @@ then every fixed word has its canonical frequency. In particular, growth of both
 \sub{Following a particular letter}
 Choose a large tile and undo \(k\) integrations. Each resulting letter gives a small tile, with a type recording the letter and the \(k\) entering colors. Count the types and divide by the number of letters. At a uniform output site this distribution is weighted by tile length. A single long tile can matter much more than its count suggests.
 
-To test words at resolution \(m\), keep the earlier bits of a type and compare the last \(m+1\) bits with fair bits. Weight the outputs by length. The fair law assigns equal probabilities to all depth-\(m\) types with one marked offset. To make the same comparison at several resolutions, group by the earlier bits and by the position of the chosen ancestor in their image. These partitions refine one another. For each target type, stop in the first group where its probability passes the test.
+For resolution \(m\) compare the last \(m+1\) bits of a type to fair bits, given the earlier ones. Count letters \emph{before} the final \(m\) integrations. Group by earlier bits and by position in their image. At successive resolutions these partitions refine one another. For each target type, stop in the first group where its probability passes the test. Each letter of that type gives one copy of every offset. The only expansion ratio left to check is the one for the whole tile.
 
 How many tests can fail? Along a path compare disjoint blocks of bits. Each poor comparison reduces the sum of the square roots of the products of the actual and fair probabilities. Multiplying these estimates makes many failures rare. At earlier rows of the tile we can test the same selected letter. Reading one common string of trits makes the failures at different heights count against the same bound.
 
-\sub{Choosing the local height at random}
-Choose a uniform integer height between \(\lceil N/6\rceil\) and \(\lfloor N/3\rfloor\), and count in blocks of the corresponding size. For resolution \(m\) the rate condition above becomes
+\sub{Growing words with fixed or random local height}
+Keep \(k=\lfloor N/3\rfloor\) or choose it uniformly from \(\lceil N/6\rceil\) through \(\lfloor N/3\rfloor\). Count in blocks of the corresponding size. At resolution \(m\) use
 \[
             B(m+1)(1+\log B+\log A)=o(N).
 \]
-This gives total variation convergence for all lengths \(o((3/2)^m)\). For example, if both counts divided by \(\sqrt N\) were tight, this would cover \(\log(\ell+1)=o(\sqrt N/\log N)\). Only this last version averages over local heights. All these asymptotic tests are open.
-\source{See \file{fixed_letters.md}, \file{marked_letter.md} and \file{verify_marked_letter.py}.}
+This gives total variation convergence for all lengths \(o((3/2)^m)\). For example, if both counts divided by \(\sqrt N\) were tight, this would cover \(\log(\ell+1)=o(\sqrt N/\log N)\). The asymptotic tests remain open.
+\source{See \file{before_expansion.md}, \file{marked_letter.md} and \file{verify_before_expansion.py}.}
 
 \sheet{Density}{A test with ordinary substrings}{plaintest}
 Take the first \(D_N=2\cdot3^N\) starts in \(W\). How many digits should we compare? Let \(S(t)\) be the sum of the first \(t\) digits. Starting with \(D_N\), replace the current number \(u\) by the first \(t\) with \(S(t)\ge u\). Repeat this operation \(N\) times in total. Call the result \(T_N\). Use
@@ -1839,14 +1839,14 @@ Take the first \(D_N=2\cdot3^N\) starts in \(W\). How many digits should we comp
     l=\min\big(\lfloor (3/2)^N\rfloor,\lceil D_N/T_N\rceil\big).
 \]
 
-\focus{ONE COUNT FOR DIGITS}{Choose a uniform start and count all starts with the same next \(l\) digits, including the chosen start. Call the count \(G\). A sufficient condition for ordinary half-density is that for every \(\epsilon>0\) there exists a constant \(B\) with
+\focus{ONE COUNT FOR DIGITS}{Choose a uniform start and count all starts with the same next \(l\) digits, including the chosen start. Call the count \(G\). A sufficient condition for ordinary half-density is
 \[
-              \Pr(G>B)<\epsilon\qquad\text{for all large }N.
+             G\,\frac{\log(N+1)}{N}\longrightarrow0\quad\text{in probability}.
 \]
-A bounded mean would suffice. This is an open condition.}
+A bounded mean would suffice. This condition remains open.}
 
 \sub{A second count for longer words}
-Take \(k=\lfloor N/3\rfloor\). Use the same start, compare just the next \(l_k=\lfloor(3/2)^k\rfloor\) digits and count the matches in its block of \(D_k\) starts. Let \(J\) be this count. Words can extend past the last allowed start. If \(G\) and \(J\) both meet the condition, the whole distribution converges in total variation for words of any length \(n^{o(1)}\) at prefix size \(n\).
+Take \(k=\lfloor N/3\rfloor\). Use the same start, compare just the next \(l_k=\lfloor(3/2)^k\rfloor\) digits and count the matches in its block of \(D_k\) starts. Let \(J\) be this count. Words can extend past the last allowed start. The preceding page's fixed-height rates apply with \(M=G\). If both counts are tight, the whole distribution converges in total variation for words of any length \(n^{o(1)}\) at prefix size \(n\).
 
 \begin{center}\small
 \begin{tabular}{rrrrrrrr}
@@ -1861,7 +1861,7 @@ The last row covers \(\PlainStarts\) starting sites. In all rows the minimum in 
 
 \sub{Why use the endpoint?}
 For a word starting near the right edge of its tile, a marked position in that tile may give too few digits to compare. The endpoint \(T_N\) counts the tiles meeting the sample. The choice of length ensures that after a few more integrations the exposed positions have small total weight. Elsewhere the tile fixes every digit needed for the comparison.
-\source{See \file{plain_substrings.md}, \file{data/plain_tests.csv} and \file{verify_plain_blocks.py}.}
+\source{See \file{plain_substrings.md}, \file{before_expansion.md} and \file{ordinary_test.py}.}
 
 \sheet{Density}{An estimate inside one tile}{tpools}
 There is also a finite bound using ordinary tiles with no length cap. Mark a physical site in the first \(D_N\) digits of \(W\). Take \(M\) to be the number of complete copies of its \(N\)-tile type. Undo the last \(k\) integrations. Among the resulting letters let \(p(v)\) be the fraction generating the type \(v\) at depth \(k\). Write \(L_i(v)\) for its length after just \(i\) integrations.
@@ -1927,6 +1927,44 @@ Every smooth word of length at least two can be written as two overlapping piece
 \sub{What convergence would give}
 Under the equivalent conditions the full counting exponent takes its minimal value \(1+\log_{3/2}2\). For each fixed window length the first, last and uniformly placed windows all approach their canonical laws. The limit of \(c(n)\) is unknown here. Even a proof of this convergence would concern uniform smooth words, leaving the prescribed classical word to be studied separately.
 \source{See the ten-paper edition \file{reading/changes.pdf}, especially \file{bulk_equivalence.md}. Run \file{python3 -B check.py --only changes --extended}.}
+
+\sheet{Smooth words}{What can two end digits tell us?}{endpoints}
+Take every smooth word of height \(h\ge1\), where the height counts the trimmed run derivatives needed to reach length zero or one. Choose one of these \(A_h\) words uniformly. Write \(r_h\) for the probability that its two end digits agree minus the probability that they differ.
+
+\focus{AN EXACT RELATION}{A word beginning with \(a\) and ending with \(b\) has \(2ab\) inverse derivatives. Pairing it with its complement gives
+\[
+      2A_{h+1}=(9+r_h)A_h.
+\]
+A proposed proof shows that even an \emph{upper} bound on the signed partial sums of \(r_h\) would give absolute convergence of the series.}
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\hd{Height}&\hd{All words}&\hd{Equal minus different}&\hd{Correlation \(r_h\)}\\
+\midrule
+5&4,914&\(-2\)&\(-4.07\cdot10^{-4}\)\\
+10&9,066,072&\(-216\)&\(-2.38\cdot10^{-5}\)\\
+15&16,729,418,602&5,402&\(3.23\cdot10^{-7}\)\\
+20&30,870,483,097,006&\(-94{,}442\)&\(-3.06\cdot10^{-9}\)\\
+25&56,964,723,645,381,304&5,104,240&\(8.96\cdot10^{-11}\)\\
+30&105,115,936,455,108,161,986&411,291,038&\(3.91\cdot10^{-12}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The calculation at height 30 uses the total at height 31. The small observed correlations give no asymptotic bound.
+
+\sub{Why a signed sum controls absolute values}
+Group the words into rectangles of possible starts and ends. Each rectangle contributes the product of the two digit excesses on its edges. Their squares have a positive sum that can be recovered from the change in a second moment of tile lengths. The argument controls the sum even if absolute values are taken before adding the rectangles.
+
+\sub{An equivalent test inside the word}
+Choose \(h\) uniformly from \(1,\ldots,H\) and then a word as above. The following conditions as \(H\) grows are equivalent in the proposed proof.
+\begin{itemize}
+\item The average of \(|r_h|\) over the heights tends to zero.
+\item The fraction of twos tends to one half in probability.
+\item The largest absolute excess of twos on any interval, divided by the full word length, tends to zero in probability.
+\end{itemize}
+They are also equivalent to the minimal second moment exponent \(\Psi(2)=2\log(3/2)\) for ordinary integrations. The experiment samples the full smooth language. The corresponding hypotheses are open.
+\source{See \file{endpoint_test.md}, \file{height_intervals.md} and the table \file{data/endpoint_test.csv}.}
 
 \sheet{Sampling}{The shortest circles need not all balance}{shortest}
 A circle containing every smooth word of length \(n\) may include extra windows. The \emph{local} version requires every window to be smooth. Each problem also makes sense on a line, counting only windows that fit. The entries below are the smallest numbers of sites for those four tasks.
