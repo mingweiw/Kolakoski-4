@@ -437,8 +437,8 @@ def measurements(out):
         a.append([r"\("+str(q)+r"\)",r"\(10^{"+r["exponent"]+r"}\)",r["count"],fmt(r["last"]),fmt(r["match"])])
     lines("ThirdRows",a)
     a=[]
-    for r in table("triple_limits"):
-        if int(r["k"]) not in (47,50,55,58,60,100,140,150):
+    for r in table("triple1536_limits"):
+        if int(r["k"]) not in (47,50,55,60,100,150,165,226):
             continue
         a.append([r["k"],r"\(10^{"+r["exponent"]+r"}\)",fmt(r["spans"]),fmt(r["last_n"]),fmt(r["span"])])
     lines("TripleRows",a)

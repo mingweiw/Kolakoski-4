@@ -2,6 +2,27 @@
 
 The [source journal](Kolakoski_Continuation/README.md) is the extracted 14 December archive. The [continuation](Kolakoski_Continuation/research_2026-12-15/README.md) contains the research since then. Proofs are offered for review. The ordinary half-density conjecture for the classical sequence is still open. Times below are UTC. The [claims table](Kolakoski_Continuation/research_2026-12-15/claims.tsv) distinguishes proposed theorems, conditional tests and finite results. Use the Markdown sources for updates between PDF editions.
 
+## 17 December 2026, 17:04
+
+[Previous push](https://github.com/mingweiw/Kolakoski-4/commit/4552bf699f609371cc7d47e5bba8141b3f9ef2cf) verified through both Git and GitHub. The branch is `research/continuation-2026-12`. The density conjecture remains open.
+
+**New proofs for review.** The [seven-paper collection](Kolakoski_Continuation/research_2026-12-15/reading/matches.pdf) covers equal factors and return times. See the [reproduction instructions](Kolakoski_Continuation/research_2026-12-15/REPRODUCE.md) for both the small checks and the much larger enumerations.
+
+* [Many copies](Kolakoski_Continuation/research_2026-12-15/key_clusters.md) gives a lower bound on the span of any number of equal blocks from four upwards, with no upper limit on block length. In particular, for lengths from 74,438 through 10^1163, four starts cannot fit in 200 block lengths. The proof works for smooth words, including factors of the classical word.
+* Extending each of 40,480 close triples through site 3,076 gives just [six fourth returns](Kolakoski_Continuation/research_2026-12-15/data/fourth.csv). Two methods agree on the matches and the [full audit](Kolakoski_Continuation/research_2026-12-15/data/fourth_audit.csv) of 478,415,620 new prefixes. Grouping successive gaps proves that in a stationary row a specified digit with 24 entering colors has probability at most 1/769. The finite search imposes closeness of the first three. It does not claim to cover every arrangement of four.
+* [Return times](Kolakoski_Continuation/research_2026-12-15/key_times.md) separates this site probability from a return along a path of descendants. For a key satisfying the cycle criterion, the mean time between visits exceeds 362 steps. For the constant initial key it would exceed 1,669. The hypotheses on a key have yet to be established. Integer convolution checks the rounded inequalities.
+* The report now has 63 pages. The collected volume has 1,085 pages, 348 indexed papers and 3,369 checked local links. The previous archive's extended validation passed. A fresh build and the small replay checks passed, and all three saved classical examples were read back with the word index.
+
+**Open work and resumption.** Keep the previous checkpoint's outstanding tasks as well. Outputs still being written stay in the computation workspace until a complete pass can be verified.
+
+| Subject | Continuing investigation |
+|---|---|
+| Classical density | Try to replace the length-moment comparison in the two-count proof by an entropy bound at the marked letter itself. Study the logarithmic cost in the one-count test. |
+| Four and three sites | Enumerate unrestricted four-site keys at height 24 over spans 1,554 to 2,280 with the height-eleven initial pass. Compare the independent height-nine rerun of the additional 34,600 triples with the sorted longer table. |
+| Smooth words | Compute paired changes to one million and the new length histograms. Test whether the minimal complexity exponent forces typical balance. |
+| First hits and circles | Two height-32 coverage passes, the level-30 reverse supplement scan, height-25 shortest circles and the longer lifted index are running. Compare masks, certification offsets, plateau faces and examples before expanding any published range. |
+| Other checks | Continue parity extrema at 2^33, the direct check of earlier positions, two-sample counts, stopped rectangles, aligned counts, odd frequencies, moments, spacing boxes, factors and joint stops. |
+
 ## 17 December 2026, 16:30
 
 [Previous checkpoint](https://github.com/mingweiw/Kolakoski-4/commit/19254ec5092659ba940c11d07919638d340a64b4) verified by matching the local commit, Git remote branch and GitHub ref. All work stays on `research/continuation-2026-12`. The original archive is unchanged.

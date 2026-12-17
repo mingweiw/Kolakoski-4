@@ -108,8 +108,11 @@ python3 -B "$S/verify_periodic_paths.py" --extended --merge "${files[@]}" --writ
 cmp out/periodic_paths.csv "$S/data/periodic_paths.csv"
 "$B/periodic_replay" 18 <out/periodic_paths.csv
 python3 -B "$S/verify_packing.py"
+python3 -B "$S/verify_key_times.py" --extended
 python3 -B "$S/verify_initial.py" --bin "$B/word_index"
 ~~~
+
+The [weighted return test](key_times.md) uses the saved horizontal spacings, classical initial counts and three-copy lift table through lag 1,536. The extended option expands every primitive path through period six in two ways. Both modes verify the integer products independently of the weight recursion.
 
 ## Spacing in the smooth language
 
@@ -684,6 +687,26 @@ awk -F, 'NR==1 || $1>1024' out/driver1536.csv | LC_ALL=C sort >out/extra.sorted
 LC_ALL=C sort out/again1536.csv | cmp - out/extra.sorted
 ~~~
 
+For the [packing bound](key_clusters.md), extend all close triples through site 3,076. The two passes track the full list and a shorter list with delayed replay, respectively. Each checks the sum of leaf weights separately at every input. The Python test compares the actual gap integrations and rejects the possible seven-site joins.
+
+~~~sh
+gzip -dc "$S/data/triple1536_cases.csv.gz" >out/known1536.csv
+"$B/triple_continue" 3076 out/fourth.csv <out/known1536.csv >out/fourth_audit.csv
+"$B/triple_continue" 3076 out/replayed.csv --replay <out/known1536.csv >out/replayed_audit.csv
+cmp out/fourth.csv out/replayed.csv
+cmp out/fourth_audit.csv out/replayed_audit.csv
+cmp out/fourth.csv "$S/data/fourth.csv"
+cmp out/fourth_audit.csv "$S/data/fourth_audit.csv"
+python3 -B "$S/verify_key_clusters.py" --extended
+~~~
+
+The separate search for the exact minimum span of four arbitrary height-24 keys uses the lower bound 1,554 and the example at 2,280. The finite packing bound above does not depend on finishing it. To run it, choose the height-eleven initial pass as follows. A small cross-check can use height 16 and lags 2 through 384 in both this binary and the ordinary height-ten binary with `--four`. Compare the sorted result rows and common audit columns.
+
+~~~sh
+g++ -O3 -march=native -std=c++17 -DKOLA_KEY_BASE=11 "$S/triple_driver.cpp" -o out/four_driver
+out/four_driver 24 1554 2280 out/four2280.audit --four >out/four2280.csv
+~~~
+
 The checks of the exhibited classical positions are much faster than the search. The first command reads the three full blocks for each saved occurrence. The second reconstructs all twenty targets. The last two commands are optional. They scan candidate cuts and write examples to a separate directory for comparison. Additional occurrences are possible as the scanned prefix grows.
 
 ~~~sh
@@ -1088,6 +1111,7 @@ python3 -B "$S/reading/make_count.py" --work "$R/count"
 python3 -B "$S/reading/make_blocks.py" --work "$R/blocks"
 python3 -B "$S/reading/make_cover.py" --work "$R/cover"
 python3 -B "$S/reading/make_changes.py" --work "$R/changes"
+python3 -B "$S/reading/make_matches.py" --work "$R/matches"
 ~~~
 
 The documents are readable as Markdown. Typesetting is optional and separate from the mathematical checks. The edition uses Pandoc, XeLaTeX, Noto Serif, Noto Sans and DejaVu Sans Mono. The required TeX packages are listed at the top of the style and report sources. Use a fresh output directory or `--refresh` after editing the conversion rules. Two passes resolve the cross-references.

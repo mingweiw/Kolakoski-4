@@ -138,7 +138,7 @@ struct Search {
 int main(int argc,char** argv) {
     if(argc!=5)return 2;
     int n=std::stoi(argv[2]),h=std::stoi(argv[3]),low=std::stoi(argv[4]);
-    if(n<11||n>32||low<1||low>h||h>25||h>n-4||h-low>8||n-low>16)return 2;
+    if(n<11||n>33||low<1||low>h||h>25||h>n-4||h-low>8||n-low>16)return 2;
     Search s(n,h,low,argv[1]);
     s.visit<false>();
     s.select();

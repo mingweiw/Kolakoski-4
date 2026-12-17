@@ -87,7 +87,9 @@ def bounds(src, arbitrary_start=False, first=0):
     C,E,G=cert(u)
     lo=[l**j for j in range(anchor+1)]
     hi=[u**j for j in range(anchor+1)]
-    assert 0<=first<=H<=28
+    # Past 28 a scalar starting value must already describe a complete
+    # image from height zero, so that the height-28 tile estimate applies.
+    assert 0<=first<=H<=anchor and (H<=28 or first==H)
     for n in src[first]:
         low=[src[k][n][1] for k in range(first,H+1)]
         high=[src[k][n][2] for k in range(first,H+1)]
@@ -106,7 +108,9 @@ def bounds(src, arbitrary_start=False, first=0):
         end=(E*high[-1]+G)/(C*hi[-1])
         L=max(0,min([start]+[v/w for v,w in zip(low,lo[first:])]))
         U=max([end]+[v/w for v,w in zip(high,hi[first:])])
-        assert 0<=L<=U and (first or L<=n<=U)
+        assert 0<=L*lo[first]<=low[0]<=high[0]<=U*hi[first]
+        if first==0:
+            assert L<=n<=U
         yield n,anchor,low[-1],high[-1],floor(L*10**6),ceil(U*10**6)
 
 

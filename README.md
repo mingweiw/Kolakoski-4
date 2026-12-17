@@ -8,6 +8,7 @@ The classical Kolakoski word begins `122112122...` and gives the lengths of its 
 * [Counting forward matches](Kolakoski_Continuation/research_2026-12-15/reading/count.pdf) and [stronger density test with nested tiles](Kolakoski_Continuation/research_2026-12-15/persistent_marks.md)
 * [Unequal neighbors](Kolakoski_Continuation/research_2026-12-15/reading/changes.pdf) and [exact change counts](Kolakoski_Continuation/research_2026-12-15/data/bulk_changes.csv) for uniform smooth words
 * [Shortest circles and digit balance](Kolakoski_Continuation/research_2026-12-15/reading/cover.pdf) and [counts through order 300](Kolakoski_Continuation/research_2026-12-15/data/balance.csv)
+* [How close can equal blocks start?](Kolakoski_Continuation/research_2026-12-15/reading/matches.pdf) covers three or more copies and the time between returns
 * [Three equal blocks](Kolakoski_Continuation/research_2026-12-15/triple_extension.md) and [verified starting positions](Kolakoski_Continuation/research_2026-12-15/data/triple_hits.csv)
 * [Near squares, a nine-page proof](Kolakoski_Continuation/research_2026-12-15/reading/periods.pdf) and [standalone C++17 verifier](Kolakoski_Continuation/research_2026-12-15/period_certificate.cpp)
 * [All notes in one PDF](Kolakoski_Continuation/research_2026-12-15/reading/notes.pdf) and [searchable offline index](Kolakoski_Continuation/research_2026-12-15/reading/index.html)

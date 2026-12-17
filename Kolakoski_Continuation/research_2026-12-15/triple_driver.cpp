@@ -1,5 +1,7 @@
 // All smooth drivers carrying a third copy of one seed and phase.
-// Usage: triple_driver height first_lag last_lag audit.csv >cases.csv
+// Usage: triple_driver height first_lag last_lag audit.csv [--four] >cases.csv
+// With --four require at least two interior returns and record both.
+// Define KOLA_KEY_BASE=12 to keep longer trajectories in the initial pass.
 // Retain the complete trajectory at height ten along the prefix tree.
 // Higher bits are evaluated only after two returns have been detected.
 // No lag list or return count is needed as input.
@@ -21,7 +23,11 @@
 using namespace kola;
 
 namespace {
-constexpr unsigned H=24, D=2048, B=6, K=10, M=1<<(K-2), C=D/B+2;
+#ifndef KOLA_KEY_BASE
+#define KOLA_KEY_BASE 10
+#endif
+constexpr unsigned H=24, D=3076, B=6, K=KOLA_KEY_BASE, M=1<<(K-2), C=D/B+2;
+static_assert(K>=10 && K<=13);
 using U16=std::uint16_t;
 using Byte=unsigned char;
 
@@ -108,7 +114,7 @@ struct Stats {
 };
 
 struct Engine {
-    const unsigned h,first,last;
+    const unsigned h,first,last,required;
     Index index;
     unsigned n[H+2]{};
     Byte w[H+2][D+2]{};
@@ -120,7 +126,7 @@ struct Engine {
     u32 path[H+1][C]{};
     Stats stats[D+1];
     u64 leaves=0;
-    Engine(unsigned h,unsigned a,unsigned b):h(h),first(a),last(b),index(h) {
+    Engine(unsigned h,unsigned a,unsigned b,bool four):h(h),first(a),last(b),required(four?2:1),index(h) {
         for(unsigned i=0;i<M;i++) at[0].value[i]=i;
         for(auto& row:earlier) row.reserve(32);
     }
@@ -147,11 +153,13 @@ struct Engine {
         return size_at(H-j)/(n[j]?2:1);
     }
     void emit(unsigned d,unsigned phase,unsigned m,const Mark* list) {
-        assert(phase<(1u<<(h-2)) && m);
+        assert(phase<(1u<<(h-2)) && m>=required);
         unsigned f=B*list->block+list->offset;
         std::string word(d+1,'1');
         for(unsigned i=0;i<=d;i++) word[i]+=w[0][i];
-        std::cout<<d<<','<<1+w[0][0]<<','<<phase<<','<<m<<','<<f<<','<<mass()<<','<<word<<'\n';
+        std::cout<<d<<','<<1+w[0][0]<<','<<phase<<','<<m<<','<<f;
+        if(required==2) std::cout<<','<<B*list[1].block+list[1].offset;
+        std::cout<<','<<mass()<<','<<word<<'\n';
     }
 
     template<bool Initial>
@@ -179,7 +187,7 @@ struct Engine {
             if(a.offset) parity^=(table[p&mask]>>index.part[ids[a.block]][a.offset/2])&1;
             if(!parity) out[used++]=a;
         }
-        if(!used) return;
+        if(used<required) return;
         stats[d].hits[k]++;
         if(k==h) emit(d,next[0],used,out);
         else {
@@ -210,7 +218,7 @@ struct Engine {
             unsigned q=j*64+__builtin_ctzll(z);
             auto& a=earlier[q];
             if(add) {
-                if(d>=first && a.size()) {
+                if(d>=first && a.size()>=required) {
                     stats[d].hits[K]++;
                     if(h==K) emit(d,q,a.size(),a.data());
                     else {
@@ -268,10 +276,12 @@ struct Engine {
     }
 
     void run(std::ofstream& audit) {
-        std::cout<<"lag,seed,phase,inside,first,mass,word\n";
+        std::cout<<"lag,seed,phase,inside,first,";
+        if(required==2) std::cout<<"second,";
+        std::cout<<"mass,word\n";
         explore(0,0);
         audit<<"lag,words,equal_ends";
-        for(unsigned k=K;k<=h;k++) audit<<",triples"<<k;
+        for(unsigned k=K;k<=h;k++) audit<<(required==2?",quadruples":",triples")<<k;
         audit<<'\n';
         for(unsigned d=first;d<=last;d+=2) {
             const auto& z=stats[d];
@@ -286,11 +296,12 @@ struct Engine {
 };
 }
 int main(int argc,char** argv) {
-    if(argc!=5) return 2;
+    const bool four=argc==6 && std::string(argv[5])=="--four";
+    if(argc!=5 && !four) return 2;
     unsigned h=std::stoul(argv[1]),a=std::stoul(argv[2]),b=std::stoul(argv[3]);
     if(h<K || h>H || a<2 || a>b || b>D || (a&1) || (b&1)) return 2;
     std::ofstream audit(argv[4]);
     if(!audit) return 2;
-    Engine search(h,a,b);
+    Engine search(h,a,b,four);
     search.run(audit);
 }

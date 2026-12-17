@@ -627,6 +627,26 @@ def test(bin_dir, tmp, avx):
     ref=run("returns",16,100,"--triples",2,stdin=lag_list)
     assert len(t)==13 and all(r.split(",")[3]=="1" for r in t[1:])
     match("direct triple drivers",sorted(t),sorted(ref))
+    four=run("triple_driver",12,2,176,"four.audit","--four")
+    assert len(four)==61 and min(int(v.split(",")[0]) for v in four[1:])==130
+    check=run("returns",12,176,"--triples",2,
+              stdin="".join(f"{i}\n" for i in range(2,177,2)))
+    expected=sorted(r for r in check[1:] if int(r.split(",")[3])>=2)
+    def collapse(r):
+        v=r.split(",")
+        assert int(v[4])<int(v[5])<int(v[0])
+        return ",".join(v[:5]+v[6:])
+    match("four returning cuts",sorted(map(collapse,four[1:])),expected)
+    # Reproduce a positive hit in the continuation scan.
+    with gzip.open(DATA/"triple1536_cases.csv.gz","rt") as f:
+        title=next(f)
+        for _ in range(1243):
+            selected=next(f)
+    hit=(DATA/"fourth.csv").read_text().splitlines()
+    assert hit[1].startswith("1243,2594,")
+    for flags in ([],["--replay"]):
+        run("triple_continue",2594,"again",*flags,stdin=title+selected)
+        match("fourth occurrence",tmp/"again",[hit[0],"1,"+hit[1].split(",",1)[1]])
     cases="\n".join(t)+"\n"
     (tmp/"t.csv").write_text(cases)
     lift=run("triple_lift",16,23,12,stdin=cases)

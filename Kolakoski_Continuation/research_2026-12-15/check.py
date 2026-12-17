@@ -204,6 +204,8 @@ def run(group, extended):
                  "verify_thirds.py", "verify_third_hits.py", "verify_prefix_cover.py",
                  "verify_marked_mass.py", "verify_triples.py", "verify_triple_hits.py"):
         plain["words"].append(test + (" --extended" if extended else ""))
+    plain["returns"].append("verify_key_clusters.py" + (" --extended" if extended else ""))
+    plain["returns"].append("verify_key_times.py" + (" --extended" if extended else ""))
     plain["words"].append("verify_triples.py --long" + (" --extended" if extended else ""))
     for test in ("verify_front.py", "verify_higher.py", "verify_long_pairs.py"):
         plain["words"].append(test)

@@ -1387,33 +1387,31 @@ Exact agreement at all heights does not count as a split. Keeping this distincti
 \source{See \file{split_rate.md}, \file{prefix_types.md}, \file{power_keys.md} and \file{growth.md}.}
 
 \sheet{Repetitions}{How often can one key occur?}{threehits}
-A key gives a digit and the entering colors for successive integrations. At each depth ask how far apart the first and last of three copies must be, allowing any smooth row and any starting colors.
+A key gives a digit and the entering colors for successive integrations. Measure the span of three occurrences from the first site to the last, allowing any smooth row and any starting colors.
 
-\sub{Subtract the first returns}
-At distance \(d\), count all returns of the starting key. Subtract those with no earlier return. The difference counts exactly the configurations with at least one interior copy. Every admissible finite word has positive weight in this enumeration. A zero difference therefore excludes every such configuration.
-
+\sub{The shortest spans}
+At a specified distance, subtract the number of first returns from the number of all returns. A positive difference detects at least one match in the interior. From 24 colors onward we can follow just the triples that survive, testing both gap parities at each successive step.
 \begin{center}
 \begin{tabular}{@{}rrrrrrrrrr@{}}
 \toprule
-\hd{Colors}&4&6&8&12&15&16&19&23&24\\
+\hd{Colors}&12&16&20&24&25&28&31&34&35\\
 \midrule
-\hd{Shortest span}&16&34&36&52&60&80&118&160&292\\
+\hd{Least span}&52&80&160&292&346&462&790&1,218&1,462\\
 \bottomrule
 \end{tabular}
 \end{center}
-At 24 colors any 292 consecutive sites contain at most two copies, since the first and last sites are only 291 places apart. By taking expectations, the probability of any particular key at a letter in a stationary row is at most \(1/146\).
+At 36 colors any 1,538 sites in a row contain at most two copies. By taking expectations, one key has mass at most \(1/769\) at a site in a stationary row. Counting groups of more than three occurrences gives the same mass bound already at 24 colors.
 
 \sub{What changes along a path}
-Consider a key with positive mass at a letter and positive limiting share of physical length in a cycle. In the stationary path process, let its mean return time be \(M\) and the cycle growth rate be \(R\). Write \(a_j\) for the number of paths returning to the key at step \(j\). They reach distinct sites of the expansion of length \(L_j\).
-\[
-              a_j\le 2+L_j/146,\qquad a_j\le1\quad(0\le j\le17).
-\]
-The second bound uses the periodic path search. Two different returning paths of the same length could be repeated to give two periodic sequences for the same key.
+Consider a key with positive mass at a letter and positive limiting share of physical length in a cycle. In the stationary path process, write \(M\) for the mean return time to that key and \(R\) for the growth rate. The \(a_j\) paths returning to it after \(j\) steps reach distinct sites of an expansion of length \(L_j\), so \(a_j\le2+L_j/769\).
 
-\focus{A FINITE WINDOW}{There are \(N/M\) visits on average in \(N\) consecutive steps. Restart at the first visit, if there is one. A return after \(j\) steps has probability \(a_jR^{-j}\). Including time zero gives \(N/M\le\sum_{j=0}^{N-1}a_jR^{-j}\).}
+\focus{A WEIGHTED RETURN TEST}{Let \(U_j=a_jR^{-j}\) be the probability of a visit after \(j\) steps given a visit now. For any nonnegative numbers \(z_0,\ldots,z_{N-1}\) with
+\(\sum_{i=0}^j U_i z_{j-i}\le1\) at every \(0\le j<N\), we have \(\sum_{j<N} z_j\le M\).}
 
-For \(N=4200\), the height-33 growth estimates bound this sum by less than \(64.615\). Consequently \(M>65\). This is a restriction on a possible cycle. The existence of a key meeting the two positive-mass conditions remains open.
-\source{See \file{key_packing.md}, \file{periodic_paths.md}, \file{data/returns.csv} and \file{verify_packing.py}.}
+Indeed, if \(T_i\) is the probability of no return in the first \(i\) steps, splitting on the last visit gives \(T*U=1\) at every time. Compute \(T*U*z\) at time \(N-1\) in the two orders and use \(\sum T_i=M\).
+
+Using the growth bounds and the separation of short periodic paths gives \textbf{\(M>362\)}. For the classical starting key \(2^\infty\), the stronger spacing of pairs gives \textbf{\(M>1,669\)}. Whether any key passes the cycle tests is open here.
+\source{See \file{key_times.md}, \file{data/key_return_times.csv}, \file{key_clusters.md} and \file{verify_key_times.py}.}
 
 \sheet{Density}{Can we discard the list labels?}{histograms}
 At the first \(2^N\) sites sort positions into \(2^h\) classes by their parities under successive prefix sums. A histogram records how many lists have each count, including zero. Throw away the lists themselves. One may also restrict the experiment to positions carrying just a 2.
@@ -1695,7 +1693,7 @@ There are 1,422 different optimal words for the 347 periods in the first row. To
 \sheet{Repetitions}{Three copies in the classical sequence}{threes}
 Three copies of a word of length \(n\) start at \(x,x+a,x+p\), with \(0<a<p\). The outer span is \(p\). It is the distance between the first and third starts, so the enclosing segment has length \(p+n\).
 
-\focus{AN EXACT CUTOFF}{Among lengths \(n\le10^{9361}\) in \(K\) with \(p\le50n\), the largest possible \(n\) is \(105\,228\). For the bound \(55n\), the largest through \(10^{8555}\) is \(105\,546\). These lengths also attain the corresponding maxima over all smooth words.}
+\focus{AN EXACT CUTOFF}{Among lengths \(n\le10^{12807}\) in \(K\) with \(p\le50n\), the largest possible \(n\) is \(105\,228\). For the bound \(55n\), the largest through \(10^{12001}\) is \(105\,546\). These lengths also attain the corresponding maxima over all smooth words.}
 
 \sub{Where to read the three copies in \(K=122112\ldots\)}
 \begin{center}\small
@@ -1721,8 +1719,35 @@ For \(p\le kn\) count the distinct possible spans in the range \(74\,438\le n\) 
 \bottomrule
 \end{tabular}
 \end{center}
-Differentiate the common block down to a digit or an unequal pair. Track the cut before the seed back through every integration. The three starts must agree on the seed and every entering color. At least 24 integrations are required. Through a top span of 1,024, there are 5,880 starting cases after the final color symmetries. No case reaches height 34. Bounds on the expansion of longer driver intervals complete the exclusions in the table.
-\source{See \file{triple_returns.md}, \file{triple_spans.md} and \file{verify_triples.py}. The standalone \file{triple_example.py} builds four examples directly.}
+Differentiate the common block down to a digit or an unequal pair. Track the cut before the seed back through every integration. The three starts must agree on the seed and every entering color. At least 24 integrations are required. Through a top span of 1,536, there are 40,480 starting cases after the final color symmetries. No case reaches height 36. Bounds on the expansion of longer driver intervals complete the exclusions in the table.
+\source{See \file{triple_returns.md}, \file{triple_extension.md} and \file{verify_triples.py}. The standalone \file{triple_example.py} builds four examples directly.}
+
+\sheet{Repetitions}{Room for a fourth copy}{fourcopies}
+For \(r\ge4\) equal blocks of length \(n\), let \(p\) be the distance from the first start to the last. In a smooth row with \(n\ge74\,438\), there is a new lower bound with no upper cutoff on \(n\). Write \(r-1=2m+\epsilon\), \(\epsilon=0\) or 1. Then
+\[
+  p > (228.18665m+2.37385\epsilon-1.08212)n^{19486/19487}.
+\]
+\focus{FOUR COPIES}{For \(74\,438\le n\le10^{1163}\) no four equal length-\(n\) words start within a span of \(200n\). This holds in both \(W\) and \(K\).}
+
+\sub{Looking for another occurrence}
+At the last nonempty derivative the sites must carry the same digit and the same 24 entering colors. Start with three such sites spanning less than 1,538 steps. Try every smooth continuation through site 3,076 from the first. Only the following gaps permit a fourth occurrence in this range.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\hd{First gap}&\hd{Second}&\hd{Third}&\hd{Span}&\hd{Cases}\\
+\midrule
+520&290&1,784&2,594&2\\
+64&1,216&1,000&2,280&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Neither group contains two fourth occurrences extending the same entry. The table assumes the first three sites are close. It leaves room for other arrangements when neither consecutive triple is close.
+
+\sub{Using groups of five and seven}
+If the first three sites are close, five sites must span more than 3,076. The same holds from the right by reversal. With seven sites, suppose the first and last three are close. Split at the middle site. The two spans sum to at least \(3\cdot1\,538\). The only possible exception would use the 2,280 case twice, and joining that word to its reverse at the middle digit fails the smoothness test.
+
+Group the gaps in pairs. Assign any pair totaling less than 1,538 to a neighboring pair. The five-site result keeps two small pairs apart. It also bounds a group with one assignment. The seven-site result handles two assignments to the same neighbor. The full proof includes endpoints and the return to the original length scale.
+\source{See \file{key_clusters.md}, \file{triple_continue.cpp}, \file{data/fourth.csv} and \file{verify_key_clusters.py}.}
 
 \sheet{Repetitions}{What if every entering list returns?}{moveall}
 Pass the first \(n\) letters of \(W\) through a stack of alternating run expansions. At height \(h\) each list of \(h\) entering colors gives a list of outgoing colors. The map permutes the \(2^h\) lists. Let \(m_h(n)\) be the fraction of lists that change.
