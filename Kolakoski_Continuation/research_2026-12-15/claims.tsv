@@ -1,0 +1,340 @@
+part	source	status	result_or_question	finite_checks
+1	censuses.md	finite	Counts global and local address multiplicities in specified prefixes. Extrapolation to all heights is open.	verify.py verify_observations.py occupancy.py
+1	stopping_test.md	criterion	Two forward string counts give half-depth tests with local cutoff 1.13675 to the power k. The stronger count bound permits five choices in either direction.	verify_stopping.py verify_stopping_counts.py
+1	stopping_counts.md	finite	Counts both stopping rules throughout large prefixes. A second enumeration records global and aligned local multiplicities at the same starting digit.	verify_stopping_counts.py verify_joint_stops.py
+1	single_count.md	criterion	Reduces half-density to slow growth in probability of one count of forward strings and proves stability under edits.	verify_single_count.py
+1	persistent_marks.md	criterion	Shows that growth of a single forward count slower than N/log N in probability suffices for ordinary half-density.	verify_persistent.py verify_single_count.py
+1	two_samples.md	criterion	Tightness of an ordinary tile multiplicity and a local collision score would imply canonical frequencies in total variation for growing word lengths.	verify_two_samples.py
+1	tile_tails.md	criterion	The same observed means give a fifth-root error estimate. Higher moment hypotheses improve this to a fourth root.	verify_two_samples.py
+1	two_blocks.md	criterion	Two capped forward string counts would suffice for all word lengths growing more slowly than every positive power of the prefix size.	verify_block_stops.py
+1	two_measurements.md	finite	Measures both two-count criteria on the classical word, with independent checks on short samples and supporting counts at larger sizes.	verify_two_samples.py verify_block_stops.py
+1	capped_words.md	mixed	Counts matching forward strings at six length caps and compares the distributions with full stopping words.	verify_capped_words.py verify_single_count.py
+1	stopped_discrepancy.md	criterion	Gives a single pair sum equivalent to canonical frequencies and relates its growth to squared errors for all strings at every cutoff.	verify_stopped_pairs.py
+1	stopped_measurements.md	finite	Evaluates the pair sum through 6,973,568,802 starts and gives a prefix-only algorithm in O(t log t) time.	verify_stopped_pairs.py pair_score.py
+1	match_all.md	theorem	Proves simultaneous match bounds over all two-sided windows and marking depths in any finite list.	-
+1	match_speed.md	criterion	Relates ordinary match growth to canonical speed and the regularity of the length martingale under tightness of the address counts.	-
+1	phase_frequencies.md	criterion	Uniformity of a phase distribution characterizes all ordinary canonical word frequencies.	-
+1	skew_balance.md	mixed	Proves equivalence of three uniform square-sum bounds, grouping by full keys, by digit differences at fixed phases or by the equality of adjacent letters.	verify_skew.py
+1	skew_relative.md	criterion	Shows that a bound proportional to the number of parity lists for the reduction in prediction log loss implies square-root discrepancy and all ordinary canonical frequencies.	verify_relative.py
+1	skew_local.md	theorem	Compares fitted prediction gains at a single cut by a discrete Sobolev inequality and bounds the powered count errors on every subset of keys.	verify_transfer.py verify_relative.py
+1	moving_prediction.md	criterion	Gives a test on one growing phase list at powers of two and bounds for growing word lengths from power savings in either fitted log loss.	-
+1	forecast.md	mixed	Decomposes three log-loss gains and checks square-root errors and Poisson comparisons using only histograms and endpoint counts.	verify_forecast.py verify_phase_poisson.py
+1	count_tails.md	criterion	Deduces ordinary word frequencies and growing window estimates from the tails of an unlabeled histogram of parity counts, allowing one-digit sampling.	verify_clocks.py verify_count_tails.py verify_parity_extrema.py
+1	hamming.md	criterion	Gives parity tests for all ordinary frequencies using counts at distances zero and two or a single integer product weight.	verify_hamming.py
+1	hamming_data.md	finite	Checks every pair distance on initial parity lists by grouped integer character sums, including samples restricted to a single digit.	verify_hamming.py
+1	split_information.md	finite	Compares the information in the next binary decision of the stopping words to that from independent draws and certifies one-sided exponential bounds.	verify_split_information.py
+1	sparse_clocks.md	criterion	The weighted parity distribution on powers of two suffices, with no prescribed rate at which the number of bits must increase.	dyadic.py
+1	two_scales.md	criterion	Tests ordinary half-density with the means at twice powers of three and changes of expanded dyadic means. Also characterizes slow variation of all word frequencies.	verify_scales.py scale_extension.py
+1	plain_clocks.md	criterion	At powers of two, the unweighted parity lists at all sites, just at ones or just at twos suffice separately to test all canonical word frequencies.	verify_clocks.py
+1	moving_clocks.md	criterion	Gives growing parity-list tests for relative errors of all smooth words up to a moving height, with variants in every Lp norm.	verify_clocks.py
+1	dyadic_rates.md	criterion	Quantitative bounds for the same counts and the expansion lengths give lower bounds for growing window exponents.	dyadic.py
+1	summable_bands.md	theorem	Bounds the expected number of exceptional dyadic height bands in the canonical experiment under the stated entropy and window restrictions.	-
+1	many_bands.md	theorem	Under nonergodicity, sites with many low-repetition heights obey a uniform tail bound across smooth intervals.	-
+1	harmonic_caps.md	mixed	Bounds the exponential moments of harmonic address coverage on any smooth row under canonical nonergodicity. A divergence test tolerates vanishing mean credit.	verify_harmonic.py
+1	adaptive_pairs.md	criterion	Proves a summable bound on pairs with both heights chosen at each site, allowing arbitrary local intervals and either forward stopping word.	-
+1	adaptive_scan.md	finite	Measures the effect of choosing two heights separately at every site with an isolating local window. Checks all joint counts against a direct sliding window through parameter 12.	verify_adaptive.py
+1	prefix_defect.md	theorem	Identifies the exact loss in the global test with concentration of limiting laws on canonically small sets, allowing site-specific searches.	-
+1	prefix_scales.md	mixed	Bounds the increase of concentration odds on passage from geometric sizes to all prefix lengths by 1.00723. Gives an iteration bound conditional on positive overlap and balanced components.	verify_prefix_cover.py
+1	paired_coverage.md	criterion	Bounds the total harmonic weight of paired observations uniformly in the horizon under nonergodicity, including pairs with a lower global height.	-
+1	credit_levels.md	criterion	Gives a summability test on blocks with vanishing credit, including the best block in each range of heights at each site.	-
+1	sparse_blocks.md	criterion	A growing number of well-separated blocks with many distinct addresses in probability implies all ordinary canonical frequencies.	-
+1	variance.md	theorem	Bounds the canonical variance using the observed number of good height bands, with heights and test intervals allowed to vary by site.	-
+1	averaging.md	criterion	Divergent cumulative two-level losses on the actual cuts give all canonical frequencies.	verify_weighted.py
+1	weighted_checks.md	finite	Certifies losses through 14 levels for the canonical law and specific lists of classical tiles.	verify_weighted.py
+1	length_moments.md	criterion	Relates entropy loss and second moments along the same cuts to canonical half-density. Transfer to the prescribed sequence needs further control.	verify_moments.py
+1	tile_selection.md	criterion	A positive lower bound on a tail sum of reciprocal collision costs suffices for classical half-density.	verify_flow.py verify_moments.py
+1	overlap.md	theorem	Quantifies how fast overlap of the fair and length-biased laws must vanish if the canonical limiting digit bias is nonzero.	verify_overlap.py
+1	observed_moments.md	criterion	Bounded paired count squares and length squares with the specified normalizations imply ordinary half-density.	verify_observed.py
+1	observed_words.md	criterion	The two observed bounds also give logarithmic canonical frequencies for subpolynomial window lengths.	verify_observed.py
+1	ordered_cuts.md	theorem	An ordered vector martingale admits an integrated variation estimate under a change of probability.	-
+1	physical_powers.md	criterion	Observed physical moments give explicit cubic or quadratic word bounds with one choice of prefix per height.	verify_observed.py
+1	length_matches.md	criterion	Gives three sufficient conditions for half-density using only the histogram of forward match lengths.	verify_length_matches.py
+2	orientation.md	criterion	A single height of signed trit counts tests ordinary word frequencies. A bound near the critical height gives the maximal window exponent.	verify_orientation.py
+2	orientation_scan.md	finite	Maximizes the signed score over all prefix lengths up to a bound and every trit height for both starting conventions.	verify_orientation.py
+2	word_parity.md	criterion	Normalized alternating counts for ordinary factors and their discrepancies from canonical counts control one another.	verify_factors.py
+2	completion.md	theorem	Each factor completes uniquely to a bispecial word of the same canonical mass. One boundary occurrence suffices to correct its counts.	verify_factors.py
+2	class_counts.md	theorem	Two suffixes of each completion attain the largest and smallest class counts simultaneously for all prefix lengths.	verify_factors.py
+2	single_tree.md	criterion	Padded primitives of the digit 2 alone control the two discrepancy tests at the same physical endpoint.	verify_tree.py
+2	shifted_clocks.md	criterion	Tests on the twos up to the binary scale characterize power bounds on all ordinary factors. A one-site change of cut permutes the labels.	verify_tree.py
+2	factor_scan.md	finite	Finds the largest normalized parity bias, excess and deficit over all smooth words and all cutoffs through 2^34 in both W and K.	verify_factors.py verify_tree.py
+2	raw_matches.md	criterion	A quadratic bound in the height on a two-direction match score gives ordinary half-density.	verify_raw.py
+2	maximal.md	criterion	A linear bound on a weighted sum over maximal matches yields digit and window estimates.	verify_maximal.py
+2	raw_projection.md	theorem	Forward raw matches control simultaneous collisions for addresses at shorter depths.	verify_projection.py
+2	physical_windows.md	criterion	Bounds on forward matches imply logarithmic convergence for growing windows in the stated range.	verify_projection.py
+2	cut_squares.md	criterion	Two uniform square-sum bounds imply digit discrepancy summability and growing window convergence.	verify_cut.py
+2	cut_windows.md	theorem	Bounds the number of atypical prefix scales by finite statistics of the cut list, allowing a maximum over shorter prefixes.	verify_cut.py
+2	prefix_law.md	mixed	An exact rectangle calculation gives the full window variation profile through length 1,001,871 in a prefix of length twice three to the 33rd.	window_law.py window_pairs.py
+2	sharp_windows.md	theorem	Identifies the raw-window threshold exponent with the address threshold times the canonical growth rate divided by log 3.	sharp_windows.py
+2	coverage.md	mixed	The first missing smooth word in either measured level-33 prefix has length 668,429. Exactly one is missing at this length.	verify_coverage.py
+2	phase_coverage.md	theorem	Gives occurrence bounds from distinct phases and distinguishes phases from keys with prescribed seed.	phase_coverage.py
+2	appearance.md	mixed	Computes the first prefix containing all words at every length through 1,001,871. Includes a witness at one million.	appearance.py lookup.py
+2	marked_first.md	mixed	Computes the exact first complete prefixes for 25 lengths and address depths, including million-site windows marked through depth fourteen.	verify_marked_first.py
+2	word_index.md	finite	The supplied sparse index reads digits and sums far along either starting convention with no earlier enumeration needed for queries.	verify_index.py verify_index_images.py scale_extension.py
+2	long_index.md	finite	Lifting both ends of a driver interval gives direct access to 70,845,651,614,717,477 digits and exact counts at length 2^55.	long_index.py verify_long.py
+2	forced_chains.md	theorem	Equal-length words occur in forced chains. Counts differ by at most one inside each chain and its weighted count is comparable to the word moment divided by length.	verify_prediction.py
+2	sampling_test.md	mixed	Bounds how rarely independent canonical draws can reproduce any smooth-row histogram at the chosen finite lengths.	verify_sampling.py
+3	prefix_repeats.md	mixed	Gives the first return of initial blocks through 8,622,645 digits of W and bounds the return-to-length ratio on the infinite tail.	prefix_repeats.py
+3	suffix_repeats.md	mixed	When n is at least five times the positive start, every length-n repeat extends left to site 1. Includes a uniform large return bound.	suffix_repeats.py
+3	near_origin.md	mixed	Long matches ending at or beyond the next integrated start have a large lower bound on the ratio of shift to endpoint.	near_origin.py
+3	nearby.md	finite	Locates the first later copy of an individual block within the certified query range.	verify_nearby.py repeat_at.py
+3	frontier.md	mixed	Gives the exact threshold for forcing the preceding letters in the full language. For W it supplies an upper bound and finite tests of equality.	frontier.py
+3	first_collisions.md	mixed	Finds the earliest repeated block anywhere in a prefix, including both starts for the first billion-digit repetition.	verify_collisions.py verify_billion.py first_repeat.py
+3	opposite_words.md	finite	Locates odd-shift equal pairs and complementary pairs with earliest possible second start in the measured prefixes.	verify_bar.py
+3	record_returns.md	mixed	Optimizes relative shift over repetitions satisfying specified lower bounds on the endpoint compared with the starting position.	record_returns.py
+3	height_returns.md	mixed	Relates first repeats of prescribed derivative height to phase collisions.	height_returns.py
+3	split_rate.md	theorem	The first disagreement after a phase match bounds the growth of complementary pairs and would restrict the error exponent at every biased slope.	verify_front.py
+3	phase_front.md	finite	Finds the first phase coincidence and first exact split at each of 50 heights. The first 134,217,728 positions have distinct 51-bit lists.	verify_front.py height_returns.py
+3	later_pairs.md	finite	Extends the first-pair tables to a larger physical cutoff and checks long equal and complementary words by streaming both copies.	verify_higher.py verify_long_pairs.py
+3	prefix_types.md	theorem	A power rate for a biased ordinary limit bounds the diversity of initial windows with their entire phase lists, uniformly in the window length.	verify_front.py
+3	power_keys.md	criterion	A power estimate for prefix counts gives limiting widths for all tiles. With bias it bounds moments over distinct exact keys by the observed-key pressure.	verify_front.py
+3	return_rigidity.md	criterion	Reduces arbitrarily large repeats of bounded relative shift near the origin to tests of permanent phase agreement.	return_rigidity.py
+3	macro_repeats.md	theorem	Bounds powers and constrains geometric scales of repeats when the prefix digit mean or its iterates converge.	-
+3	smooth_squares.md	mixed	Derives the 46-square list and critical exponent 8/3 from a short derivative descent. All squares occur in both classical conventions.	verify_squares.py
+3	interval_bounds.md	mixed	Bounds every iterated image of an arbitrary smooth interval by explicit factors times powers of the two growth endpoints.	interval_bounds.py
+3	near_squares.md	mixed	Classifies the 75 periods through 10^1500 admitting a match at least half as long. Gives a power lower bound on every later gap.	verify_period_lengths.py
+3	four_thirds.md	mixed	Classifies all 347 periods through 10^80 allowing matches as long as one third of the displacement, with a uniform lower bound on every later gap.	verify_thirds.py
+3	third_locations.md	mixed	Determines first occurrences of all 1,422 optimal words for 347 displacements admitting matches of a third of their separation.	verify_third_hits.py verify_thirds.py
+3	triple_returns.md	mixed	Reduces three equal strings to two simultaneous phase returns, with a uniform lower bound beyond the enumerated lags.	verify_triples.py interval_bounds.py
+3	triple_spans.md	finite	Determines the largest three-copy block with outer starts at most fifty block lengths apart through length 10^9361, including a witness in K.	verify_triples.py triple_example.py verify_triple_hits.py
+3	lag_cuts.md	finite	Replays matches at a fixed displacement using sparse cuts of the prescribed sequence.	verify_lags.py lag_cuts.py lag_paths.py
+3	prefix_motion.md	criterion	Ordinary digit frequency of any value requires the product of prefix length and the indicated phase movement to diverge.	verify_motion.py
+3	motion_scan.md	finite	Finds the first positive prefixes fixing all seven-bit and all eight-bit phases and counts the exceptions to quarter movement through the stated cutoffs.	verify_motion.py
+4	unbounded.md	theorem	Proves unbounded classical prefix discrepancy for either origin and gives quantitative lower bounds.	verify_unbounded.py
+4	log_spread.md	theorem	Lower bounds the mean square spread of the discrepancy over intervals of prefix lengths, uniformly in the starting length.	verify_spread.py
+4	best_line.md	theorem	Bounds the error remaining after fitting the best slope at each length and excludes bounded balance.	verify_line.py
+4	moving_lines.md	theorem	The least logarithmic mean-square error of every fitted line diverges, even with separate intercepts on dyadic shells.	verify_spread.py verify_line.py verify_bound.py
+4	square_transfer.md	theorem	There is no square-integrable transfer for the digit minus a constant under a stationary law fixed by run differentiation.	verify_spread.py verify_line.py verify_bound.py
+4	log_lines.md	theorem	Fitted error of the prefix count grows in every positive moment and even in the average of log of one plus absolute error, with weights reciprocal to length.	verify_log_transfer.py
+4	log_transfer.md	theorem	A transfer of the centered digit under any stationary law fixed by run differentiation cannot have even one logarithmic moment.	verify_log_transfer.py verify_spread.py verify_line.py verify_bound.py
+4	entropy_lines.md	theorem	The weighted Shannon entropy of unit error bins diverges for fitted lines even with a separate histogram and intercept in each doubling interval.	verify_error_bins.py
+4	entropy_transfer.md	theorem	No invariant extension of a law fixed by run differentiation carries centered digit errors with finite expected coding cost in invariant unit-bin weights.	verify_error_bins.py verify_log_transfer.py verify_line.py verify_bound.py
+4	entropy_rate.md	theorem	The entropy of the digit imbalance given the doubling interval has a lower bound growing as the iterated logarithm of the logarithmic length.	verify_error_bins.py verify_spread.py verify_entropy_rate.py
+4	error_bins.md	finite	A simultaneous sweep of rational breakpoints bounds the collision probability and Shannon entropy of the fitted error for every slope and intercept.	verify_error_bins.py
+4	line_scan.md	finite	Bounds mean-square errors for the fixed half-slope, an optimal slope, and a common slope with separate intercepts.	verify_lines.py
+4	periodic_balance.md	theorem	In a balanced periodic hierarchy a rational product forces rational slopes and restricts its denominator.	-
+4	iterated_cuts.md	mixed	A rational bounded-error fit to repeated cuts forces an oscillating profile and is excluded up to height ten by the stated growth bounds.	verify_iterates.py
+4	iterated_range.md	theorem	At every fixed height, the maximum error from the corresponding power of three halves grows at least as fast as a positive constant times log log N.	verify_iterates.py
+4	periodic_spectrum.md	theorem	In a balanced periodic hierarchy, cyclic factors and the precise count and positions of the fair integration steps follow from the rational slope product.	-
+4	periodic_cylinders.md	theorem	Determines cylinder decay and block entropy exponents within the corresponding typical ergodic components.	-
+4	cut_stationarity.md	theorem	A bounded fit at fixed depth forces bounded one-step interval errors in derivative-stationary components and rational extreme start counts when the slope is rational.	-
+4	two_iterations.md	theorem	A power bound for the two-step expansion error on all translated intervals is equivalent to the same bound with a common constant over all heights.	-
+4	iterate_scan.md	finite	Exact ranges and first records of repeated-cut errors in the prescribed word through height 25.	verify_iterate_extrema.py
+4	nested_returns.md	theorem	Finds many distances between identical lifts with a common bound on summed errors over all tested heights.	verify_nested.py
+4	reciprocal.md	theorem	Exceptionally small fitted errors would force rapid approximation of 3/2 by reciprocal algebraic units with tightly constrained conjugates.	verify_reciprocal.py verify_line.py
+4	smooth_bound.md	mixed	A finite search certifies an inequality for every interval of a smooth hierarchy using profitable extensions only.	verify_bound.py slope_consequences.py
+4	stack_bound.md	mixed	Scores several successive expansions together to improve bounds for a run hierarchy.	verify_bound.py
+4	fixed_cost.md	mixed	Replaces a variable length cost by a fixed charge per digit, using the previous interval estimate. Includes large finite searches.	verify_bound.py fixed_consequences.py
+4	growth.md	mixed	Gives uniform exponential lower and upper length bounds from consecutive-row inequalities.	growth.py
+4	prefix_envelope.md	mixed	Specializes the stack inequalities to both signs of the classical prefix discrepancy.	prefix_envelope.py
+4	departures.md	mixed	Finds the last prefix outside selected frequency tolerances by combining exact prefix records with a uniform tail proof.	departures.py
+4	tower.md	mixed	Combines overlapping stacks with verified rational multipliers to control complete intervals and endpoint errors.	tower.py
+4	bellman.md	mixed	Bounds length moments by using both orientations of two consecutive expansions.	bellman.py
+4	mesh.md	mixed	Verifies piecewise quadratic potentials for a tighter bound on the exponential growth rate.	mesh.py
+4	finite_energy.md	mixed	Bounds a finite canonical digit variance and the consequent necessary spectral-gap threshold under nonergodicity.	finite_energy.py
+5	returns.md	mixed	Computes first returns of tiles and isolates the lag-16 phenomenon. A return of phases need not give a whole-word repeat.	verify_returns.py verify_fixed.py verify_native.py
+5	distance_fibres.md	finite	Measures how often different phase lists produce first returns at the same physical distance.	verify_fibres.py
+5	coincident_returns.md	theorem	Gives sufficient conditions for concentration of physical distances when returns are viewed across integrations.	verify_fibres.py
+5	return_bands.md	theorem	Strengthens the almost sure bound on first returns using many depths of the tower.	-
+5	return_forests.md	theorem	Returns with matching parities at arbitrarily large scales would force a family of related returns.	-
+5	mod8.md	criterion	Uses alternating digit sums modulo eight to test the obstruction to canonical ergodicity.	verify_alternating.py
+5	odd_pairs.md	criterion	Characterizes unique ergodicity of the full shift by a uniform odd-distance pair test.	verify_odd_pairs.py
+5	phase_potentials.md	theorem	Under nonergodicity obtains lower bounds on specified alternating-sum probabilities by finite subgroup estimates.	verify_potentials.py
+5	pair_phases.md	theorem	Proves iterated limits for joint parity scores and quantifies restrictions on them under ergodicity and its failure.	verify_pair_phases.py
+5	section_models.md	theorem	Realizes extremal subgroup diagrams at all depths. The models constrain the method and need not arise as actual component laws.	-
+5	ray_offsets.md	theorem	Conditional on a full integration history, uniform trits have a nonatomic posterior of dimension χ divided by log 3.	verify_thresholds.py
+5	tails.md	mixed	Classifies pairs differing on a finite set into 128 types up to shift and exchange. The difference interval has length at most 25.	tail_classes.py
+5	symmetry.md	theorem	Every automorphism of the full smooth shift is a translation, possibly composed with complementation.	verify_symmetry.py
+5	stabilized.md	theorem	The same classification holds for homeomorphisms commuting with any positive power of the shift.	verify_stabilized.py
+5	classical_orbit.md	theorem	Characterizes the classical orbit and its complement using partners asymptotic on both sides.	tail_classes.py
+5	tail_network.md	mixed	All components linked by left and right agreement are finite. Classifies paths, cycles and cubic components, including maximal sizes for both cycle families.	verify_network.py
+5	boundary_orbits.md	mixed	A persistent run boundary permits a partner on one tail exactly for eventually constant or period-three color lists. Gives a restriction on automatic minimal subsystems.	verify_boundaries.py
+5	split_maps.md	theorem	Locates the limiting moving cuts and classifies coincidence, including the exceptional 212 loop and duplicate values.	verify_split.py
+5	two_tails.md	criterion	Under morphicity, existence of a row with partners on both tails is equivalent to a bounded trajectory in the prescribed sequence.	verify_network.py verify_split.py
+5	split_search.md	mixed	Rules out coincidence of moving cuts through the first 2^24 starts. Gives the canonical joint distributions of resolution time and direction.	verify_split.py split_law.py
+5	cut_cohomology.md	theorem	Reduces a continuous transfer problem for local observables to a finite test and proves locality of transfers under the stated conditions.	verify_phase_flows.py
+6	phase_group.md	theorem	Identifies the finite phase groups for all opposite-parity alphabets with an explicitly constrained group on a binary tree.	verify_group.py
+6	orbit_palindromes.md	theorem	Constructs distinguished rays whose phase lists have maximal possible period at every depth.	verify_orbits.py
+6	odd_circles.md	mixed	Marked odd circles give exact discrepancy and first-disagreement recurrences and an equivalent ordered-prefix test for ordinary half-density.	verify_odd_circles.py
+6	rotation_trees.md	mixed	Maximal lists at every depth form a transitive tree of free and forced bits. The actual classical key census forces at least 52,105 rotation types for every circle from round 29.	verify_rotations.py verify_odd_circles.py
+6	tree_extensions.md	theorem	A local equation on three flips characterizes the maps between labeled trees that the closed decoder group induces.	verify_tree_extensions.py
+6	tree_conditioning.md	theorem	For a uniform decoder with both first flips, the infinite maximal orbit has independent fair labels. Its conditional motion has an explicit group law.	verify_tree_extensions.py
+6	tree_averages.md	mixed	In aggregate expansions on a random maximal orbit the digit imbalance decays relatively at an exponential rate and key counts are uniform nearly to half depth.	verify_tree_averages.py
+6	tree_windows.md	mixed	Uniform relative frequency estimates for growing smooth words follow in the random collection. On odd circles the worst relative error equals a key error exactly.	verify_tree_averages.py
+6	tree_scan.md	finite	Counts addresses on odd circles, determines the last fully covered height, and locates an absent word in the equally long classical prefix.	verify_tree_averages.py tree_witness.py verify_odd_circles.py
+6	circle_axes.md	mixed	Reflection and the half-turn force groups of four equal key counts with twelve exceptional keys, whose six count parities are explicit.	verify_axes.py
+6	circle_gaps.md	finite	At round 23 the equal-length samples have disjoint height-28 omissions and differ on 193,468,003,123 words.	verify_circle_gaps.py
+6	circle30.md	finite	At round 24 a circle and an equally long classical prefix miss the same 34 height-30 families, comprising more than one trillion distinct words.	verify_circle30.py
+6	circle31.md	finite	At height 31 the round-24 circle and a classical prefix of length twice 3^33 leave 26,799 families absent from both samples.	verify_circle31.py verify_minima31.py
+6	circle_supplement.md	finite	Computes the shortest classical prefixes supplementing round 24 through length 1,001,871 in 27 nonzero intervals.	verify_supplement.py verify_supplement31.py
+6	conjugacy.md	theorem	Characterizes literal equality of closed decoder groups by equality of alphabet sums and treats changes of coordinates separately.	verify_conjugacy.py
+6	finite_inputs.md	theorem	In the classical alphabet the finite-input group is nonsolvable while each proper quotient is solvable and virtually nilpotent.	verify_inputs.py
+6	phase_probes.md	theorem	Gives the exact worst-case query count for recovering either or both alternating digit sums modulo powers of two.	verify_probes.py
+6	phase_code.md	theorem	Identifies the minimum number of input lists determining the full phase permutation through the binary code on its last bit.	verify_probes.py
+6	phase_erasure.md	theorem	Randomly retained probes have a common sharp recovery threshold near 0.11345153 for either or both residues.	verify_probes.py
+6	phase_motion.md	theorem	The smallest possible moved proportion for a fixed value of either sum is its 2-adic absolute value.	verify_motion.py
+6	haar_sections.md	theorem	Describes periods of a fixed phase under a Haar-distributed group element by a renewal process.	verify_haar.py
+6	haar_cycles.md	theorem	Derives the cycle profile and dimensions of the sets of rays with prescribed growth of periods under Haar sampling.	verify_haar.py
+6	haar_minimum.md	theorem	Gives asymptotics for the probability of a short cycle under Haar sampling at increasing depth.	verify_haar.py
+6	haar_words.md	theorem	Analyzes word maps, generation and spectral ranks under random choices of phase generators.	verify_haar_words.py
+6	phase_transfer.md	mixed	An exact positive-matrix certificate gives a recursive lower bound on the phase gaps. It does not give a uniform spectral gap.	verify_transfer.py phase_losses.py
+6	physical_gap.md	theorem	Transfers the graph estimate to physical lengths with the same exponential factor, giving a prediction test at expanded prefixes and improving the loss test.	verify_physical_gap.py verify_transfer.py
+6	phase_edge.md	mixed	The decoder relations force a positive asymptotic proportion of large eigenvalues, including in the odd space.	phase_edge.py
+6	phase_walks.md	theorem	Derives heat-kernel bounds and transience statements for random inputs using the recursive gap estimate.	verify_transfer.py
+6	random_census.md	theorem	Establishes almost sure global address estimates for an independent fair driver, uniformly over starting phases.	verify_random.py
+6	random_windows.md	theorem	Obtains simultaneous frequency estimates after removing levels in the independent driver model.	verify_random.py
+7	phase_gap.md	criterion	Quantifies how small the two-permutation phase gaps must be under failure of canonical ergodicity. Numerical eigenvalues are exploratory.	verify_phase.py
+7	phase_rank.md	criterion	Bounds the number of near-one eigenvalues needed on the nonergodic branch, allowing exceptional eigenvalues in an ergodicity test.	verify_trace.py
+7	phase_tail.md	criterion	Uses remote phases to remove a length ratio from the rank test for canonical ergodicity.	slope_consequences.py verify_phase.py
+7	phase_information.md	criterion	Bounds the spectral threshold using entropy losses on two types of edge.	phase_information.py
+7	phase_rate.md	criterion	Uses the decrease of digit energy over three integration steps as an ergodicity test.	phase_losses.py
+7	reduced_returns.md	mixed	Bounds exponential rates of return probabilities for reduced words of length twice the depth. Includes a sufficient test for canonical ergodicity.	verify_haar_words.py verify_trace.py
+7	spectral_series.md	criterion	Failure of canonical ergodicity would force summability restrictions on the two-level averaging losses.	verify_weighted.py
+7	spectral_moments.md	criterion	Substitutes quantiles and moments of tile lengths into a spectral rank criterion.	-
+7	spectral_decay.md	criterion	Suitable gap bounds at selected heights imply quantitative frequency estimates.	verify_decay.py
+7	thin_gap.md	criterion	Shows when polynomially small gaps combined with inverse-moment information can improve complexity estimates.	-
+7	phase_log.md	theorem	Controls changes of log length along neighboring phases in the stated sampling laws.	-
+7	critical_sums.md	theorem	Proves almost sure summability and tail bounds for length-moment series at two critical rates.	verify_drift.py
+7	phase_coboundaries.md	theorem	Subtracts cut contributions from tile imbalances to obtain decreasing corrected variances.	verify_cochains.py
+7	cochain_pressure.md	theorem	Identifies the exponential length moment rates after minimizing over cut corrections.	-
+7	phase_flows.md	theorem	Represents all invariant laws on the smooth shift by compatible stationary flows on finite phase graphs.	verify_phase_flows.py
+8	regularity.md	theorem	Relates preservation of mass by the length martingale to canonical regularity and a conditional transfer of half-density.	verify_regular.py
+8	mixture.md	theorem	Recovers the canonical digit variance and excess speed from statistics of the padded counting tree.	verify_mixture.py
+8	length_pressure.md	mixed	Controls exponential length tails and the growth speed using a collision statistic.	verify_pressure.py
+8	weak_tails.md	criterion	Connects upper bounds on smooth complexity with the lower tail of fair tile lengths.	verify_seed.py
+8	finite_restart.md	theorem	Gives a finite entropy bound for physical sampling using the short end of the fair length distribution.	-
+8	complexity.md	mixed	Proves existence of the full smooth complexity exponent via a negative length moment and supplies numerical bounds for it.	verify_complexity.py
+8	dirichlet.md	theorem	Gives a two-letter change test for equality of the full complexity exponent with its Jensen lower bound under critical Dirichlet sampling of strong words.	verify_dirichlet.py
+8	dirichlet_windows.md	mixed	Computes an exact overlap and bounds total variation on growing windows of the Dirichlet sample, with numerical bounds from the all-interval estimate.	verify_dirichlet.py
+8	bulk_changes.md	theorem	Relates the density of changes in all smooth words under critical sampling to the complexity exponent and the digit variance on right-special words.	verify_bulk.py
+8	bulk_windows.md	criterion	Converts convergence of the change rate into total variation estimates for growing windows at a uniform site or at the start of a smooth word.	verify_bulk.py
+8	variational.md	theorem	Expresses the full complexity exponent and extreme growth rates through entropy and length growth.	-
+8	fair_speed.md	theorem	Proves an almost sure growth rate for fair integrations simultaneously for all finite starting words.	-
+8	fair_windows.md	theorem	Characterizes the fair growth rate using two-letter frequencies along the integrations.	-
+8	affine.md	mixed	Computes exact full counts on selected long intervals by identifying where a generation contributes an affine term.	affine.py
+8	separation.md	mixed	Extends the certified range of affine counting from bounds on the separation of generations.	separation.py
+8	universal.md	mixed	Derives an explicit all-length polynomial upper bound for full smooth complexity.	universal.py
+8	dilation.md	theorem	Proves a dilation inequality with exact defect and a dichotomy for normalized word counts.	verify_dilation.py
+8	oscillation.md	mixed	Certifies oscillation on a long finite range and an unconditional lower bound on the limsup. Eventual oscillation of the count alone is open.	verify_oscillation.py
+8	stopped_pressure.md	theorem	Extends pressure estimates from fixed heights to bounded stopping times.	-
+8	covering.md	criterion	Transfers canonical tile estimates to empirical word counts via explicit covering hypotheses.	-
+9	word_entropy.md	theorem	Computes the canonical entropy of raw words up to bounded error using stopped length bias. Gives a regularity test from its deficit.	-
+9	word_gap.md	mixed	Classifies the lengths where the two sampling laws coincide. The smallest positive variation distance is 4/81 at lengths 17, 27 and 42.	verify_word_gap.py
+9	distance_peaks.md	mixed	Proves positive lower density of lengths with a large distance between the canonical and uniform laws.	distance_peaks.py
+9	renyi.md	theorem	Determines the full cylinder mass spectrum from two padded trees and proves logarithmic exponents for all real orders.	verify_renyi.py
+9	marked_law.md	theorem	Computes exact canonical probabilities of windows marked at every site and proves a sharp comparison by a factor of 27.	verify_marked_mass.py
+9	marked_counts.md	mixed	Computes full mass spectra and counts of marked windows, including length one million through marking depth 14.	verify_marked_mass.py
+9	marked_orders.md	theorem	Compares the two scales governing the asymptotic information of a marked word.	-
+9	marked_scales.md	theorem	Orders marked laws by convexity at fixed physical length ratio and relates their excess entropy and counts to the length martingale.	verify_marked_mass.py
+9	height_moments.md	theorem	Counts all lengths at fixed derivative height, identifies every moment exponent and gives a harmonic formula for the canonical speed.	verify_heights.py
+9	height_coverage.md	finite	Counts every distinct smooth word of height 31 and finds the first prefix containing them all, including the 414,497 simultaneous final arrivals.	verify_heights.py verify_index.py
+9	next_digit.md	theorem	The minimum canonical next-digit error is half a hitting-time transform of the strong tree and is between 1.2 and 2 divided by past length plus four.	verify_prediction.py
+9	sequential.md	theorem	One pass with logarithmic memory makes at most one mistake per derivative height plus a possible initial error. Gives a canonical fluctuation law and an encoder.	verify_sequential.py
+9	information_profiles.md	theorem	Classifies scaled information moments and their periodic profiles in terms of the padded length limit.	information_profiles.py
+9	decision.md	mixed	Quantifies large changes in likelihood decisions on increasing word length by one.	decision.py
+9	profile_corners.md	theorem	Determines the support of the limiting profiles in the regular case. The normalized count and the sampling distance cannot both have finite limits.	profile_corners.py
+9	posterior.md	theorem	Relates expected posterior support after revealing the whole future to the fair second length moment.	verify_posterior.py
+9	one_path.md	criterion	Under a divergence condition recovers the distribution of horizontal ergodic components from a single fair integration history.	verify_paths.py
+9	tilted_path.md	theorem	Proves an unconditional single-history limit under length bias, with growing word lengths.	verify_paths.py
+9	raw_metric.md	theorem	Identifies pointwise information fluctuations under regularity and studies Hausdorff and packing measures in the prefix metric.	verify_metric.py
+9	threshold_paths.md	theorem	Gives almost sure empirical laws for successive information thresholds at one fixed canonical origin.	verify_thresholds.py
+9	circular.md	theorem	Constructs a shortest circular sample with the exact canonical counts of all words up to a given length and proves the divisibility obstruction.	verify_circles.py
+9	circle_entropy.md	mixed	Counts shortest circular samples. The exponential growth rate for the phase tours is a sum over positive returns to an infinite list of colors.	verify_circles.py
+9	circle_graph.md	theorem	Classifies shortest samples by walks on a smaller graph in the stated range. Each new protection reduces the count by at most a factor of two.	verify_circles.py
+9	cover_tree.md	theorem	An extension recursion computes the shortest unrestricted covering circle and forces exact digit balance for every optimum.	verify_cover_tree.py
+9	cover_paths.md	mixed	Solves the two circle and two line problems by matching and supplies both literal samples and optimality certificates through 300 and at 679 and 1019.	verify_tours.py
+9	cover_support.md	mixed	Determines excess support and dimension, proves agreement through seven and bounds variation of all growing sublinear windows between near-minimizers.	verify_cover_tree.py
+9	cover_balance.md	finite	Counts optimal locally smooth vectors and circles by digit excess through 52, the first order with unbalanced optima.	verify_tour_balance.py count_shortest.py
+9	cover_plateau.md	mixed	A weighted graph on 2^h states computes when all local optima cost the full period and when their word counts become canonical.	verify_plateau.py
+9	cover_faces.md	mixed	Counts optimal local word vectors by digit excess over entire full-cost intervals, including the balanced fraction 11/27 at order 279.	count_faces.py verify_tour_balance.py extreme_local.py
+9	circle_census.md	mixed	Computes exact minima, maxima and canonical means of address coverage over all smooth windows at fixed height and locates the extrema in the classical sequence.	verify_circle_census.py verify_circle_locations.py
+9	common_orbits.md	theorem	Gives exact dimensions after revealing all component choices and counts the joint classes for finitely many top rows at a typical list of colors.	-
+9	orbit_majorization.md	theorem	Bounds every decreasing partial sum of the distribution on child labels, with sharpness for the abstract rules.	verify_majorization.py
+9	orbit_moments.md	theorem	Under nonergodicity the second and third power sums of label probabilities decay strictly faster than the corresponding powers of two thirds.	verify_majorization.py verify_bound.py growth.py
+9	label_repeats.md	theorem	The count of repeated component label blocks in the next (3/2)^h starts has exponentially small moment of order 2.56 on the nonergodic branch.	verify_majorization.py
+9	orbit_rank.md	theorem	Under canonical nonergodicity the subgroups preserving child labels have at most one quarter of the log order on average over heights.	verify_orbit_rank.py
+9	orbit_share.md	theorem	Under nonergodicity the actual return subgroups have at most one fifth of the decoder log order on average over heights.	verify_orbit_share.py
+9	orbit_extremal.md	theorem	Four closed subgroups attain the one-fifth ratio in the section model. No realization by horizontal components is assumed.	verify_orbit_share.py
+9	orbit_products.md	theorem	Under regularity, bounded products of the subgroups at different rows have the same limiting ratio of log orders as one subgroup, in Cesàro mean.	-
+9	orbit_hull.md	theorem	Under regularity, one Borel subgroup contains the returns at every typical row. Its Hausdorff dimension is the limiting relative log order and its packing dimension is one.	verify_sparse_lifts.py
+10	tree_dimension.md	theorem	In the tree length metric the boundary dimension equals the full count exponent minus one, with positive critical Hausdorff measure.	-
+10	speed_intervals.md	theorem	Calculates dimensions of sets with prescribed lower and upper integration speeds in the stated range of slopes.	speed_intervals.py
+10	trit_fibres.md	theorem	Computes typical dimensions of the remaining position choices conditional on the entire color history under each sampling law.	verify_trit_fibres.py
+10	trit_pressure.md	theorem	Gives an entropy variational formula for nonnegative length moments using stationary laws on three position choices.	verify_trit_pressure.py
+10	trit_spectrum.md	theorem	Finds dimensions of the sets of trit paths with designated growth oscillations for the specified slopes.	verify_trit_pressure.py
+10	raw_levels.md	theorem	Computes the Hausdorff and packing dimensions of rays at the fair and canonical growth rates.	verify_levels.py
+10	raw_packing.md	theorem	Gives the full packing dimension and positive critical packing measure in every nonempty open subset of the smooth ray space.	verify_metric.py
+10	raw_dimension.md	theorem	In the ordinary prefix metric the Hausdorff and packing dimensions equal the factor-count exponent, for both the full language and the classical orbit closure.	verify_durations.py
+10	raw_intervals.md	theorem	Determines dimensions in the ordinary prefix metric for oscillation between the stated rates of information growth.	-
+10	orbit_spectrum.md	theorem	Identifies the entropy of the classical trit language and studies its achievable growth rates by stationary measures.	verify_orbit_spectrum.py
+11	classical_complexity.md	theorem	Proves logarithmic exponents for the number of distinct factors of W and their canonical mass. Neither exponent is identified numerically here.	-
+11	counting_restart.md	theorem	Gives power lower bounds without a logarithmic loss for both classical factor count and canonical coverage.	verify_counting_restart.py
+11	moment_thresholds.md	theorem	Identifies the moment exponents up to the actual-key entropy threshold and from the trit entropy threshold onwards.	verify_moment_thresholds.py
+11	classical_heights.md	theorem	Identifies two ranges of moment exponents by height for the prescribed language, including the count and two inverse length sums.	verify_heights.py
+11	paired_growth.md	criterion	Combines growth of classical complexity with balance of complementary pairs to characterize full occurrence and uniform smooth half-density.	verify_paired_growth.py
+11	speed.md	criterion	Gives sufficient growth and overlap hypotheses on actual lengths for ordinary half-density.	verify_speed.py
+11	eigenlaws.md	theorem	Realizes extreme growth speeds and an interval of means by stationary laws compatible with differentiation.	-
+11	greedy_keys.md	theorem	Summable expected errors of tile averages at a differentiation-fixed law restrict every noncentral mean to a countable library of deterministic expansions.	-
+11	greedy_components.md	theorem	Under the summability and noncentrality assumptions, the horizontal ergodic components come from a common countable list and form periodic cycles.	-
+11	greedy_counts.md	theorem	Linear-sized sets of words capture arbitrarily high mass under the same hypotheses. Exponential decay in height gives a power bound on the exceptional mass.	-
+11	greedy_rigidity.md	theorem	Each resulting ergodic component has partial rigidity along even returns and a square-summability test for all its eigenvalues.	-
+11	key_mass.md	theorem	With a common component mean, normalized lengths converge in probability under every stationary law fixed by differentiation. The limit identifies the part with uniform integrability.	-
+11	ancestor_law.md	theorem	For an invariant distribution of horizontal ergodic laws, overlap of ordinary sites with their ancestors detects the part admitting an absolutely continuous stationary ancestor law.	-
+11	ancestor_entropy.md	theorem	With such an ancestor law, the entropy of the component derivative is exactly the conditional entropy of one child component given its parent. Address information rates split into growth, fair colors and component choices.	-
+11	ancestor_words.md	theorem	The corresponding one-sided pointwise information rates divide by the mean logarithmic growth. When all means are on one strict side of half-density, both dimensions are one.	-
+11	ancestor_code.md	theorem	If intermediate words in a typical tile usually approximate their own horizontal laws, the derivative entropy is the one-step conditional entropy. Address and word information then have limits in probability and in mean.	-
+11	ancestor_tests.md	criterion	Small mean errors or uniform exponential tails at logarithmic scale suffice for the intermediate word test. Failure gives another stationary law on the same supports with at least as much mean log growth.	-
+11	key_cycles.md	theorem	A criterion using first returns and counts of paths avoiding return characterizes cycles with an individual key of positive limiting physical weight.	verify_periodic_paths.py
+11	key_renewal.md	theorem	Under the two series tests, normalized descendant counts converge in total variation on each residue class, even with letters from which return is impossible.	verify_periodic_paths.py
+11	key_realization.md	theorem	The limiting counts give ergodic laws on genuine smooth rows with the prescribed period and keys.	-
+11	key_atoms.md	theorem	In a law fixed by run differentiation, one atom with positive normalized length along a subsequence determines the weights of a whole ergodic cycle.	-
+11	key_initial.md	criterion	A lower bound on finite all-2 counts at every fixed height and an exponential length bound suffice for all ordinary word frequencies.	verify_initial.py
+11	initial_chains.md	mixed	The complete height-31 list excludes any second occurrence of the initial infinite key before position 59,646,101,846 in W.	verify_initial.py
+11	initial_spacing.md	mixed	The minimum spacing between copies of the initial word in an arbitrary smooth row is computed exactly through length 8,622,645.	verify_spacing.py verify_distance.py
+11	spacing_rectangles.md	mixed	An exact search through two lists of partial phase transports gives minimum separation 400,575,962 for a million-digit prefix of W.	verify_boxes.py million_pair.py spacing_example.py
+11	spacing_positions.md	mixed	First occurrences of closest pairs in the classical sequence are determined for initial word lengths through 66,430.	spacing_targets.py verify_spans.py
+11	periodic_paths.md	mixed	Finite prefixes separate short periodic trit paths. The resulting exclusion of simultaneous first returns gives an upper bound on individual stationary path probabilities.	verify_periodic_paths.py
+11	key_packing.md	mixed	Excludes three occurrences of a digit and 24 colors within 292 sites. This bounds individual stationary key masses at letters and on the path process.	verify_packing.py verify_periodic_paths.py verify_returns.py
+11	sibling_signs.md	mixed	Any noncentral limit of the successive prefix expansion ratios requires two adjacent seed-2 tiles to pass a strict sign test forever from some height onward.	verify_siblings.py
+11	sibling_laws.md	mixed	Failure of a two-tile sign test forces a lower bound on cumulative deviations of tile averages under every compatible biased stationary law.	verify_siblings.py verify_bound.py
+11	sibling_cost.md	mixed	Four weights improve the cumulative error bound to one fifth of the bias. A second certificate needs only the later heights and gives one quarter.	verify_sibling_cost.py verify_bound.py
+11	growth_support.md	theorem	Connects low growth to support and missing factors and extends the characterization of possible invariant means.	growth_support.py
+11	law_pressure.md	theorem	Expresses count pressure via mean growth and residual ambiguity between a stationary law and its complement.	verify_law_pressure.py
+11	law_information.md	theorem	Two exact finite entropy identities give pointwise information and length bounds under site sampling and under cut sampling for any invariant distribution of row laws.	-
+11	law_sites.md	theorem	On exposed fast levels and at maximum speed there is a horizontally shift-invariant probability attaining the full Hausdorff dimension of the ordinary level set, including on the classical hull.	-
+11	law_cuts.md	theorem	Typical marked 2s of a stationary row can realize exact information, speed and dimension on the slow endpoint levels in both metrics on integration histories.	-
+11	slow_fibres.md	theorem	The spectrum of slow trit paths, a sharp bound for small fibers and a lower bound on lifts of sets of histories, in both languages.	-
+11	law_uniform.md	theorem	Stationary mixtures with a uniform height bound and substantial probability at a prescribed tile speed in either language.	-
+11	law_moments.md	theorem	One stationary law realizes sharp Rényi exponents for addresses and shortest ordinary prefixes at every height, with a mixed moment formula at fixed length.	-
+11	height_address.md	mixed	At every depth one ordinary tile address gives at most seven shortest height prefixes and each such prefix at most four addresses. Both bounds occur at depth five in the classical word.	verify_stopping.py
+11	height_variation.md	theorem	Weighted counts of shortest prefixes and variational formulas with their Rényi entropies and harmonic mean lengths give both outer pressure ranges and the raw dimension.	verify_stopping.py
+11	singleton_pressure.md	theorem	For nonpositive orders the pressure and the raw Hausdorff dimension have variational formulas using Shannon or Rényi entropy after a specified sequence of initial singletons.	verify_stopping.py
+11	law_overlap.md	criterion	Positive overlap of the averaged normalized lengths yields a stationary law on an ordinary height level, attaining its dimension at an optimal slope.	-
+11	law_defect.md	criterion	Bounded normalized negative moments on heights of positive upper density give the exact ordinary level formula for the entire maximizing barycenter.	-
+11	law_maximizers.md	criterion	The order-one maximizing distribution is unique exactly under canonical ergodicity. Includes a finite relative entropy bound.	verify_law_pressure.py
+11	law_atoms.md	theorem	Countability of horizontal ergodic laws implies a gap between full occurrence and the possible exponent of a proper classical language.	verify_law_pressure.py
+11	law_periods.md	theorem	Under countability, periodic stationary laws attain the positive moment pressure for orders at least one.	verify_law_pressure.py
+11	law_cycles.md	theorem	Calculates pressure on the two outer ranges of orders by trees of ergodic lifts and treats finite cycles.	verify_law_pressure.py
+11	minimal_cycles.md	theorem	A periodic cycle of minimal subshifts forces either the full minimal smooth space or a linear lower bound at every fixed height for translated errors.	verify_minimal.py
+11	speed_order.md	theorem	With finitely many horizontal ergodic laws, containment of supports orders the speeds and the prefix speed is their maximum.	-
+11	algebraic_exponents.md	mixed	If there are finitely many ergodic laws, a positive rational excess word-growth exponent requires at least 306 disjoint minimal subshifts.	verify_minimal.py
+11	cycle_cylinders.md	theorem	The distinguished law on a minimal cycle has only finitely many cylinder probabilities after scaling by the number of full derivative periods.	verify_minimal.py
+11	finite_cycles.md	criterion	Deduces convergence along a fixed number of integrations under the specified finiteness hypotheses.	-
+11	linear_complexity.md	criterion	A linear upper bound on an unbounded subsequence implies linear complexity at all lengths and finiteness of the infinite keys.	-
+11	linear_recurrence.md	theorem	Obtains uniform power savings for integrated interval lengths under convergence of the corresponding prefix ratio.	-
+11	sparse_to_finite.md	theorem	Extracts finite substitution data from a linear subsequence of factor counts.	-
+11	finite_keys.md	criterion	Characterizes substitutions compatible with the observed runs by finiteness and unique continuation of the actual keys.	-
+12	complement_criterion.md	criterion	Characterizes morphicity via a bound on lengths occurring with both complementary words and other equivalent tests.	verify_complements.py
+12	bounded_cuts.md	criterion	Characterizes integer-base automaticity using linear growth of the factor count and bounded errors at integrated cuts.	verify_automata.py
+12	junctions.md	theorem	Bounds the contributions of bounded letters in arbitrary substitution presentations.	rank_tests.py
+12	alphabet_size.md	theorem	Gives lower bounds on the alphabet size of a morphic presentation in terms of the degrees and multiplicities of possible growth factors.	-
+12	displacement_rank.md	theorem	Deduces algebraic integrality of the growth factor from a finite family of displacement lengths under the stated hypotheses.	-
+12	cycle_rank.md	theorem	Uses the effect of integration on cycles of cuts to bound dimensions needed for presentations.	rank_tests.py
+12	perron.md	mixed	Certifies arithmetic exclusions for low-degree growth factors close to three halves at the indicated tolerances.	perron.py
+12	twelve.md	mixed	Given the two specified interval bounds, any substitution presentation of the classical sequence requires at least twelve letters.	rank_tests.py perron.py
+12	reversal_rank.md	theorem	Under the same estimates, a presentation with at most twelve letters precludes a recurrent suffix.	rank_tests.py
+12	automatic.md	criterion	An integer-base automatic presentation would imply failure of the ordinary digit frequency and restrictions on the growth integers.	verify_automata.py
+12	automatic_profile.md	theorem	Convergence to an increasing dilation profile along selected scales follows from the automatic hypothesis.	-
+12	automatic_blocks.md	mixed	Converts distinct aligned blocks into lower bounds on state counts for most-significant-digit-first automata.	verify_automata.py
+13	odd_complexity.md	theorem	Gives a power asymptotic for smooth-word complexity on alphabets consisting of two positive odd digits.	odd_alphabets.py
+13	odd_certificates.md	mixed	Provides strict rational enclosures of exponents for selected odd alphabets.	odd_alphabets.py
+13	odd_renewal.md	theorem	Identifies the leading constant in the odd-alphabet asymptotic by a renewal argument.	odd_alphabets.py

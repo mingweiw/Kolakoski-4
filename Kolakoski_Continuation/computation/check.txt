@@ -1,0 +1,2 @@
+Direct run-start and trit check through N=12 (1062882 sites): 870 scalar comparisons, max absolute difference 4.95e-14.
+Signed integer discrepancies agree with the earlier prefix counts for all 210 height and prefix combinations.

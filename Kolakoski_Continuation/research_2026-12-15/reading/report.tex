@@ -1,0 +1,1847 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=25mm,bottom=23mm,headheight=23pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif}[Scale=.94,Ligatures=TeX]
+\setsansfont{Noto Sans}[Scale=.96,Ligatures=TeX]
+\setmonofont{DejaVu Sans Mono}[Scale=.83]
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[table]{xcolor}
+\usepackage{tikz,fancyhdr,booktabs,array,ragged2e,enumitem,hyperref,bookmark}
+\definecolor{Ink}{HTML}{142F3D}
+\definecolor{Sea}{HTML}{006760}
+\definecolor{Mint}{HTML}{89DCCA}
+\definecolor{Light}{HTML}{ECF6F4}
+\definecolor{Coral}{HTML}{C64B2F}
+\definecolor{Line}{HTML}{B7C9C8}
+\definecolor{Stone}{HTML}{506776}
+\hypersetup{colorlinks=true,linkcolor=Sea,urlcolor=Sea,filecolor=Sea,
+ pdftitle={Kolakoski | Density, repetitions and smooth words},
+ pdfsubject={A guide to the December 2026 research continuation},pdfdisplaydoctitle=true}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus .5pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{6pt plus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlist{leftmargin=1.65em,topsep=3pt,itemsep=4pt,parsep=0pt}
+\renewcommand{\arraystretch}{1.15}
+\renewcommand{\labelitemi}{\textcolor{Sea}{\textbullet}}
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{Sea}KOLAKOSKI\enspace\textcolor{Line}{/}\enspace RESEARCH CONTINUATION}
+\fancyhead[R]{\sffamily\small\color{Stone}\nouppercase{\leftmark}}
+\fancyfoot[L]{\sffamily\small\color{Stone}December 2026\enspace\textcolor{Line}{/}\enspace Working papers for review}
+\fancyfoot[R]{\sffamily\bfseries\color{Sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .5pt\hfill}}
+\newcommand{\sheet}[3]{\clearpage\markboth{#1}{}\pdfbookmark[1]{#2}{#3}\hypertarget{#3}{}%
+ {\sffamily\bfseries\fontsize{22}{26}\selectfont #2\par}\vspace{2mm}}
+\newcommand{\labeltext}[1]{{\sffamily\bfseries\color{Sea}\fontsize{9}{11}\selectfont #1\par}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{Sea}#1\par}}
+\newcommand{\focus}[2]{\par\vspace{1mm}\begingroup\setlength{\fboxsep}{9pt}%
+ \noindent\colorbox{Light}{\begin{minipage}{\dimexpr\linewidth-18pt}\labeltext{#1}\vspace{2pt}#2\end{minipage}}\endgroup\par}
+\newcommand{\source}[1]{\vfill\noindent\textcolor{Line}{\rule{\linewidth}{.5pt}}\par
+ {\small\sffamily\color{Stone}#1\par}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{Sea}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\Delta}
+\newcommand{\pp}{\mathbb P}
+\newcommand{\iid}{\mathrm{iid}}
+\newcommand{\up}[1]{\textcolor{Sea}{\textbf{#1}}}
+\input{report-data.tex}
+\begin{document}
+\color{Ink}
+\thispagestyle{empty}
+\pdfbookmark[0]{Kolakoski}{cover}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Ink] (current page.north west) rectangle ([yshift=-94mm]current page.north east);
+  \fill[Coral] ([yshift=-94mm]current page.north west) rectangle
+              ([xshift=31mm,yshift=-92mm]current page.north west);
+\end{tikzpicture}
+{\sffamily\color{Mint}\bfseries DECEMBER 2026\hfill MATHEMATICS\quad / \quad WORKING PAPERS\par}
+\vspace{7mm}
+{\sffamily\bfseries\color{white}\fontsize{39}{43}\selectfont Kolakoski\par}
+{\sffamily\color{white}\fontsize{18}{24}\selectfont Density, repetitions and smooth words\par}
+\vspace{4mm}
+{\sffamily\color{Mint}\large A guide to the continuation of the 14 December journal\par}
+\vspace{26mm}
+\labeltext{THE CENTRAL QUESTION}
+{\sffamily\bfseries\fontsize{18}{23}\selectfont Do twos occupy half the sequence in the limit?\par}
+The sequence begins \(122112122122112\ldots\) and gives its own run lengths.
+The ordinary half-density problem remains open here. This report distinguishes what can be proved about every sufficiently long prefix, what has been calculated on specific prefixes, and which estimates would settle the limit.
+
+\sub{Three results to start with}
+\begin{itemize}
+\item \hyperlink{scales}{\textbf{A criterion using only prefix sums.}}
+The digit means at \(2\cdot3^N\) and a stability test at powers of two suffice. The proof explains how the two families of lengths cover the missing scales.
+\item \hyperlink{thresholds}{\textbf{An exact last exception.}}
+From length \(214\,108\) onwards, the fraction of twos in every classical prefix stays within \(1/10\,000\) of one half. At the preceding length the excess of ones is 43 and the bound fails.
+\item \hyperlink{coverage}{\textbf{A first arrival.}}
+The shortest classical prefix containing every smooth word of length one million has length \(\MillionK\). Finding it uses a much smaller list of run boundaries.
+\end{itemize}
+
+\focus{READING THIS REPORT}{The proofs are proposed for review. A finite certificate can prove a fixed tolerance for all later lengths. To prove convergence one needs control at \emph{every} tolerance. The distinction applies throughout.}
+\vfill
+{\sffamily\small\color{Stone}The companion collection contains the proofs, integer tables, source code, a searchable index and instructions for repeating the calculations. The original archive is preserved.\par}
+
+\sheet{Notation}{How a prefix expands}{setup}
+Use zero-based sites and half-open intervals. The word \(W\) drops the first digit of the classical sequence \(K\), so \(K=1W\). The initial digit can change a last exception or a first arrival by a finite amount. It does not affect a limiting frequency.
+\[
+\begin{aligned}
+  W&=22112122122112\ldots, & S(n)&=\sum_{i=0}^{n-1}W_i,\\
+  D_N&=2\cdot3^N,& q&=3/2,\\
+  \D(n)&=\#_2(W[0:n])-\#_1(W[0:n])=2S(n)-3n .
+\end{aligned}
+\]
+Thus the fraction of twos is \(1/2+\D(n)/(2n)\). The target is \(S(n)/n\to q\).
+
+\sub{One row plays both roles}
+Read each digit \(W_i\) as a run length. Start with twos and switch color after every run. This gives \(W\) again. The run generated by digit \(i\) occupies exactly \([S(i),S(i+1))\).
+\begin{center}
+\begin{tikzpicture}[x=.92cm,y=.88cm]
+\node[anchor=east,font=\sffamily\small,text=Stone] at (-.25,1.4) {Driver};
+\node[anchor=east,font=\sffamily\small,text=Stone] at (-.25,0) {Output};
+\foreach \start/\width/\digit in {0/2/2,2/2/1,4/1/2,5/1/1,6/2/2,8/1/1,9/2/2,11/2/1}{
+  \ifnum\digit=2\def\shade{Sea}\else\def\shade{Ink}\fi
+  \draw[Line] (\start+.05,.5)--(\start+\width/2,.98)--(\start+\width-.05,.5);
+  \node[font=\sffamily\bfseries] at (\start+\width/2,1.4) {\width};
+  \fill[\shade,rounded corners=2pt] (\start+.05,-.4) rectangle (\start+\width-.05,.4);
+  \foreach \j in {1,...,\width}
+    \node[white,font=\sffamily\bfseries] at (\start+\j-.5,0) {\digit};
+  \node[text=Stone,font=\scriptsize] at (\start,-.75) {\start};
+}
+\node[text=Stone,font=\scriptsize] at (13,-.75) {13};
+\end{tikzpicture}
+\end{center}
+After \(h\) integrations, a digit at site \(i\) produces an \(h\)-tile, the interval from \(S^h(i)\) up to \(S^h(i+1)\). Superscripts on \(S\) denote iteration.
+
+\sub{What a key remembers}
+A key records the seed digit and the entering colors on the successive integrations. The colors are determined by the parities of \(i,S(i),\ldots,S^{h-1}(i)\), with an even cut starting a run of twos. The last color only complements the output. Dropping it pairs keys of equal length and opposite discrepancy.
+
+A site also records a position inside its tile. At each level it is the only child of a 1, the first child of a 2 or the second child of a 2. These three possibilities are called trits. The bottom digit and \(h\) trits give \(2\cdot3^h\) possible addresses, equivalent to the full key and one offset in the output.
+
+\focus{TWO WAYS TO SAMPLE}{With fair independent choices of seed and colors, keys of a fixed height have equal probability. A uniformly marked site in the canonical law weights a key in proportion to its output length. The observed frequencies in \(W\) are a separate question.}
+\source{Definitions and proofs appear in \file{censuses.md}, \file{phase_frequencies.md} and \file{returns.md}.}
+
+\sheet{Density}{Two scales suffice}{scales}
+\labeltext{A NECESSARY AND SUFFICIENT TEST}
+For \(j\ge0\), write \(v_j(n)=S^{j+1}(n)/S^j(n)\). It is the mean digit of the prefix obtained after expanding a length-\(n\) prefix \(j\) times.
+\focus{PROPOSED THEOREM}{The ordinary digit mean is \(3/2\) if and only if
+\[
+    \frac{S(2\cdot3^N)}{2\cdot3^N}\longrightarrow \frac32,\qquad
+    v_j(2^{N+1})-v_j(2^N)\longrightarrow0\quad\text{for each fixed }j.
+\]
+At the powers of two, only the change from one exponent to the next is tested.}
+\sub{Proof}
+Interpolate \(S\) linearly between integers. Given any \(n_i\to\infty\), pass to a subsequence on which \(S(n_i x)/n_i\) converges uniformly on compact intervals to \(F(x)\). This is possible since the slopes are between one and two. All fixed iterates converge after the same rescaling. The absence of triples gives \(4x/3\le F(x)\le5x/3\).
+
+Rescale the last power of two and the last \(D\)-length up to \(n_i\). By passing further, their ratios to \(n_i\) tend to \(u\in[1/2,1]\) and \(v\in[1/3,1]\). Put \(R(x)=F(x)/x\). The first test gives \(R(v3^m)=q\) for every integer \(m\). The second gives
+\[
+        R(F^j(u2^m))=R(F^j(u)),\qquad F^j(u2^m)=2^m F^j(u).
+\]
+Indeed a fixed shift of the dyadic exponent changes each mean by a quantity tending to zero. Multiplying the first \(j\) ratios gives the second equality.
+
+For any \(a,b>0\), points of \(a2^{\Z}\) and \(b3^{\Z}\) can have ratios arbitrarily close to one. This follows from irrationality of \(\log2/\log3\). Also
+\(\lvert R(y)-R(x)\rvert\le1-x/y\) for \(y\ge x>0\), by the slope bounds. Comparing \(F^j(u)2^{\Z}\) with \(v3^{\Z}\) therefore gives the constant \(q\) on each such dyadic grid.
+
+Consequently \(F^j(u)=u q^j\). The points \(u q^j 2^m\), with \(j\ge0\) and \(m\in\Z\), are dense since \(\log q/\log2\) is irrational. Continuity gives \(F(x)=qx\). In particular the original subsequence has a further subsequence with \(S(n_i)/n_i\to q\). This proves sufficiency. Necessity follows by applying ordinary convergence at the indicated lengths.
+
+\sub{What is still missing}
+Both tests are open for the infinite sequence. The argument shows why convergence at the \(D_N\) endpoints alone would leave a second estimate to prove. It also works with the roles of the two geometric sequences interchanged.
+\source{See \file{two_scales.md} for a finite bound using two circle rotations and for the corresponding test of existence of all word frequencies.}
+
+\sheet{Density}{A test using two sums on actual tiles}{moments}
+The archive compares addresses in a whole prefix and inside shorter blocks. Here the observations concern just the complete \(N\)-tiles of \(W[0:D_N]\). Drop a possible last partial tile and pair keys by omitting the last color. Write \(c\) for a pair's number of copies and \(L\) for their common length.
+\focus{A SUFFICIENT CONDITION}{If both sequences
+\[
+     A_N=\frac{\sum c^2}{4\cdot2^N},
+       \qquad R_N=\frac{\sum cL^2}{D_N q^N}
+\]
+are bounded, ordinary half-density follows. Both bounds remain unproved.}
+\sub{A short proof of the implication}
+Average over all \(2^N\) pairs with equal probabilities, taking \(c=0\) whenever necessary. Write \(a=c/2\), \(X=L/q^N\) and let \(U\) be the absolute discrepancy of a tile divided by its length. Then \(A_N=\E a^2\), \(R_N=\E aX^2\). For
+\(\Xi_N=D_N^{-1}\max_{n\le D_N}|\D(n)|\) we have
+\[
+     \Xi_N\le 2^N/D_N+\E(aXU).
+\]
+Each prefix ends either at a tile boundary or with at most one partial tile, of length at most \(2^N\). The absolute discrepancies of the complete tiles sum to \(D_N\E(aXU)\).
+
+Under fair choices of successive colors, \(X\) at the next height is \(X(1\pm U/3)\) with equal probabilities. This follows by taking digit sums in complementary orientations. There is a numerical \(c_0>0\) with
+\[
+ \frac{\sqrt{1+u/3}+\sqrt{1-u/3}}{2}\le1-c_0 u^2
+                         \quad (0\le u\le1)
+\]
+by the second derivative of the square root. Telescoping the expected square roots, starting at \(X=1\), gives \(\sum_N\E(X^{1/2}U^2)<\infty\).
+
+Hölder's inequality, using \(0\le U\le1\), now gives
+\[
+       \big(\E(aXU)\big)^{7/2}\le A_N R_N^{3/2}\E(X^{1/2}U^2).
+\]
+Indeed the three factors inside the expectations raised to powers \(2/7,3/7,2/7\) multiply to \(aXU^{4/7}\). Boundedness makes \(\Xi_N\to0\), and \(D_N/3\le n\le D_N\) covers every sufficiently large length.
+\source{The longer argument in \file{observed_moments.md} and \file{regularity.md} gives the rate \(\D(n)=o(n/(\log n)^{1/3})\) under the same assumptions.}
+
+\sheet{Measurements}{How often does an address repeat?}{repetitions}
+A marked site records its digit and its last \(N\) trits. Count how often each of the \(D_N\) possible addresses occurs among the first \(D_N\) sites of \(W\). If an address occurs \(g\) times, it contributes \(g\) sites and one address to the two corresponding histograms.
+
+\sub{Two measurements from the journal}
+\up{Global.} Choose a uniform site. Its mean multiplicity is \(\Gamma_N=\sum g^2/D_N\). The mean at a uniform possible address is always one.
+
+\up{Aligned.} Set \(k=\lfloor N/2\rfloor\). Partition the prefix into consecutive blocks of length \(D_k\) from zero. A site passes if its \(k\)-address occurs at most \(T=\lfloor(9/8)^k\rfloor\) times in its own block, counting the site itself. The pass column is the fraction of sites passing. The two rightmost columns are the moments on the previous page.
+\begin{center}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\(N\)&\(T\)&\hd{Pass}& \(\max g\) &\(\Gamma_N\)&\(A_N\)&\(R_N\)\\
+\midrule
+\CensusRows
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Addresses at depth 33}
+\begin{minipage}[c]{.50\linewidth}
+\begin{tikzpicture}[x=.74cm,y=7cm,font=\sffamily\scriptsize]
+\foreach \f/\lab in {0/0,.1/10,.2/20,.3/30,.4/40}{
+  \draw[Line!70] (-.55,\f)--(8.55,\f);
+  \node[anchor=east,Stone] at (-.55,\f) {\lab\%};
+}
+\draw[Sea,line width=10pt] plot[ycomb] coordinates {\Bars};
+\foreach \x in {0,1,...,8} \node[Stone,below] at (\x,-.007) {\x};
+\node[below,Stone] at (4,-.069) {Occurrences per address};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.45\linewidth}
+There are \(\Distinct\) distinct addresses, about \(63.212\%\) of all possible addresses. The bars count the fraction of possible addresses at each multiplicity. Multiplicities nine through twelve together account for less than \(0.0002\%\) and lie beyond the plot.
+\end{minipage}
+
+\focus{THE REMAINING ESTIMATE}{A uniform bound on \(\Gamma_N\) would give tightness of multiplicities by Markov's inequality. Combined with a positive limit superior of the passing fraction, the journal's half-depth theorem would then give all canonical word frequencies. Both hypotheses concern unbounded \(N\).}
+\source{See \file{censuses.md}, \file{data/summary.csv} and the original \file{entropy/Half_Depth.md}. The related test inside a complete tile uses different intervals.}
+
+\sheet{Measurements}{What the endpoints can hide}{bands}
+Write \(e(n)=|\D(n)|/(2n)\) for the absolute error in the fraction of twos in \(W\). For each \(N\) the line gives the largest error in the entire band \(D_{N-1}\le n\le D_N\). Dots show the error at the right endpoint alone. Each vertical step below divides the error by a hundred.
+\begin{center}
+\begin{tikzpicture}[x=.422cm,y=.59cm,font=\sffamily\small]
+\foreach \y in {0,-2,-4,-6,-8,-10}{
+  \draw[Line!85] (1,\y)--(33,\y);
+  \node[anchor=east,Stone] at (.7,\y) {\(10^{\y}\)};
+}
+\foreach \x in {1,4,8,12,16,20,24,28,32}{
+ \node[below,Stone] at (\x,-10.65) {\x};
+}
+\draw[Sea,line width=1.4pt,line join=round] plot coordinates {\BandGraph};
+\draw[Coral] plot[only marks,mark=*,mark size=1.75pt] coordinates {\EndGraph};
+\draw[Sea,line width=1.5pt] (17.6,-.5)--(19.4,-.5);
+\node[anchor=west,Sea] at (19.7,-.5) {Maximum in the band};
+\fill[Coral] (18.5,-1.6) circle (1.9pt);
+\node[anchor=west,Coral] at (19.7,-1.6) {At the endpoint};
+\node[Stone] at (17,-12.3) {Exponent \(N\) in \(D_N=2\cdot3^N\)};
+\end{tikzpicture}
+\end{center}
+The endpoint error is exactly zero at \(N=1,3,8\), so those three dots have no place on a logarithmic axis. At \(N=27\) the worst error in the band is more than sixty times the endpoint error. At \(N=33\) the two values are close.
+\[
+       D_{33}=\EndLength,\qquad \D(D_{33})=\EndExcess .
+\]
+
+\sub{A small relative error allows a growing absolute error}
+There is also an unconditional lower bound. It concerns how far the signed discrepancy wanders, even after choosing a center. For either sequence let \(d(n)\) be the excess of twos over ones. Write \(Y=\log(N/m)\), using natural logs and any \(1\le m<N\). For all sufficiently large \(Y\),
+\[
+  \inf_{c\in\mathbb R}\ \frac1Y\sum_{n=m}^N\frac{(d(n)-c)^2}{n}
+           > 0.126\,\log Y .
+\]
+The proof uses distances between two run boundaries. Their successive expansions have integer lengths. Rounding errors forced by this integrality accumulate at several separation scales. Averaging on neighborhoods of the boundaries transfers the estimate to actual prefix lengths. This lower bound is compatible with \(d(n)=o(n)\).
+\source{See \file{data/prefix.csv} for the witnesses in each band and \file{log_spread.md} for the lower bound, including a version for every positive moment.}
+
+\sheet{Certified bounds}{The last exception at a fixed tolerance}{thresholds}
+For a word \(V\), let \(H_V(\epsilon)\) be the least positive length from which \emph{every} prefix has its fraction of twos within \(\epsilon\) of one half. Equality is allowed. The two rightmost columns give the length and signed excess of twos at the final violation in \(K\).
+\begin{center}
+\small
+\setlength{\tabcolsep}{6.5pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\hd{Tolerance}&\(H_W\)&\(H_K\)&\hd{Last violation in \(K\)}&\hd{Excess}\\
+\midrule
+\ThresholdRows
+\bottomrule
+\end{tabular}
+\end{center}
+\focus{HOW TO READ ONE LINE}{At length \(214\,107\), the excess in \(K\) is \(-43\). Since \(43\cdot5000=215\,000>214\,107\), the frequency falls below \(1/2-1/10\,000\). All lengths from \(214\,108\) onward satisfy both inequalities.}
+
+\sub{Why a finite calculation can cover infinitely many lengths}
+The example admits a relatively short verification in three steps.
+\begin{enumerate}
+\item Score a string of complete depth-28 tiles by \(8192\) times its excess of twos minus its length. A string of positive score contains a suffix of at least that score whose every nonempty tile prefix scores positively. Cut at the last minimum of the running score to find it. Search all such paths for all entering colors, testing eleven derivatives of the driver. The largest score is \(10\,356\,958\). Complementation covers both signs. Each end piece adds at most \(8192\cdot903\), giving
+\[
+ |\D(m)|+1\le (m+25\,151\,710)/8192+1
+              \le m/8191\qquad(m\ge D_{24}).
+\]
+The last inequality follows by multiplication at \(D_{24}\) and comparison of the slopes.
+\item From \(D_{15}\) to \(D_{24}\), check the largest and smallest ratios in each band and allow an extra \(1/D_{i-1}\) in band \(i\). This gives the same bound. The extra unit in the numerator covers \(K\), whose discrepancy at length \(m+1\) is \(\D(m)-1\).
+\item Generate the first \(D_{15}=28\,697\,814\) digits directly. Compare integer products at each length to find the last violations on both sides.
+\end{enumerate}
+Tighter tolerances require stronger inequalities for the tail. These use several successive ancestor cuts and charge the errors between them together. At radius \(1/\FinalRadius\), the resulting cutoff for \(K\) is \(\FinalSafe\). Any finite list of such radii still leaves the limiting density open.
+\source{The proof and run instructions are in \file{departures.md}. The example can be checked separately with \file{departures.py --elementary --literal --radius 1/10000}.}
+
+\sheet{Smooth words}{Counting by length and by height}{language}
+A finite word is \emph{smooth} if repeated run decoding with trimmed ends never encounters a triple of equal digits. At each step write the run lengths and discard a singleton run at either exposed end. A lone singleton is removed only once. For example,
+\[
+  1211221\ \longmapsto\ 122\ \longmapsto\ 2\ \longmapsto\ \varnothing .
+\]
+For height \(H\), stop at the first word of length zero or one. Thus this example has \(H=2\) and terminal length \(e=1\). The canonical stationary law gives each smooth word \(v\) probability \(3^{-H(v)}2^{-e(v)}\) at a specified site.
+
+\sub{How many words of length \(n\) are there?}
+Let \(P(n)\) count all smooth words of length \(n\). Call a word strong if it admits all four pairs of enclosing letters. The second difference of \(P\) counts strong words. Indeed a word with a forced letter on either side contributes zero. For words with both choices on both sides the contribution passes to the derivative. A singleton has three enclosing pairs and contributes zero. The empty word contributes one. Hence
+\[
+        P(n)=1+n+\sum_{w\ \mathrm{strong}} (n-|w|-1)_+ .
+\]
+The nonempty strong words start with \(12,21\). Give each word two children by integrating in either orientation and adding one digit at each end opposite to the adjacent run.
+
+For a different length experiment, integrate the digit \(2\) successively with fair independent colors, without padding. Write \(L_h\) for the resulting length. The limit
+\[
+  \Psi(t)=\lim_{h\to\infty}h^{-1}\log\E L_h^t
+\]
+exists for all real \(t\). Comparing padded and unpadded expansions relates this function to the counting formula.
+\focus{GROWTH EXPONENT}{The unique \(d>0\) solving \(\Psi(-d)=-\log 2\) gives \(P(n)=n^{1+d+o(1)}\) and \(P(n)\ge c n^{1+d}\) for some \(c>0\). Combining the calculations at heights 33 and 35 places \(1+d\) between \(2.709511291351454\) and \(2.709511292145371\). The exact value is open.}
+
+\sub{How many words have height \(h\)?}
+For fixed real \(s\), summing \(|v|^s\) over words of height \(h\) gives a quantity within constant factors of \(2^h\E L_h^{s+2}\). At \(s=0\) it grows at least as fast as a constant times \((9/2)^h\). The shift by two comes from the two independent end positions. Counting only words occurring somewhere in \(W\) gives a separate growth problem. Whether every smooth word appears there is open.
+\source{See \file{complexity.md}, \file{height_moments.md}, \file{classical_complexity.md} and \file{classical_heights.md}. Numerical bounds for the full language use the estimates in \file{mesh.md}.}
+
+\sheet{Smooth words}{When the last word first appears}{coverage}
+Search for windows entirely contained in a prefix of \(K\). The table gives the shortest length at which some smooth word is absent, the number missing at that length and the last length through which the missing counts were computed. The same entries hold for \(W\).
+\begin{center}
+\small
+\setlength{\tabcolsep}{5.5pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(N\)&\hd{Prefix length}&\hd{First gap}&\hd{Missing}&\hd{Counted through}\\
+\midrule
+\MissingRows
+\bottomrule
+\end{tabular}
+\end{center}
+The single gap at length \(668\,429\) is temporary. At length one million, \(76\,586\,305\,405\) words are still absent from this same prefix. Extending the calculation gives the exact first length containing every million-digit smooth word.
+\focus{FIRST COMPLETE COVERAGE AT LENGTH ONE MILLION}{
+\begin{tabular}{@{}ll@{}}
+Classical \(K=122112\ldots\)&\(\MillionK\) sites\\
+Two-start \(W=221121\ldots\)&\(\MillionW\) sites
+\end{tabular}}
+
+\sub{How to avoid listing 912 trillion words}
+Reverse the trimmed derivatives. A code specifies the terminal digit or empty word, the height and the entering colors at the successive cuts. With a code fixed, the remaining choices form a rectangle, indexed by how many additional sites to take on each side. Each word occurs exactly once in this description.
+
+Suppose the shortest word of that code has length \(m\), starting \(g\) sites before a cut. Write \(x,y\) for the two extra lengths. A compatible driver cut at \(p\) gives a word of length \(m+x+y\) starting at
+\[
+                S^h(p)+\sigma-g-x,\qquad
+          \sigma=0\text{ in }W,\quad \sigma=1\text{ in }K .
+\]
+The first admissible cut depends on \(x\) and the available left margin. For a fixed length, the rectangle reduces to a diagonal. One can compare first starts on whole intervals of that diagonal, treating cuts close to the ends separately. Add the word length to the largest first start to obtain the first prefix containing all the words.
+\source{See \file{coverage.md} and \file{appearance.md} for the code, end corrections and first-occurrence checks. Run \file{python3 -B lookup.py 1000000} to retrieve the witness.}
+
+\sheet{Information}{How much of the next digit is forced?}{prediction}
+At a given prefix, some choices of the next digit would violate smoothness. Other choices are legal but have different probabilities under the canonical stationary law. Use that law to predict the more likely digit and choose 1 in a tie. Reveal the actual digit and repeat.
+
+\focus{A GUARANTEE FOR EVERY SMOOTH INPUT}{Through \(n\) digits the number of mistakes is at most \(H_n+e_n\), using the height and terminal length of the observed prefix. This is \(O(\log n)\). Equality holds for every prefix of \(W\) with this tie rule. The algorithm uses \(O(\log n)\) bits and \(O(n)\) total operations.}
+
+\sub{Where the mistakes can occur}
+Ignore forced steps. There is one initial fair choice. The remaining decisions come in groups with three equally probable outcomes under the canonical law. A split with probabilities \(1/3,2/3\) either takes the first branch or takes the second and then encounters a tie. The labels below refer to the predictor's success.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\draw[Sea,thick] (0,0)--(3.8,.95)--(9.4,.95);
+\draw[Sea,thick] (0,0)--(3.8,-.65)--(9.4,-.15);
+\draw[Sea,thick] (3.8,-.65)--(9.4,-1.4);
+\foreach \x/\y in {0/0,3.8/-.65,9.4/.95,9.4/-.15,9.4/-1.4}
+  \fill[Sea] (\x,\y) circle (2.3pt);
+\node[above] at (1.65,.5) {Wrong \(1/3\)};
+\node[below] at (1.65,-.43) {Right \(2/3\)};
+\node[above] at (6.5,-.35) {Wrong \(1/2\)};
+\node[below] at (6.5,-1.1) {Right \(1/2\)};
+\node[anchor=west,Coral] at (9.6,.95) {One mistake};
+\node[anchor=west,Coral] at (9.6,-.15) {One mistake};
+\node[anchor=west,Sea] at (9.6,-1.4) {No mistakes};
+\end{tikzpicture}
+\end{center}
+Each group raises height by one and costs at most one mistake. An unfinished group costs zero, which accounts for the terminal length in the bound. Forced steps preserve both height and terminal length. For \(W\), decoding the leading double returns \(W\) itself, so the less likely branch is taken every time.
+
+\sub{Two ways to check the result}
+\up{On a random canonical ray,} let \(p_m\) be the least probability of a wrong guess after observing \(m\) digits. The exact formula from the padded integration tree gives
+\[
+                      \frac{6}{5(m+4)}\le p_m\le\frac2{m+4}.
+\]
+\up{On a particular word,} store a bit only when a digit choice is possible. For a known length \(n\) this requires at most \(2H_n+e_n\) bits. The last-arriving million-digit word takes 49 decisions, with 20 mistakes. Its length must be supplied to the decoder.
+\source{See \file{next_digit.md} and \file{sequential.md} for the proofs, including a central limit theorem for canonical inputs. The encoder and decoder are in \file{predict.py}.}
+
+\sheet{Information}{What independent sampling misses}{sampling}
+Sliding a window through a fixed smooth row produces a constrained list of words. For a comparison, draw the same number of words independently, each with the canonical probability for its length. The two experiments can look similar by one measure and very different by another.
+
+\sub{A constraint on counts}
+Fix the window length \(n\). In the rectangle on page~9, one step along its diagonal replaces \((x,y)\) by \((x-1,y+1)\). That moves the start one site to the right while keeping the same cut. If the step is possible, the following word is forced. Reversing gives the preceding word wherever that step is possible. Call the resulting list of words a chain.
+
+Every bilateral smooth row passes through entire chains. On a finite interval of starts, just the two ends can truncate a chain. Consequently all counts within one chain are identical, except on at most two chains. Even there the counts differ by at most one. If it is the same chain at both ends, the two pieces are a suffix and a prefix.
+
+\focus{AT ONE MILLION DIGITS}{The \(912\,143\,297\,883\,050\) possible words split into \(6\,442\,436\,316\) chains. The counts of many different words must move together. Independent sampling does not impose these equalities.}
+
+\sub{A comparison at \(D_{33}\)}
+Take all \(D_{33}+1-n\) length-\(n\) windows. TV is the total variation distance between their empirical distribution and the canonical probabilities, half the sum of absolute differences. The reference columns give the means in the independent experiment. Values are rounded.
+\begin{center}
+\small
+\setlength{\tabcolsep}{5.5pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{\hd{Missing words}} & \multicolumn{2}{c}{\hd{TV distance}}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\hd{Length}&\hd{Observed}&\hd{Reference}&\hd{Observed}&\hd{Reference}\\
+\midrule
+\(600\,000\)&0&197.971&.05614400&.05614570\\
+\(668\,428\)&0&456.483&.06488520&.06488666\\
+\(668\,429\)&1&456.959&.06488532&.06488678\\
+\(700\,000\)&\(180\,661\,409\)&\(179\,108\,071.228\)&.06873321&.06873462\\
+\(1\,000\,000\)&\(76\,586\,305\,405\)&\(76\,457\,330\,227.140\)&.11146635&.11146691\\
+\bottomrule
+\end{tabular}
+\end{center}
+At \(668\,428\) the probability of complete coverage in the reference experiment is below \(10^{-198}\). At one million the chance of missing at least as many as the measured count is below \(10^{-47\,156}\). The first bound concerns unusually few missing words, the second unusually many. These are properties of a comparison model. Neither is a probability assigned to the prescribed sequence.
+\source{See \file{forced_chains.md} and \file{sampling_test.md}. The estimates use unrounded inputs and account for drawing a fixed number of independent samples.}
+
+\sheet{Ordinary frequencies}{A parity test at powers of two}{parity}
+Finding the right proportion of each digit is one goal. A stronger goal is to show that every finite word has its canonical frequency. Here is one test of that stronger statement. It uses \(W\) and the sum \(S\) from page~2.
+\[
+             \theta_h(i)=(i,S(i),\ldots,S^{h-1}(i))\pmod2 .
+\]
+At each \(N\), record the list for each \(0\le i<2^N\). One can also keep only lists at a particular digit and normalize by the number retained.
+\focus{PROPOSED EQUIVALENCE}{Choose one sampling rule once and for all. Keep every list, only those at ones, or only those at twos. Uniformity in the limit \(N\to\infty\) at each fixed height \(h\) is equivalent to all canonical ordinary word frequencies in \(W\). No advance estimate of the proportion of the retained digit is needed.}
+
+\sub{Why looking at one digit can suffice}
+For each digit and each entering list, count occurrences in a prefix of length \(t\), multiplying counts by \(2^{h+1}\) so the mean entry equals \(t\). Introduce a second set of entries by counting the two possible ways an opposite digit can precede this one, subtracting the original count. Triples are forbidden, so these entries can decrease by at most a bounded end correction at fixed \(h\).
+
+Expansion expresses both kinds of entries by nonnegative sums of the original counts one level higher. Let \(r\) be the supremum over heights of the limiting upper relative spread, the difference of the extreme entries divided by their sum. The proof compares expanded endpoints with the dyadic grid. When one digit is uniform the extra counts reflect the other entries about the common value. This gives
+\[
+                  0\le r\le\frac{r}{1+2r^2/9},
+\]
+so \(r=0\). Uniform counts of full keys then determine ordinary word frequencies. The comparison of the endpoints is important since expansion changes the length by an initially unknown factor.
+
+\sub{What has been measured}
+For retained counts \(z_v\), the score \(2^h\sum z_v^2/(\sum z_v)^2-1\) vanishes for a uniform distribution. In the first \(2^{35}\) sites, the scores at height 16 are below \(1.94\cdot10^{-6}\) for all lists and \(3.9\cdot10^{-6}\) for either single digit. At height 31 the corresponding bounds are \(0.0625\) and \(0.125\). The theorem requires limits in \(N\) for each fixed \(h\).
+\source{Full proof in \file{plain_clocks.md}, with \file{phase_frequencies.md} for the reconstruction. See \file{moving_clocks.md} for a version in which the height increases.}
+
+\sheet{Decoder permutations}{What can be learned from every input?}{group}
+Advance a list of \(h\) entering colors through one digit \(a\). If \(c\) is its first color and \(v\) the remaining list, the new list is
+\[
+             g_a(c v)=(3-c)\,g_c^a(v).
+\]
+The empty list is unchanged. This recursion gives a permutation, since the new first color determines the old one and the rest can be inverted recursively. Reading any input word composes permutations.
+
+\sub{The finite group}
+For a pair of positive digits of opposite parity, the notes give a proposed proof of Conjecture~1 in Noah MacAulay's \emph{Group Theory of the Kolakoski Sequence}, \href{https://arxiv.org/abs/2605.14234v1}{arXiv:2605.14234v1}. The generated group equals the group specified by the section conditions there. Its order is \(2^{b_h}\), where
+\[
+               b_0=0,\qquad b_h=\left\lceil\frac{2^h+3h}{6}\right\rceil
+                        \quad (h\ge1).
+\]
+Exactly \(b_h-b_{h-1}\) carefully chosen entering lists suffice to identify any permutation, and fewer cannot always do so. The uncertainty in the last bit after fixing the previous level forms a binary linear code. Its minimum support implies that, from height five on, a nonidentity permutation moves at least 16 lists and this is attainable.
+
+\sub{The prescribed input}
+In both \(W\) and \(K\), the first nonempty prefix to return every list at height seven has length \(26\,172\,842\). It moves 112 of the 256 lists at height eight. The first prefix returning every list at height eight has length \(24\,463\,234\,024\,144\). These are finite returns. The asymptotic test in \file{prefix_motion.md} lets the height grow with the length.
+
+\sub{A route through the phase graph}
+From a uniform list, apply one of \(g_1,g_2,g_1^{-1},g_2^{-1}\) with equal probabilities. Let \(\delta_h\) be one minus the largest eigenvalue of this averaging operator among functions changing sign under a flip of the last color. A sufficient condition for ergodicity of the canonical law is
+\[
+                          \limsup_h\delta_h>4.656981\cdot10^{-9} .
+\]
+All the finite gaps are positive. The proved lower estimate at fixed rank tends to zero. An upper estimate near \(0.095\) is compatible with either behavior. Even a proof of ergodicity needs another step to reach the specific word \(W\), since an almost sure theorem may have exceptional inputs.
+\source{See \file{phase_group.md}, \file{phase_code.md} and \file{motion_scan.md} for the permutations. The graph estimates appear in \file{phase_information.md}, \file{phase_transfer.md} and \file{phase_edge.md}.}
+
+\sheet{Discrepancy}{Why the imbalance must grow}{imbalance}
+A small relative error and an unbounded absolute error can coexist. To separate these questions write \(d(n)\) for the excess of twos over ones in the first \(n\) digits of \(K\) or \(W\), and use natural logarithms.
+
+\focus{LOWER BOUNDS FOR BOTH STARTING CONVENTIONS}{For all sufficiently large \(N\),
+\[
+ \begin{aligned}
+ \max_{0\le i,j\le N}|d(i)-d(j)|&>0.6222215\,\log\log N,\\
+ \max_{0\le i\le N}|d(i)|&>0.31111075\,\log\log N .
+ \end{aligned}
+\]
+The second statement follows by comparing the two extremes with zero. This leaves open whether the relative error \(|d(n)|/(2n)\) tends to zero.}
+
+\sub{An integer obstruction}
+In \(W\), the run boundary after \(n\) runs is \(S(n)=(3n+d(n))/2\). Suppose two starts have identical imbalances at each of their first \(h\) successive positions under \(S\), including the original position. The difference in positions then multiplies by exactly \(3/2\) at every step.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily]
+\foreach \i/\a in {0/8,1/12,2/18,3/27}{
+ \node[rounded corners=4pt,minimum width=2.3cm,minimum height=.95cm,fill=Light,text=Sea,font=\sffamily\bfseries\large] at (4*\i,0) {\a};
+}
+\foreach \i in {0,1,2}{
+ \draw[->,line width=1pt,Sea] (4*\i+1.28,0)--(4*\i+2.72,0);
+ \node[above,Stone] at (4*\i+2,.04) {\(\times\frac32\)};
+}
+\end{tikzpicture}\\[-1pt]
+{\small\sffamily\color{Stone}The smallest positive starting separation permitting three exact steps.}
+\end{center}
+Integrality forces the original difference to be divisible by \(2^h\). Thus among \(2^h\) consecutive starts no two different positions can agree in all these data.
+
+For a shorter description of the data, take a block at the start and follow its images. At each step record the difference between the minimum discrepancy in the block and in an interval enclosing the whole group. The initial word and these offsets reconstruct the successive starting imbalances. An entropy bound on the number of descriptions forces many blocks to have smaller discrepancy range than their enclosures. Summing those increases over scales yields the lower bounds.
+
+\sub{Allowing the slope to change}
+Inside the first \(N\) digits, two factors of equal length can differ in their counts of twos by more than \(0.31111075\,\log\log\log N\) for all sufficiently large \(N\). Even the best affine fit to the prefix count of twos, refitted at each \(N\), has unbounded maximum error.
+\source{See \file{unbounded.md} and \file{best_line.md}. The further restriction in \file{reciprocal.md} connects exceptionally accurate affine fits to reciprocal algebraic units near \(3/2\).}
+
+\sheet{Discrepancy}{Can two expansions cancel?}{iterates}
+Write \(S^t\) for \(t\) iterations of the prefix sum on \(W\), \(q=3/2\), and \(F_t(n)=q^{-t}S^t(n)-n\). This measures the error in units of the input length. One third of the ordinary digit imbalance is \(F_1\).
+
+\focus{LOWER BOUND AT EVERY FIXED HEIGHT}{For each fixed \(t\ge1\), some constant \(c_t>0\) satisfies
+\[
+                 \max_{0\le n\le N}\big|F_t(n)\big|\ \ge\ c_t\log\log N
+\]
+for every sufficiently large \(N\). Even allowing an arbitrary rational slope in place of \(q^t\), a bounded error in \(S^t(n)\) is impossible at each height through ten.}
+
+\sub{Where do the records occur?}
+At every integer input from 0 through \(2^{24}=16\,777\,216\), compare the error with all earlier values. The table shows the first input attaining each extreme at the indicated heights.
+\begin{center}
+\setlength{\tabcolsep}{12pt}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+\hd{Height \(t\)}&\hd{First minimum}&\hd{First maximum}\\
+\midrule
+\IterateRows
+\bottomrule
+\end{tabular}
+\end{center}
+The same two sites win at fourteen consecutive heights. This observation concerns a fixed finite range of inputs. The scan uses bounds on the error inside complete groups of runs, descending to individual sites wherever the bounds allow a new record.
+
+\sub{A conditional result in the other direction}
+Suppose for some \(0\le\alpha<1\) we could show that
+\[
+                 |F_2(p+m)-F_2(p)|\le C m^\alpha
+                 \qquad(p\ge0,\ m\ge1).
+\]
+Then the same bound, with one new constant, would hold for \emph{all} \(F_t\) simultaneously. At \(t=1\) this would imply half-density on every long interval. The hypothesis includes all translations \(p\) and remains unproved.
+
+The key difficulty is that two successive expansion rates could lie on opposite sides of \(3/2\) and still multiply to \(9/4\). The argument transfers a persistent bias to two families of infinite words. In each family a long enough word would then determine the orientation of its integral uniquely. The resulting finite substitution would have growth rate \(9/4\), impossible for an integer incidence matrix.
+\source{See \file{iterated_range.md}, \file{iterated_cuts.md} and \file{two_iterations.md} for the proofs. The integer table and replay tests are described in \file{iterate_scan.md}.}
+
+\sheet{Word counts}{Which words have the largest errors?}{worderrors}
+For a word \(v\) of canonical probability \(p=1/d\), count every start before \(n\), allowing the end of \(v\) to lie past the cutoff. Let \(C\) be its total number of occurrences and \(L\) its even starts minus its odd starts. Use zero-based sites.
+\[
+  \underbrace{\frac{|L|}{\sqrt{1+np}}}_{\text{parity}}
+  \qquad
+  \underbrace{\frac{C-np}{\sqrt{1+np}}}_{\text{excess}}
+  \qquad
+  \underbrace{\frac{np-C}{\sqrt{1+np}}}_{\text{deficit}}
+\]
+The denominator puts long rare words and frequent short words on comparable scales. These scores use no assumption of independence.
+
+\sub{Records in the prescribed word}
+The search covers every cutoff \(1\le n\le\FactorStop\) in \(W\) and all lengths of smooth words. A row gives one word attaining that maximum. Values in the second column are rounded.
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\hd{Score}&\hd{Maximum}&\hd{Cutoff \(n\)}&\hd{Length}&\(d\)&\(C\)&\(L\)\\
+\midrule
+\FactorRows
+\bottomrule
+\end{tabular}
+\end{center}
+\focus{THE SAME FOURTEEN OCCURRENCES}{Take the \(9\,149\) digits of \(W\) starting at \(62\,045\,249\). Its first fourteen starts \(p\) are all odd. Read this word as runs beginning with ones and put a 2 at each end. The resulting \(13\,725\)-digit word starts at each \(S(p)-1\). It attains the excess record, with fourteen occurrences against a prediction of only \(1.9513\).}
+
+\sub{Why the search can include all lengths}
+For excess and parity, one can complete the word to an extendable word with two possible neighbors on either side, preserving the probability and aligning its occurrences up to a possible end correction. The deficit test must also cover missing words. The proof treats those separately. After a finite height, all the observed starts have distinct codes, and a longer word with at most one occurrence cannot improve these records.
+
+\sub{One family that would suffice in the limit}
+Start with the single digit 2. At each step integrate with either initial color, then add one site of the neighboring color at each end. Write \(P_2(X)\) for the supremum of the parity score on this family through \(n=X\). For the supremum \(P(X)\) over all smooth words,
+\[
+                        P(X)\le 3+(4+\sqrt3)P_2(X).
+\]
+A bound \(P_2(X)=X^{o(1)}\) would imply absolute digit discrepancy at most \(n^{1/2+o(1)}\). No such asymptotic estimate is inferred from the table.
+\source{Proofs in \file{word_parity.md}, \file{completion.md}, \file{class_counts.md} and \file{single_tree.md}. See \file{factor_scan.md} and \file{data/factor_starts.csv} for the search and witnesses.}
+
+\sheet{Sampling}{An exact reference circle}{circle}
+For comparison with the prescribed word, we can construct a periodic sample giving every smooth word of a requested length \(n\) its exact canonical frequency. Take one starting position per digit and wrap around at the end. The shortest possible period is explicit.
+
+\begin{center}
+\begin{minipage}[c]{.44\textwidth}
+\centering
+\begin{tikzpicture}[font=\sffamily\small]
+\draw[Line,line width=1pt] (0,0) circle (2.55cm);
+\foreach \a [count=\i from 0] in {1,2,2,1,2,1,1,2,1,2,2,1,1,2,1,1,2,2}{
+  \ifnum\a=1 \def\dotfill{Sea}\else\def\dotfill{Ink}\fi
+  \node[circle,fill=\dotfill,text=white,minimum size=6mm,inner sep=0pt,font=\sffamily\bfseries] at ({90-20*\i}:2.55) {\a};
+}
+\draw[Coral,line width=1.2pt,->] (91:1.93) arc (91:-10:1.93);
+\node[text=Sea,font=\sffamily\bfseries\large] at (0,.25) {18 starts};
+\node[text=Stone,font=\sffamily\small] at (0,-.35) {exact through \(n=6\)};
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}[c]{.53\textwidth}
+\centering\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+\hd{Height}&\hd{Lengths \(n\)}&\hd{Period}\\
+\midrule
+0&1&2\\
+1&2--3&6\\
+2&4--6&18\\
+3&7--10&54\\
+4&11--16&162\\
+5&17--25&486\\
+8&59--88&\(13\,122\)\\
+11&201--301&\(354\,294\)\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+The 18 digits on the left, read clockwise from the top, include each of the 18 smooth six-letter words exactly once. At length four the 10 different words have unequal frequencies.
+
+\sub{Construction and minimum size}
+Let \(h\) be the largest derivative height at the requested length. Draw a vertex for each of the \(2^h\) lists of run colors. From each vertex draw the two arrows obtained by reading seed 1 or 2, labeled with the corresponding expanded words. This graph is connected and has two incoming and two outgoing arrows per vertex. Follow a closed walk using each arrow once and concatenate its labels.
+
+The resulting word has length \(2\cdot3^h\). Projecting down one level gives three copies of every lower arrow. Iteration gives the prescribed count for every shorter factor by the cut description. A word of maximal height forces the sample size to be divisible by \(3^h\), and counting the two individual digits forces even length. The construction achieves both.
+
+\focus{TRY THE SAMPLE}{The supplied \file{data/circle300.txt.gz} contains one period for \(n=300\). The same sample works through length 301. No sample this short can still be exact at length 302. Run \file{python3 -B canonical_cycle.py 300} to generate its digits.}
+\sub{How much choice is there?}
+At length 25 the basic walks give \(231\,211\,008\) different circles up to rotation. Allowing all valid ways to follow runs at the upper level gives \(1\,220\,902\,912\) shortest circles.
+\source{See \file{circular.md} for optimality, \file{circle_entropy.md} for counts and growth, and \file{circle_graph.md} for the smaller graph tracking which triples can be seen.}
+
+\sheet{Sampling}{How much can a window cover?}{windowcoverage}
+At height \(h\) there are \(D_h=2\cdot3^h\) different marked addresses, counting the position within each tile. Take a window of exactly \(D_h\) sites. If address \(z\) occurs \(n_z\) times, its first \(R\) copies earn credit. The total fraction credited is
+\[
+                         c_R=\frac{\sum_z\min(R,n_z)}{D_h}.
+\]
+At \(R=1\) this is the fraction of distinct addresses seen. The bars show the smallest and largest values over \emph{every} smooth hierarchy. Dots mark canonical means.
+\newcommand{\Interval}[5]{%
+ \draw[#1!65!white,line width=2pt,line cap=round] (#3,#2)--(#5,#2);
+ \fill[#1] (#4,#2) circle (2pt);}
+\begin{center}
+\begin{tikzpicture}[x=20cm,y=-.51cm,font=\sffamily\small]
+\pgfmathtruncatemacro{\lastrow}{\WindowLast-1}
+\foreach \x in {.4,.5,.6,.7,.8,.9,1}{
+ \draw[Line!70] (\x,-.55)--(\x,\lastrow+.55);
+ \node[above,Stone] at (\x,-.6) {\pgfmathprintnumber[fixed,precision=1,fixed zerofill]{\x}};
+}
+\foreach \i in {1,...,\WindowLast}{
+ \node[anchor=east,Stone] at (.35,\i-1) {\i};
+}
+\node[anchor=east,Stone] at (.35,-1.1) {\(h\)};
+\Intervals
+\draw[Sea,line width=1.8pt] (.395,\lastrow+1.7)--(.43,\lastrow+1.7);
+\node[anchor=west,Sea] at (.44,\lastrow+1.7) {First copy};
+\draw[Coral,line width=1.8pt] (.67,\lastrow+1.7)--(.705,\lastrow+1.7);
+\node[anchor=west,Coral] at (.715,\lastrow+1.7) {First two copies};
+\end{tikzpicture}
+\end{center}
+\focus{AT HEIGHT \WindowLast}{Any such window of \(\WindowSize\) sites contains between \(\WindowLeast\) and \(\WindowMost\) distinct addresses. Both endpoints have explicit witnesses. There is no assumption here that the classical word contains all smooth words.}
+
+\sub{How the calculation works}
+Use an exact circle for the upper row and try every choice of the lower colors. A span check ensures the circle gives exact frequencies for every needed string of upper digits. While the window slides, the credit changes linearly between consecutive events where one of its ends crosses a tile boundary. Reversing the row lets us test only windows that begin at a boundary. Distances to the next copies of a tile give the averages over all sites.
+
+\sub{What would suffice at arbitrarily large heights}
+If the canonical law is nonergodic, the largest canonical mean of \(c_1\) in each band \(2^j\le h<2^{j+1}\) must form a summable sequence in \(j\). A lower bound \(c/\log(h+1)\) at one height in every large band, for a fixed \(c>0\), would prove ergodicity. The graph alone cannot establish that lower bound.
+\source{See \file{circle_census.md} for the formula and \file{verify_circle_census.py} for direct replay. The summability argument is in \file{summable_bands.md}.}
+
+\sheet{Components}{Different rows, the same colors}{components}
+The canonical law describes a random two-sided smooth row. An ergodic component groups typical rows having the same limiting horizontal statistics. In the run-length hierarchy one component may have a single child or two complementary children. At each step record which child was chosen, using a star for a unique child.
+
+\sub{A coupled experiment}
+Choose several typical top rows. For each, integrate using the same list of \(h\) colors. For a particular list, count the other lists giving identical child records in every row. Denote the joint class, including the list itself, by \(C_h\).
+
+The sampling of the original color list matters. Start with digit 1. For each of the two possible integrations take the sum of the digits of the resulting word. Choose the integration with probability proportional to that sum and repeat. The class size counts every qualifying list with weight one.
+\focus{COMMON EXPONENT}{Almost surely for this sampling, for any fixed finite collection of typical rows,
+\[
+                     \frac{\log_2|C_h|}{h}\longrightarrow 1-p,
+\]
+where \(p\) is the split probability under the stationary law of the vertical component process. The exponent is the same for one top row as for the whole collection. Under nonergodicity it is less than \(0.40001\).}
+
+\sub{A bound on the permutations}
+Take all permutations in the decoder group \(\Gamma_h\) that preserve the child records for every color list of one typical top row. Call their subgroup \(K_h\). In the nonergodic case the proposed bound is
+\[
+        \limsup_{n\to\infty}\frac1n\sum_{h=1}^n
+                \frac{\log |K_h|}{\log|\Gamma_h|}\le\frac14.
+\]
+To see the source of the restriction, fix all but the final color. A permutation cannot change the final color at a split without changing the child record. The allowed changes at the remaining positions already form a restricted binary code. Counting its free bits, using the possible types of the grandparents and their descendants, gives the quarter bound. 
+\sub{The return subgroup has a sharper bound}
+On any horizontal component we can also track the permutations produced while reading the row. The subgroup of returns within the same ergodic part of this extension lies in \(K_h\). Its two sections have to agree on certain residues of alternating sums. Counting the information shared by the two sections improves the upper bound to \(1/5\) for these subgroups, with no assumption on tile lengths. A four-state example attains \(1/5\) under the group rules.
+
+\sub{Why this still leaves two questions}
+We have a constraint on what the possible components could look like. We have yet to exclude those possibilities. Even uniqueness of the component under this probability would need a transfer argument for the specific infinite sequence \(K\).
+\source{See \file{common_orbits.md}, \file{orbit_rank.md}, \file{orbit_share.md} and \file{orbit_extremal.md}. The product result in \file{orbit_products.md} also assumes regularity of the length martingale.}
+
+\sheet{Discrepancy}{After refitting the slope}{lines}
+Write \(T(n)\) for the number of twos among the first \(n\) digits of \(K\) or \(W\). Weight each prefix by \(1/n\) and normalize the weights to sum to one. This gives equal emphasis to successive doublings in the limit.
+
+\focus{A LOWER BOUND EVEN FOR SMALL MOMENTS}{As \(N/m\to\infty\),
+\[
+ \inf_{a,b}\frac{\sum_{n=m}^N n^{-1}\log(1+|T(n)-an-b|)}
+                    {\sum_{n=m}^N n^{-1}}\longrightarrow\infty .
+\]
+One can even refit the intercept on each doubling interval, keeping a common slope. This forces every positive moment of the absolute error to diverge. The error divided by \(n\) might still tend to zero.}
+
+\sub{How large are the observed errors?}
+The chart shows the root-mean-square error in counts of twos for \(K\) over \(1\le n\le 2^j\). Each fit minimizes the weighted mean square. All intercepts are free. The first line has fixed slope \(1/2\). The other two use a fitted slope.
+
+\begin{center}
+\begin{tikzpicture}[x=\RmsX cm,y=\RmsY cm,font=\sffamily\small]
+\foreach \x in \RmsTicks {
+ \draw[Line!55] (\x,-1)--(\x,\RmsTop);
+ \node[below,Stone] at (\x,-1) {\x};
+}
+\foreach \y/\tag in \RmsMarks {
+ \draw[Line!75] (5,\y)--(\RmsPower,\y);
+ \node[left,Stone] at (5,\y) {\tag};
+}
+\node[right,Stone] at (\RmsPower,-1) {\(j\)};
+\draw[Ink,thick] plot coordinates {\RmsFixed};
+\draw[Coral,line width=1.1pt] plot coordinates {\RmsFit};
+\draw[Sea,line width=1.1pt] plot coordinates {\RmsShell};
+\end{tikzpicture}\\[-1pt]
+{\sffamily\small\textbf{Fixed slope}\hspace{9mm}\textcolor{Coral}{\textbf{Fitted line}}\hspace{9mm}\textcolor{Sea}{\textbf{Separate intercepts}}}
+\end{center}
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\hd{\(j\)} & \hd{Last prefix} & \hd{Fixed slope} & \hd{Fitted line} & \hd{Separate intercepts}\\
+\midrule
+\RmsRows
+\bottomrule
+\end{tabular}
+\end{center}
+The plotted values and table use midpoints of narrow intervals. Exact integer sums over small pieces give upper and lower quadratic forms for the true fit, including the harmonic weights.
+\source{See \file{log_lines.md} for the theorem. The numerical method is in \file{line_scan.md}. The intervals and slope estimates are in \file{data/line_fits.csv}.}
+
+\sheet{Discrepancy}{How the fit leads to integer distances}{transfers}
+Suppose the average logarithmic cost on the preceding page stayed bounded along a sequence of longer and longer ranges. Mark a random position on each range using the same harmonic weights. Record its surrounding row, the fitted slope and the error there. A bounded logarithmic cost makes this collection tight. Thus we can take a limit without losing probability at infinity.
+
+\sub{Two ways of moving the mark}
+Moving one place to the right changes the error by the digit minus \(r\), where \(r\) is one plus the fitted slope. Its conditional median \(f\), given the bilateral row \(x\) and \(r\), has the same increment. Here \(T\) denotes the row shift.
+\[
+                  f(Tx)-f(x)=x_0-r,\qquad
+                  \E\log(1+|f|)<\infty .
+\]
+The other move is to mark a typical run start and read the run lengths. To find its distribution, the weight at run start \(S(j)\) must be compared with \(1/j\). Their ratio is \(j/S(j)\). Telescoping the first equation over short blocks and then averaging over prefixes makes this factor tend to \(1/r\) in mean. After normalization the row law is unchanged.
+
+\sub{Why a rare cut cannot absorb all the error}
+The starts after \(i\) integrations have density \(r^{-i}\). Sampling there could make the tail of \(f\) appear much larger. Stop when the accumulated rescaled magnitudes of \(f\) first exceed a chosen bound. A large value at that cut forces comparably large values in a whole neighborhood, since each increment is at most one. The still active cuts have controlled overlap there. Charging the neighbors proves that most long intervals have all their image lengths comparable to \(r^i\) times their input length.
+
+\sub{Two arithmetic contradictions}
+At \(r=3/2\), the integer records on page~14 force one bit per step. On a long interval its word predicts the next record with arbitrarily small average logarithmic cost. The record would have too little entropy.
+
+At \(r\ne3/2\), the good intervals have means strictly on one side of \(3/2\). This determines how to integrate a repeated word, since the two possible outputs are complementary. Matched offsets and a square estimate on truncated values of \(f\) give positive integer distances satisfying
+\[
+                  \sum_{i\ge0}(d_{i+1}-r d_i)^2<\infty .
+\]
+This forces \(r\) to be a Pisot number. A small integer certificate excludes such numbers from the entire interval allowed by the run bounds.
+\source{See \file{log_transfer.md}, \file{square_transfer.md} and \file{best_line.md}. The argument for the actual word also works with a slope given by the prefix mean in moving windows.}
+
+\sheet{Circles}{A growing match with the classical word}{odd}
+The exact reference circle on page~17 reproduces canonical frequencies. A second construction is designed for a different question. Let \(I\) read a word as run lengths starting with ones. Apply two integrations to two copies at a time.
+\[
+                   w_0=1,\qquad w_{j+1}=I^2(w_jw_j).
+\]
+For example \(w_1=122\). The words have odd length and odd digit sum. Each begins in 1 followed by an even palindrome. Read one of them repeatedly from its seam and compare it with \(K\).
+
+\sub{Where does the first disagreement occur?}
+After \(t\) integrations of the infinite constant word of ones, let \(m_t\) be the number of leading digits shared with \(K\). Every matched run contributes its full length. At the first differing run, lengths 1 and 2 still give one more matched digit. Hence, with \(S_K\) the prefix sum of \(K\),
+\[
+                       m_0=1,\qquad m_{t+1}=S_K(m_t)+1.
+\]
+The repeated circle \(w_j\) occurs at \(t=2j\). This recurrence lets us compute the match without generating the entire circle.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\hd{Round} & \hd{Circle length} & \hd{Whole excess} & \hd{Initial match}\\
+\midrule
+\OddRows
+\bottomrule
+\end{tabular}
+\end{center}
+\focus{ROUND 44}{The first \(\MatchLong\) digits agree. The next digit is a 2 in the periodic word and a 1 in \(K\). The matched fraction tends to zero exponentially. The circle grows by at least a factor of four per round after the first, while \(m_{2j}=O((25/9)^j)\).}
+
+\sub{The order of sites matters}
+At each site write a plus or minus sign, starting with plus and reversing it after each 2. The sum over the circle equals the excess of twos in the next circle. To recover the ordinary density question one must retain the order. It is equivalent to asking whether the largest absolute partial sum through the \emph{matched part} is \(o(m_{2j})\). Cancellation over the full circle does not give that estimate.
+
+There is a random comparison in which one free color in each pair determines the second through an independent label on a binary tree. Aggregate word counts across the \(2^j\) expansions approach the canonical frequencies almost surely, even for rare words through height \(2\lfloor0.49998j\rfloor\). A prescribed branch can be retained throughout. Its individual frequencies remain uncontrolled.
+\source{See \file{odd_circles.md}, \file{rotation_trees.md}, \file{tree_averages.md} and \file{tree_windows.md}. The two independent tables are \file{data/odd_circles.csv} and \file{data/odd_matches.csv}.}
+
+\sheet{The classical language}{If there are only finitely many laws}{cycles}
+Consider the set of all bilateral rows whose every finite word appears somewhere in \(W\). This is its two-sided hull. On the hull, each ergodic probability describes a set of typical rows with definite frequencies for every finite word. We do not know how many such probabilities there are.
+
+\sub{Run differentiation orders the speeds}
+Suppose first that there are only finitely many. Taking the list of run lengths at a typical run start permutes these laws. On a cycle of length \(s\) write \(r\) for the geometric mean of the \(s\) mean digits, and \(z\) for the fraction of the laws that are invariant under swapping 1 and 2.
+
+If the support of one law lies inside another, its \(r\) can only be smaller or equal, and its \(z\) can only be greater or equal. The fastest cycle determines a limit for the actual sequence.
+\[
+                   \lim_{h\to\infty} S^h(1)^{1/h}=\max r .
+\]
+This describes the speed averaged over many successive integrations. It leaves open what happens in one integration.
+
+\sub{A restriction on how many words can occur}
+Write \(P_W(n)\) for the number of distinct length-\(n\) words that occur anywhere in \(W\). The limit defining \(d_W\) in
+\[
+                     P_W(n)=n^{1+d_W+o(1)}
+\]
+exists without a finiteness hypothesis. With finitely many laws we have \(d_W=\max z\log 2/\log r\), over the cycles. At a maximizing cycle for a proper language with positive exponent, the ordering forces minimal supports and algebraic growth over one period. Putting \(R=r^s\) and \(b=sz\) gives \(R^{d_W}=2^b\).
+
+\focus{AN ARITHMETIC TEST}{Under the finite-law assumption \(d_W\) must be rational or transcendental. A positive rational value requires at least 306 pairwise disjoint minimal subshifts. In particular an algebraic irrational growth exponent such as \(\sqrt2\) for \(1+d_W\) would force infinitely many ergodic probabilities.}
+
+\sub{A result independent of the number of laws}
+Suppose some minimal subshift in the hull returns to itself after finitely many run derivatives. Either every smooth word occurs with bounded gaps in \(W\), or a real algebraic \(r\ne3/2\) gives the following lower bound for every \(m,t\ge1\), with \(q=3/2\).
+\[
+ \sup_{p\ge0}|q^{-t}(S^t(p+m)-S^t(p))-m|\ \ge\ m|(r/q)^t-1|.
+\]
+\source{See \file{minimal_cycles.md}, \file{speed_order.md} and \file{algebraic_exponents.md}. In a minimal subshift every allowed word appears with bounded gaps throughout the subshift.}
+
+\sheet{Components}{How often can the labels repeat?}{labelrepeats}
+Suppose the canonical law has more than one horizontal ergodic component. Move from a parent component to a child as in the stationary process of successive integrations. Record a star for the only child and 0 or 1 for the choice between two children. The next bounds are conditional on that hypothesis.
+
+\sub{A comparison at every height}
+The parity rules distinguish four types of components, denoted by \(P,U,V,D\). Each choice at a split has probability between \(b=1-a\) and \(a=24577/49152\). Start with the single mass 1 in each type at height zero. The following recursion gives four comparison lists of probabilities. Parentheses concatenate the lists.
+\[
+\begin{aligned}
+ P_{h+1}&=(aV_h,bU_h), & V_{h+1}&=P_h,\\
+ D_{h+1}&=(aP_h,bP_h), & U_{h+1}&=D_h.
+\end{aligned}
+\]
+For any starting type, the total probability of the \(k\) most likely label words of length \(h\) is at most the sum of the \(k\) largest entries of \(V_h\). The sharper comparison uses the list for the specific starting type. These bounds are sharp for the abstract branching rules. Whether components of actual rows realize them is open.
+
+\sub{Two and three independent paths}
+Let \(p_w\) be the probability of an \(h\)-letter record \(w\). The probability that two or three independent samples all have the same record is bounded by
+\[
+         \sum_w p_w^2\le 2(0.662363)^h,\qquad
+         \sum_w p_w^3\le 4(0.442330)^h .
+\]
+The rates follow from the comparison recursion. For power \(t\) the positive root \(R\) controlling the sum satisfies \(R^3=a^tR+b^t(a^t+b^t)\).
+
+\sub{Repeats on a single path}
+Now compare the first \(h\) labels to the next \(\lfloor(3/2)^h\rfloor\) possible starts on the same path. Let \(N_h\) count exact repeats. Overlaps are allowed.
+\focus{WITHOUT AN ASSUMPTION ON MIXING}{The moment \(\E N_h^{2.56}\) decays exponentially. Even the expected number of repeats with up to \(h/2000\) errors decays exponentially. Almost surely, eventually none occur in this range.}
+For starts at least \(h\) apart, one can bound each prescribed continuation given the earlier path. Shorter lags impose a periodic pattern on a suffix of the record. Separating these cases is important because two overlapping words are dependent. The statement concerns the vertical sequence of integrations. It does not estimate horizontal repetitions in \(K\).
+\source{See \file{orbit_majorization.md}, \file{orbit_moments.md} and \file{label_repeats.md}. Finite comparisons and the rational inequalities for the rates are in \file{verify_majorization.py}.}
+
+\sheet{Smooth words}{The last arrivals at height 31}{lastheight}
+How long a prefix of \(K\) contains every smooth word that takes exactly \(h\) derivatives to reach a single digit or the empty word? Here a derivative reads run lengths and removes an exposed length-one run at either end. Stop on reaching either terminal.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\hd{\(h\)}&\hd{Distinct words}&\hd{First complete prefix}&\hd{Tied at finish}\\
+\midrule
+\Arrivals
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Why so many on the very last digit?}
+At height 31 the lengths run from \(667\,954\) to \(1\,694\,147\). The last \(414\,497\) words are nested suffixes of a single word. Every length from \(1\,210\,704\) to \(1\,625\,200\) occurs among them. Choosing the shorter suffixes leaves the right endpoint unchanged.
+
+\begin{center}
+\begin{tikzpicture}[x=.84cm,y=.58cm]
+\foreach \i/\x/\l in {0/0/{1\,625\,200},1/1.36/{1\,455\,905},2/3.31597/{1\,210\,704}}{
+ \fill[Sea,rounded corners=1pt] (\x,{-\i-.28}) rectangle (13,{-\i+.28});
+ \node[anchor=west,font=\scriptsize\bfseries,text=white] at ({\x+.15},-\i) {\(\l\) digits};
+}
+\draw[Coral,line width=1pt] (13,.78)--(13,-2.47);
+\node[above left,text=Coral,font=\sffamily\footnotesize] at (13,.52) {Same final digit};
+\end{tikzpicture}
+\end{center}
+
+\sub{Counting the missing words}
+Each run code allows a rectangle of choices of left and right margins. At a given prefix, the available cuts cover parts of these rectangles. Counting the area in integer points left uncovered, separately for each code, gives the number of missing words. Testing first compatible cuts determines the last finish. The height totals are also computed from length histograms, without listing the words.
+
+\focus{LOOK UP THE LONGEST WITNESS}{In the offline explorer choose \emph{Last height-31 arrival}. The word begins at position \(31\,518\,785\,094\,838\,561\) in \(K\), counted from zero. Its end is \(210\,704\) digits beyond the last million-digit arrival.}
+\source{See \file{height_coverage.md}, \file{height_moments.md} and \file{verify_heights.py}. The digit reader checks all 62 longest witnesses by height for the two starting conventions.}
+
+\sheet{Density tests}{Two adjacent twos}{siblings}
+Begin with \(2\mid2\). Read both digits as run lengths, alternating colors across the cut. Keep track of where each part ends. At every step the first run color can be chosen freely. Changing that color swaps ones and twos in both outputs.
+
+\begin{center}
+\begin{tikzpicture}[x=.61cm,y=.84cm]
+\foreach \i/\l/\r in {0/2/2,1/22/11,2/2211/21,3/221121/221}{
+ \node[anchor=east,font=\sffamily\bfseries\large,text=Sea] at (-.12,-\i) {\l};
+ \draw[Coral,line width=.9pt] (0,{-\i+.29})--(0,{-\i-.29});
+ \node[anchor=west,font=\sffamily\bfseries\large,text=Ink] at (.12,-\i) {\r};
+ \node[anchor=west,font=\sffamily\small,text=Stone] at (4.8,-\i) {Height \i};
+}
+\end{tikzpicture}
+\end{center}
+Here each integration starts with twos. At height 1 the means are on opposite sides of \(3/2\), and at height 2 both are exactly \(3/2\).
+
+\sub{A search with forced choices}
+From height \(t\) onward, require both means to be strictly below \(3/2\) at every step, or both strictly above it. Ties and opposite signs fail. Otherwise the desired side forces one color. The table gives the \emph{first impossible height} after trying every initial choice.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\hd{Start \(t\)}&\hd{Initial choices}&\hd{Both below}&\hd{Both above}\\
+\midrule
+\SiblingRows
+\bottomrule
+\end{tabular}
+\end{center}
+
+\focus{WHAT A BIASED LIMIT REQUIRES}{For starting color 2 at every step put \(b_j=S^j(1)\). The two lengths are \(b_j\) and \(b_{j+1}-b_j\). If \(b_{j+1}/b_j\to r\), both parts have means tending to \(r\). A noncentral limit requires survival forever on one side from some start onward.}
+Every ordinary limiting digit mean is also a limit along these prefixes. The finite exclusions leave later starts open. Even ruling out all biased limits would leave the question of convergence.
+\source{See \file{sibling_signs.md}. The independent check in \file{verify_siblings.py} literally expands both halves in 10,822 trials through starting height 12.}
+
+\sheet{Density tests}{What failure of the test costs}{signcost}
+The same two-word search has a consequence for stationary rows. Suppose the row law is invariant under shifting, and reading run lengths at a typical run start gives back the same law. Write \(r\) for its mean digit and suppose \(\delta=|r-3/2|>0\). At a typical site let \(T_j\) be its entire height-\(j\) tile and write
+\[
+       A_j=\E\big|\,\text{average digit on }T_j-r\,\big|.
+\]
+\focus{A FINITE LOWER BOUND}{Suppose no starting colors keep both parts strictly on the side of \(r\) from height \(t\ge16\) through \(h\). Then
+\[
+          \sum_{j=\max(1,\lfloor t/32\rfloor)}^h A_j\ \ge\ \delta/5 .
+\]
+In particular, if \(jA_j\to0\), the first impossible height divided by \(t\) must tend to infinity.}
+
+\sub{Why the two parts matter}
+One digit can have up to four grandchildren after two integrations. To have more than two, it must first produce precisely \(22\). The two twos tested on the preceding page are then the ancestors of two separate pairs of grandchildren.
+
+Sample a site in the final tile. If one of these pairs carries negligible length, little more than one bit suffices on average to specify the chosen grandchild. But two integrations expand mean length by \(r^2>2\). Summing the exact entropy identity over levels shows that one bit is insufficient. A positive fraction of the length must pass through pairs in which both sides matter.
+
+When a pair fails the prescribed sign, at least one side has a mean in error by \(\delta\) or more. Charge its length at the first failure. Changes of relative length en route are controlled by the very same sequence \(A_j\). This gives a bound of \(\delta/26\). Keeping track of the first color gives the stronger bound above. With 8,192 weights the bound increases to \(\delta/4\) over just the heights from \(\lfloor t/2\rfloor\) through \(h\), provided \(t\ge20\,000\).
+
+\sub{If the errors are summable}
+Suppose \(\sum_j A_j<\infty\). Under sampling at a typical cut, the lengths divided by \(r^j\) converge in mean. On every path of positive limiting weight, apart from a null set, the successive means converge to \(r\). Eventually the strict side determines every further color.
+
+Only countably many starting words and starting times are available. Consequently the possible biased means under this assumption form a countable set. The horizontal ergodic components also come from a countable list and lie on finite cycles under run differentiation.
+\source{See \file{sibling_laws.md}, \file{sibling_cost.md}, \file{greedy_keys.md} and \file{greedy_components.md}. A prefix mean alone does not supply the assumed average error bound.}
+
+\sheet{Intervals}{What holds at every starting position}{everyinterval}
+It is useful to separate a statement about the initial segment of \(K\) from one about all possible consecutive words. Let \(d(v)\) be the number of twos minus the number of ones in \(v\). Word length is \(n\).
+
+\focus{UNIFORM BOUND}{For every smooth word, including words for which no occurrence in the classical sequence is known,
+\[
+           28\,000\, |d(v)|\le n+5\,338\,214\,283 .
+\]
+The height-28 inequality \(8192\,|d(v)|\le n+25\,151\,710\) is still useful where it is smaller. For long intervals a separate estimate places every accumulation point of the proportion of twos in
+\[
+           [\,0.499982160850762,\ 0.500017839149238\,].
+\]}
+
+\sub{From integers to an inequality on every interval}
+Start with a driver word of \(j\) letters. Integrate 35 times with prescribed entering colors. For both signs, keep a prefix only while the signed discrepancy of the expanded word multiplied by \(28\,000\) exceeds \(1\,454\,037 j\). The computation places the following limits on this search.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\hd{Calculation} & \hd{Total or maximum}\\
+\midrule
+Starting phase pairs&\(17\,179\,869\,184\)\\
+Extensions tried&\(2\,302\,663\,356\,104\)\\
+Surviving prefixes&\(1\,971\,121\,657\,011\)\\
+Largest positive score&\(136\,750\,855\)\\
+Longest surviving driver&392\\
+\bottomrule
+\end{tabular}
+\end{center}
+For an arbitrary driver, remove any initial part with nonpositive score, and repeat. The score left after these removals dominates the original one. This bounds the score regardless of driver length. Use the preceding height-28 bound to compare its length with the physical length. The resulting additive cost for complete tiles is \(4\,601\,590\,283\). The two partial end tiles add at most \(28\,000\cdot26\,308\).
+
+\sub{Why a second interval bound matters}
+A stack of 34 successive discrepancies gives a tighter result on classical prefixes. Applying that proof to every translated interval would require an extra argument. Using both estimates, the notes propose a lower bound of twelve letters for any substitution generating the classical sequence, even when the final letter map may erase letters.
+\source{See \file{fixed_cost.md}, \file{twelve.md} and \file{perron.md}. An independent decoder rechecked four of the 16,384 ranges, including the two extrema. The general bound relies on the full enumeration.}
+
+\sheet{Discrepancy}{How many different errors matter?}{errorbins}
+Suppose most errors took just two values, possibly very far apart. Even a large mean absolute error would tell us little about the information needed to describe a typical error. Entropy distinguishes the two questions.
+
+\sub{Fit the line, then make a histogram}
+Choose a prefix length \(n\) between \(m\) and \(N\) with probabilities proportional to \(1/n\). Write \(Y(n)=\lfloor S(n)-rn-c\rfloor\). The slope and intercept are arbitrary. To study the count of twos subtract \(n\) from the sum and one from the slope. If a histogram has probabilities \(p_k\), its entropy in bits is \(\sum_{p_k>0}p_k\log_2(1/p_k)\).
+
+\focus{PROPOSED THEOREM}{For \(W\) and \(K\) the entropy tends to infinity as \(N/m\to\infty\), even if the common slope is chosen anew. One may give each doubling interval its own intercept and histogram and average their entropies with the probabilities of the intervals.}
+
+\sub{A finite bound for all slopes}
+Each row uses only \(2^b<n\le 2^{b+1}\). The two middle columns are lower bounds in bits for \emph{every} fitted line. The last gives a comparison for the ordinary imbalance of \(W\) at fixed slope \(3/2\) and intercept zero.
+\begin{center}
+\small\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(b\)&\hd{Last prefix}&\hd{All fits, \(W\)}&\hd{All fits, \(K\)}&\hd{Fixed line, \(W\)}\\
+\midrule
+\BinRows
+\bottomrule
+\end{tabular}
+\end{center}
+Two prefix lengths in a common bin require the difference of the digit sums to be within one unit of the slope times the lag. That restricts the slope to an open interval with rational endpoints. Accumulate the total weight of these intervals as the slope varies. A bound on the probability of sharing a bin gives a lower bound on entropy by Jensen's inequality.
+
+The finite computations do not imply the theorem. Its proof uses the obstruction to a stationary process with errors of finite entropy. The divergence still allows the error divided by \(n\) to tend to zero.
+\source{See \file{entropy_lines.md}, \file{entropy_transfer.md}, \file{entropy_rate.md} and \file{error_bins.md}. The finite sweeps agree for two word generators and opposite orders of enumerating the pairs.}
+
+\sheet{Circles}{When the same coverage hides different gaps}{circlegap}
+The odd circle \(w_j\) from the earlier construction has \(n_j\) positions. Compare its cyclic windows with words entirely inside the first \(n_j\) digits of \(K\). Let \(a\) and \(k\) be the last heights through which the circle and the classical prefix respectively contain every nonempty smooth word.
+
+\begin{center}
+\small\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(j\)&\(a\)&\(k\)&\hd{Copies per key at \(a\)}&\hd{Absent keys at \(a+1\)}\\
+\midrule
+\CircleCoverage
+\bottomrule
+\end{tabular}
+\end{center}
+
+A key specifies the seed and the entering colors of its successive expansions. Every key can be tested by a smooth word with a suitable choice of margins. A missing key can prevent the occurrence of many words. Counts in the last two columns refer to the circle.
+
+\sub{A specific difference at round 22}
+Both samples have \(181\,424\,193\,406\,557\) digits. Both cover every word through height 26 and miss some at height 27. They agree on their first \(147\,322\,647\) digits. At height 26 every key occurs at least eight times on the circle.
+\focus{AT HEIGHT 27}{The smallest missing key of the circle is \(248\,166\) in the binary encoding. Its shortest guarded test word has \(201\,834\) digits. In \(K\) this word first starts at position \(27\,115\,071\,767\,378\), well inside the comparison prefix. Positions start at zero.}
+
+\sub{How to inspect this example}
+Reconstruct the single seed and the 27 entering colors and then insert the shortest admissible margins at the two ends. Its anchor lies \(72\,077\) sites after the beginning. In the classical word the first matching anchor gives the first occurrence. The supplied digit index gives the full word again from just its start and length.
+\begin{verbatim}
+python3 -B tree_witness.py --word 22 27 min > missing27.txt
+\end{verbatim}
+\source{See \file{tree_scan.md} for the proof of the incidence test, two first-arrival searches, and instructions for comparing the reconstructed digits against the index.}
+
+\sheet{Repetitions}{Two copies away from the origin}{spacing}
+How close can two copies of the first \(n\) letters of \(W\) be anywhere in a smooth row? The second copy can be much closer to the first than the earliest positive return to the origin of \(W\).
+
+\sub{Measuring the same gap twice}
+A copy beginning in 22 starts at a complete run. Read up through \(h\) layers. The repeated word requires a seed 2 and color 2 at the start of each successive expansion. Write \(v\) for the driver between the two upper positions, including the first and excluding the second. It must begin in 2 and \(v2\) must be smooth.
+
+Let \(l_i\) be the length after \(i\) expansions starting each time in color 2. The entering colors at the two copies agree precisely when \(l_0,\ldots,l_{h-1}\) are even. The upper gap is \(l_0\) digits and the physical gap is \(l_h\). Minimize these separately over all admissible \(v\).
+
+\begin{center}
+\small\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(h\)&\hd{First \(n\)}&\hd{Last \(n\)}&\hd{Upper gap}&\hd{Physical gap}\\
+\midrule
+\SpacingRows
+\bottomrule
+\end{tabular}
+\end{center}
+
+\focus{A MILLION DIGITS}{At length one million the minimum separation is \(400\,575\,962\). The independent program \file{spacing_example.py} reconstructs both copies from eight small integers for any chosen length through \(8\,622\,645\).}
+
+To test the larger lags, match phase lists computed from the two ends of a word to a common cut. The search reaches lag \(4\,096\). Every longer eligible driver expands to a distance exceeding the minimum in each displayed row.
+\source{See \file{initial_spacing.md}, \file{spacing_rectangles.md} and \file{data/spacing_bounds.csv}. The upper gap is measured in the driver row.}
+
+\sheet{Repetitions}{Could the initial state return exactly?}{infinitekey}
+At position \(p\) of \(W\), the infinite key consists of its digit followed by the entering colors at \(p,S(p),S^2(p),\ldots\). A color is 2 at an even position and 1 at an odd position. The key \(k\) at zero consists entirely of twos.
+
+\focus{FINITE EXCLUSION}{A second occurrence of \(k\) would have position at least \(59\,646\,101\,846\). This is the first unresolved candidate. The argument only needs the first 37 parity conditions to eliminate every smaller positive index.}
+
+\sub{A calculation using just the order of two lists}
+Let \(E\) contain the positive positions carrying digit 2 and passing the first 31 evenness tests. Form two sublists in order. On the left take \(p\in E\) such that \(S^{31}(p)\) is even. On the right take the positions in \(E\) beginning with 22. The increasing map \(p\mapsto S(p)\) is a bijection between the full sublists. This follows because every 22 is exactly one run of length two.
+
+Truncate the lists at the same point. Each right entry still has its preimage on the left. Matching in order recovers the arrows without any further large sum queries. Follow the arrows until failure of a parity test or exit from the table. The 39 entries of \(E\) below \(109\,582\,353\,885\) leave twelve possible starting points. The other 27 each have an explicit failed test.
+
+\sub{Why the infinite state matters}
+Every digit expands to one or two children. Count paths from \(k\) making their first return to \(k\) at step \(j\) by \(f_j\), and those having no return through step \(j\) by \(b_j\). Include \(b_0=1\). A proposed sufficient criterion for every ordinary word frequency is the existence of an \(R>1\) with
+\[
+ \sum_{j\ge1} f_jR^{-j}=1,\qquad \sum_{j\ge1} j f_jR^{-j}<\infty,\qquad
+ \sum_{j\ge0} b_jR^{-j}<\infty .
+\]
+In that case the mean digit would be \(R\). An additional argument would still have to give \(R=3/2\). The first child gives \(f_1=1\). The finite exclusion forces \(f_2=\cdots=f_{59}=0\). No further return is known here.
+\source{See \file{key_initial.md} for an equivalent test using finite counts at fixed heights, and \file{initial_chains.md} for the elimination calculation.}
+
+\sheet{Repetitions}{What a short periodic path can decide}{tritcycles}
+A trit records a choice of a marked site in a run. Write 0 for the only child of digit 1, and 1 or 2 for the first or second child of digit 2. An infinite sequence of these choices specifies a unique starting key by reading the choices backward to each finite depth.
+
+\sub{First returns and periodic paths}
+A first return of the key gives a trit word which can be repeated forever. It must be primitive. A shorter period would give the same infinite future, hence the same key, at an earlier step. Therefore two different first returns at a key require two different periodic trit sequences decoding to exactly the same infinite key.
+
+\begin{center}
+\small\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\hd{Period limit}&\hd{Paths}&\hd{Bits tested}&\hd{Equal pairs}&\hd{Bits to separate}\\
+\midrule
+\PeriodicRows
+\bottomrule
+\end{tabular}
+\end{center}
+The count treats different starting positions of a primitive period as different paths. For example the periods
+\[
+           1112122112221,\qquad 121010110120112
+\]
+give equal keys through 44 bits including the seed. Their first 46 bits separate them. These finite tests do not decide equality of infinite keys beyond the stated period bounds.
+
+\sub{An implication for stationary laws}
+Consider a cycle of horizontally ergodic laws under reading run lengths. Suppose some individual infinite key has positive probability at a letter and accounts for a positive limiting share of physical length on a subsequence of whole cycles. The three series conditions on the preceding page, now at this key, characterize such examples.
+
+The return probabilities for the corresponding stationary path process are \(f_j R^{-j}\). Its probability of the chosen state is \(1/M\), where \(M\) is the mean return time. At most one first return can have length through 17. If its length is \(m\), then
+\[
+                         M\ge 18-(18-m)R^{-m}.
+\]
+For \(m\ge2\), \(R>1.49998\) gives \(M>10.88\). A loop of length one reduces by reversal to the initial-key test, with \(M>20\), or stays forever at the bounded singleton. The three-occurrence test later in this report gives a stronger bound.
+\source{See \file{periodic_paths.md}, \file{key_cycles.md}, \file{key_renewal.md}, \file{key_realization.md} and \file{key_atoms.md}.}
+
+\sheet{Circles}{Two sets of missing words}{absent28}
+The next odd circle, at round 23, has \(816\,408\,865\,818\,153\) positions. Compare the factors of its periodic repetition with those wholly inside the prefix of \(K\) of this length. Both contain every word through height 27. Their first different digit is at index \(331\,473\,184\).
+
+\focus{A COMPLETE UNION AT HEIGHT 28}{Both samples have omissions. Every one of the \(5\,190\,910\,442\,217\,897\,972\) different smooth words of height 28 occurs in at least one of the two samples. Exactly \(193\,468\,003\,123\) occur in just one.}
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\hd{Where the word occurs}&\hd{Distinct words}\\
+\midrule
+In both samples&\(5\,190\,910\,248\,749\,894\,849\)\\
+In the classical prefix alone&\(59\,086\,596\,982\)\\
+On the circle alone&\(134\,381\,406\,141\)\\
+In neither sample&\(0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Why the comparison is possible}
+A word at this height has a key and two end margins. By testing the largest margins one can often decide an entire family of words at once. The circle misses eight of \(536\,870\,912\) keys. The classical prefix misses fourteen. Every key missing in the circle is present with the necessary margins in the prefix, and conversely.
+
+For the circle, one traversal joins copies in their natural order. A second one reads them backward using the inverse permutation. Even the extremal counts, first extremizers and sums of squares agree. The eight absent keys split into two sets of four under reversal and the paired change of colors. One set, in binary encoding written as integers, is
+\[
+      68\,074\,697,\quad 96\,902\,373,\quad 470\,727\,881,\quad 499\,555\,557 .
+\]
+
+For the classical prefix, a much earlier prefix already contains most keys with full margins. Recover the remaining first arrivals and inspect the boundaries separately. Count all choices of margins, allowing an empty terminal family to have either of two seeds. This last point is essential for counting distinct words.
+
+\source{See \file{circle_gaps.md}, \file{circle_axes.md} and \file{data/circle_gaps.csv}. The list includes the first anchors and two start positions in the classical word for each of the 22 exceptional keys.}
+
+\sheet{Repetitions}{Where the minimum is actually attained}{spanstarts}
+A pair of smooth words at a given distance yields a candidate for \(W\). To prove that the pair occurs there, the entire intervening span has to appear. The extremal distances are realized in \(W\) through prefix length \(66\,430\). For \(K=1W\) add one to each position below.
+
+\begin{center}
+\small\begin{tabular}{@{}rrr@{}}
+\toprule
+\hd{Length in \(W\)}&\hd{Separation}&\hd{First start in \(W\)}\\
+\midrule
+\(8\,742\)--\(13\,115\)&\(974\,406\)&\(550\,926\,804\,356\,823\)\\
+\(13\,116\)--\(19\,673\)&\(1\,461\,492\)&\(2\,192\,601\,649\,180\,657\)\\
+\(19\,674\)--\(29\,513\)&\(2\,192\,186\)&\(8\,112\,176\,647\,452\,031\)\\
+\(29\,514\)--\(44\,279\)&\(3\,288\,305\)&\(47\,514\,301\,592\,537\,277\)\\
+\(44\,280\)--\(66\,430\)&\(6\,458\,550\)&\(58\,482\,253\,374\,161\,489\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\focus{TRY THE LAST ROW}{Open the offline explorer and choose \emph{Closest 66,430-digit pair}. It reconstructs all \(6\,524\,980\) digits from the first start to the end of the second copy, checks both against the beginning of \(W\) and lets you trace a digit in either copy.}
+
+\sub{Project first, test the remaining colors second}
+The entire span reduces to one much shorter key. Where that key asks for more than 31 entering colors, find every possible hit on its first 31 colors. Test the additional colors by exact sums. For the final entry the two starts are \(58\,482\,253\,374\,161\,489\) and \(58\,482\,253\,380\,620\,039\).
+
+\sub{How the index reaches this far}
+A saved cut at \(p\) records \(S^{31}(p)\) and the parities of \(p,\ldots,S^{30}(p)\). Shift the parity list one place and append the parity of the recorded image. This gives the new list at \(S(p)\). Expanding the interval between successive cuts gives the missing length increment. Starting with an interval \([a,S(a)]\), this constructs the next interval without storing its full image.
+
+The extended index reads \(70\,845\,651\,614\,717\,477\) digits of \(W\). In the first \(2^{55}\) digits it gives \(18\,014\,398\,520\,584\,016\) twos, an excess over ones of \(22\,204\,064\). This is a single finite count.
+
+\source{See \file{spacing_positions.md}, \file{data/span_first.csv} and \file{long_index.md}. Positions begin at zero. For the interactive examples use \file{reading/explorer.html}.}
+
+\sheet{Components}{What can one large tile tell us?}{ancestors}
+A stationary law of smooth rows is a probability distribution unchanged when every row is shifted by one digit. In an ergodic law, empirical frequencies in a typical long interval converge to those of the law. A mixture may include different ergodic laws, called its components.
+
+Choose a distribution \(\tau\) on components invariant and ergodic under \(D\), the operation of taking run lengths at a typical run start. Write \(\mu\) for the mixture. Sample a component \(e\) and a site in it. For a word of length \(N\) at that site write \(I_e\) and \(I_\mu\) for minus the natural logarithms of its two probabilities.
+
+\sub{Three quantities in the formula}
+\begin{itemize}
+\item \(\chi\) is the average over components of the logarithm of the mean digit. This gives a typical scale for the increase in length under integration.
+\item \(F\) is the fraction of lifts where a fair color choice is still needed, even after the entire parent row and the child component are known.
+\item \(C\) is the conditional entropy of the child component given its parent. At most two children are possible. When the lift is fair there is only one component.
+\end{itemize}
+
+\focus{CONDITIONAL INFORMATION FORMULAS}{Under the tile test on the next page, in probability and in mean,
+\[
+ \frac{I_e}{\log N}\longrightarrow 1+\frac{F\log 2}{\chi},
+ \qquad
+ \frac{I_\mu}{\log N}\longrightarrow 1+\frac{F\log 2+C}{\chi}.
+\]
+The entropy of \(D\) on the component distribution equals \(C\).}
+
+\sub{When all the means are on one side}
+If all component means lie strictly above \(3/2\), a fair lift is impossible. Of two complementary children at most one can stay above \(3/2\). This forces \(F=C=0\). The same argument works below \(3/2\). Both information rates would be one and the component process would have zero entropy.
+
+This describes a constraint on a possible biased ensemble. Its existence remains open, as does its possible connection to the ordinary digit frequency in the prescribed word.
+
+\source{See \file{ancestor_code.md}. A separate argument using a stationary distribution of ancestors gives almost sure limits under an overlap hypothesis. See \file{ancestor_law.md}, \file{ancestor_entropy.md} and \file{ancestor_words.md}.}
+
+\sheet{Components}{How to read the component history}{componentcode}
+Sample the tile containing a typical site. Starting with the single top digit, write \(v_j\) for its expansion after \(j\) steps and \(e_j\) for the component of that row. Close \(v_j\) periodically and let \(\eta_j\) be its empirical frequency law. Use a bounded distance \(d\) which tests convergence of all fixed finite word frequencies.
+
+\focus{THE TILE TEST}{Under sampling by the length of the final tile \(v_n\), require
+\[
+                  \frac1n\sum_{j=0}^{n-1}\mathbb E\,d(\eta_j,e_j)\to0.
+\]
+The intermediate word can be sampled very differently at different final depths.}
+
+\sub{Why the test gives the formula}
+Each expansion has two possible orientations. Its two candidate words are complements. Wherever the two possible child laws are different, their finite word frequencies distinguish them to arbitrary accuracy in probability. With the component supplied, the correct orientation can therefore usually be predicted. For the mixture, give the alternatives the estimated probabilities of the two child laws. This costs \(C\) per step on average. A fair step costs \(\log 2\). Specifying the position inside the tile costs another \(n\chi+o(n)\) in probability.
+
+In the reverse direction the observed address predicts the sequence of component labels for any fixed finite partition with negligible boundary. The entropy theorem for this partition forces at least the information of its typical names. Letting the partitions become finer proves that the full component entropy cannot exceed \(C\). Conditioning on the entire parent gives the reverse inequality.
+
+\sub{A test using ordinary block means}
+Let \(\delta_N\) be the absolute difference between the digit mean on a block of \(N\) sites and the mean of its own component. Either of the following estimates suffices, with \(c>0\) in the second.
+\[
+    \mathbb E\,\delta_N=o(1/\log N),\qquad
+              \sup_{N\ge2}\mathbb E\,\exp(c\log N\,\delta_N)<\infty .
+\]
+A third sufficient condition uses only supports. It suffices that almost every component uniquely maximizes mean digit among stationary laws on its own support. These estimates are hypotheses.
+
+\source{The proofs in \file{ancestor_tests.md} track how probabilities change between two depths. They also describe the competing law that must exist if the tile test fails.}
+
+\sheet{Density}{Two counts at the same starting site}{forwardcounts}
+\labeltext{A TEST FROM FORWARD STRINGS}
+At an arbitrary starting site in \(W\), read digits and keep taking run lengths, deleting an exposed single at each end. Stop differentiating a finite word at length zero or one. Its height is the number of derivatives taken. The following observations can all be compared at any depth \(n\).
+
+\begin{center}
+\begin{tabular}{@{}lp{.78\linewidth}@{}}
+\toprule
+\hd{Rule}&\hd{What to compare at two sites}\\
+\midrule
+\(U\)&Digit and position in each of the first \(n\) ancestral runs\\
+\(C\)&Shortest prefix reaching height \(n\) with one terminal letter\\
+\(V\)&Shortest prefix reaching height \(n+1\), with either terminal length\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two comparisons need only the future from the mark. One \(U\) can give at most five \(C\)'s or seven \(V\)'s. One \(C\) or \(V\) allows at most five or four \(U\)'s respectively. These constants are attained. In the proof, putting the cut one digit before a run at every level moves the top index by at most three positions. Only a few extra neighboring digits can then matter.
+
+\sub{The simultaneous test}
+In the first \(D_N=2\cdot3^N\) starts, choose a site uniformly. Let \(g\) be the number of starts with its depth-\(N\) observation. Let \(m\) count matches at depth \(k=\lfloor N/2\rfloor\) in its own aligned block of \(D_k\) starts. Each count includes the site.
+
+\focus{SUFFICIENT FOR ALL WORD FREQUENCIES}{Suppose the upper tail of \(g\) becomes arbitrarily small as the cutoff increases, uniformly for large \(N\). Suppose also that a positive fraction of sites have \(m\le1.13675^k\) along an unbounded subsequence. Either forward observation can be used for each test.}
+
+\sub{What the finite comparison found}
+At \(N=\JointDepth\), \(k=\JointHalf\), the sample has \(\JointTotal\) starts. The local condition is \(m\le\JointLimit\). All three columns count sites.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\hd{Rule}&\hd{Local condition}&\hd{Also \(g=1\)}&\hd{\(g=m=1\)}\\
+\midrule
+\JointRows
+\bottomrule
+\end{tabular}
+\end{center}
+A positive upper limit for the proportion in the middle numerical column would already give ergodicity of the canonical law. These finite counts leave that limit open.
+\source{See \file{stopping_test.md}, \file{height_address.md}, \file{stopping_counts.md} and the data in \file{joint_stops.csv}.}
+
+\sheet{Density}{How much can the next digit tell us?}{phaseforecast}
+For the first \(t\) starting positions of \(W\) record the digit \(a=W_i\) and the list \(v\) of parities of \(i,S(i),\ldots,S^{h-1}(i)\). There are \(2^h\) possible lists. For each pair \((a,v)\), count the number \(c\) of visits and the number \(A\) of them for which the next digit is the same.
+
+\sub{A prediction experiment}
+Guess probability \(1/3\) of a repeat. How much log loss can one save by fitting \(A/c\) in each occupied cell? The total gain is
+\[
+ \sum_{a,v}\left[A\log\frac{3A}{c}+(c-A)\log\frac{3(c-A)}{2c}\right].
+\]
+A term with zero weight is omitted. Predictions are fitted and evaluated on the same prefix. This formula is within constant factors of \(\sum (3A-c)^2/c\).
+
+\focus{A PROPOSED SUFFICIENT ESTIMATE}{Bound the total gain by \(C\,2^h\) for all \(2^h\le t\), with one constant \(C\). This would imply \(|\D(t)|=O(\sqrt t)\), all ordinary canonical frequencies and convergence in total variation for windows up to \(t^\alpha\), for each fixed \(\alpha<\log(3/2)/\log3\). The estimate is open.}
+
+\sub{Why normalization matters}
+The proof relates this test to two others. One compares ones and twos within each phase \(v\), dividing each squared difference by their combined count. The other compares the square roots of the counts \(c\) with \(\sqrt{t/2^{h+1}}\). The same \(O(2^h)\) bound on either sum of squares suffices, and the three estimates imply one another. The equivalence uses a distance obtained from the convexity of \(x\log x\).
+
+\sub{An exact check before dividing by the counts}
+There is a simpler identity for the unweighted squares. At \(t=2^{35}\) take \(D\) to be the sum of squared digit differences within the 31-bit lists. At \(T=S(t)=51\,539\,616\,594\) take \(G=\sum(3A-c)^2\) with 30-bit lists. One expansion gives
+\[
+ G=\underbrace{34\,360\,831\,976}_{D}
+       +2\cdot34\,359\,954\,438-2\cdot 7
+     =103\,080\,740\,838.
+\]
+The middle count measures how much the double-run counts change when the next color is advanced. The 7 comes from the two ends of the prefix. Leaving out this correction can make the comparison fail even in six digits.
+\source{See \file{skew_balance.md}, \file{skew_relative.md}, \file{verify_skew.py} and \file{verify_relative.py}.}
+
+\sheet{Density}{How far can a single test reach?}{physgraph}
+In the first \(t\) positions let \(x_v,y_v\) count twos and ones with the same list \(v\) of \(h\) parities. Measure the information about the digit in that list by
+\[
+                 I_h(t)=\sum_{v:\,x_v+y_v>0}
+                          \frac{(x_v-y_v)^2}{x_v+y_v}.
+\]
+It is within constant factors of the log loss saved by fitting the digit within each list instead of guessing a fair digit. After adding one, it is also within constant factors of one plus the gain on \hyperlink{phaseforecast}{the preceding test} at \(S(t)\) with lists one bit shorter.
+
+\focus{A SINGLE TEST AT POWERS OF TWO}{For either prediction experiment, ask whether the gain divided by \(2^N\) tends to zero when the sample size is \(2^N\) and the list length tends to infinity at some rate of our choice. The proposed proof makes this equivalent to all canonical word frequencies. The limit is open.}
+
+\sub{From a list to a physical site}
+Choose a digit and \(h\) colors fairly. Let \(L\) be the resulting tile length, \(q=3/2\), and \(f\) the observed count for this key divided by \(t/2^{h+1}\). With an absolute constant \(C\),
+\[
+         \boxed{\displaystyle
+            E\!\left[\frac{L}{q^h}(\sqrt f-1)^2\right]
+                \le C(7/5)^h\frac{1+I_h(t)}t .}
+\]
+The square root of the left side controls both the total length error in square roots and, up to a factor of two, the full address distance in total variation at the expanded length \(S^h(t)\).
+
+\sub{Why long tiles do not change the factor}
+The two ways of advancing the phase list define a graph. The flow of the observed digits through it bounds the sum of squared changes of the square roots of the phase counts. A matrix inequality, checked over the integers, bounds the cost of dropping one initial color at a time.
+
+The term using only the last \(j\) colors has graph cost growing like \((7/5)^{h-j}\). With those \(j\) colors held fixed, the average physical weight is at most \((4/3)^{j+1}\). Indeed the earlier colors are fair and each remaining step can at most double a length. Since \(4/3<7/5\), the square roots of the contributions sum geometrically.
+\source{See \file{skew_local.md}, \file{physical_gap.md}, \file{moving_prediction.md} and \file{verify_physical_gap.py}.}
+
+\sheet{Density}{Where does the signed count peak?}{originplot}
+At each site take the list of its positions in the first \(h\) ancestral runs. There are \(3^h\) possible lists. Keep a signed count within each list, giving a two weight \(+1\) and a one weight \(-1\). Write \(B_h(n)\) for the sum of squares of the signed counts in a prefix of length \(n\). At zero height it is the ordinary squared discrepancy.
+
+\sub{All heights and every prefix through \(1\,694\,577\,218\,886\)}
+For \(W\) the solid bars show the highest observed \(B_h(n)/n\) for \(0\le h\le26\) and \(D_{j-1}<n\le D_j\), with \(D_j=2\cdot3^j\). A thin extension gives an upper bound over all heights when the measured heights alone do not resolve the maximum.
+\begin{center}
+\begin{tikzpicture}[x=.415cm,y=1.05cm,font=\sffamily\scriptsize]
+\foreach \y in {0,1,2,3}{
+  \draw[Line!70] (0,\y)--(25.6,\y);
+  \node[anchor=east,Stone] at (-.12,\y) {\y};}
+\OrientationBars
+\foreach \x in {1,5,10,15,17,20,25}{\node[below,Stone] at (\x,-.08) {\x};}
+\node[below,Stone] at (27,-.08) {\(j\)};
+\end{tikzpicture}
+\end{center}
+\focus{THE RECORD AT HEIGHT FOUR}{For \(W\) the maximum is \(665\,284\,244/230\,361\,566\simeq2.88800018\). For \(K=1W\) the maximum through one more digit is \(665\,285\,007/230\,361\,567\simeq2.88800348\).}
+
+\sub{How the finite bound is obtained}
+At any given height each complete tile visits every offset of its type. The next tile changes the sum of squares at a constant rate as its sites are admitted. The ratio therefore attains its maximum at an endpoint of each clipped tile. To cover all larger heights, remove the signs and combine finer lists into their first 26 positions. Both operations can only increase the resulting sum of squares relative to the original signed score at the finer height.
+
+Adding the initial 1 contributes just one extra site, in the all-singleton list. It changes \(\sqrt{B_h}\) by at most one. This settles the later bands of \(K\) from those of \(W\) alone. A constant upper bound for all lengths and heights is still open. It would imply square-root digit discrepancy and all canonical word frequencies.
+\source{See \file{orientation.md}, \file{orientation_scan.md} and \file{data/orientation_maxima.csv}.}
+
+\sheet{Sampling}{Why a close average can be surprising}{inforesults}
+\labeltext{A COMPARISON WITH INDEPENDENT DRAWS}
+Use the two forward stopping rules from \hyperlink{forwardcounts}{the simultaneous test}. Each possible \(C\) prefix has two continuations to a \(V\) prefix. Under canonical sampling they have conditional probabilities \(1/3\) and \(2/3\).
+
+At depth \(N\) draw \(T=2\cdot3^N\) independent samples with these probabilities and the \(T\) equally likely \(C\) prefixes. Separately take the \(T\) actual starts in \(W\). Fit the continuation probabilities in the same way in each experiment. Here the data are weighted by physical starts, so they differ from the phase experiment on the previous page.
+
+\sub{Log loss saved per observation}
+Let \(a,b\) count the two choices within a cell, \(k=a+b\). Sum
+\[
+         a\log(3a/k)+b\log(3b/(2k))
+\]
+over occupied cells and divide by \(T\). The result is \(Z\), in nats. For independent sampling its expectation is within \(4/T\) of \(0.405588522340772\ldots\).
+
+\begin{center}
+\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\hd{Depth}&\hd{Starts}&\hd{Observed \(Z\)}&\hd{Tail}&\hd{Exponent \(l\)}\\
+\midrule
+\InfoRows
+\bottomrule
+\end{tabular}
+\end{center}
+The indicated one-sided tail through the exact observed score has independent-sampling probability at most \(10^{-l}\) in each row. The calculations use integer enclosures before rounding the displayed values.
+
+\focus{AT DEPTH 28}{The two scores agree to four decimal places. An independent sample this large would give a value as high as the one in \(W\) with probability below \(10^{-22852}\). The calculation concerns the proposed sampling experiment alone.}
+
+\sub{How to obtain the bound}
+First use independent Poisson counts of means \(1/3\) and \(2/3\) in each cell. The exponential moment of a sum then factors over cells. Conditioning on total size \(T\) recovers independent draws at fixed size and costs at most \(e\sqrt T\) in the probability bound. The data come from overlapping strings in a deterministic row. Their dependence is consistent with canonical frequencies for each fixed word.
+\source{Exact one-sided bounds and arithmetic are in \file{split_information.md}, \file{data/split_information.csv} and \file{verify_split_information.py}.}
+
+\sheet{Dimension}{Counting by an initial string of singletons}{singledim}
+Take either the full smooth language or the language of the prescribed word. Let \(p(n)\) be its number of length-\(n\) words. For this section write \(1+d_X\) for the limiting exponent of \(p(n)\) as a power of \(n\). This is also the Hausdorff dimension of its rays with distance \(1/(1+L)\) when the common prefix has length \(L\).
+
+\sub{An experiment that only reads to the right}
+At the beginning of a ray take the run lengths, dropping the first run if it has length one. Repeat this operation. Let \(E_n\) be the event that at each of the first \(n\) steps the first two digits differ, so the first run is dropped. One can recognize it while reading the \hyperlink{forwardcounts}{stopping prefix \(C_n\)}.
+
+\begin{center}
+\begin{tikzpicture}[x=3.5cm,y=1.0cm,>=stealth]
+  \foreach \i/\txt in {0/{Initial digit},1/{First single},2/{Next single},3/{After \(n\) steps}}{
+     \fill[Light] (\i-.42,.12) rectangle (\i+.42,.86);
+     \node[font=\small\sffamily,text=Sea] at (\i,.49) {\txt};
+  }
+  \foreach \i in {0,1,2} \draw[->,thick,Sea] (\i+.44,.49)--(\i+.55,.49);
+  \node[font=\small,text=Stone] at (0,-.25) {\(2\) choices};
+  \node[font=\small,text=Stone] at (1,-.25) {\(4\) prefixes};
+  \node[font=\small,text=Stone] at (2,-.25) {\(8\) prefixes};
+  \node[font=\small,text=Stone] at (3,-.25) {\(2^{n+1}\) prefixes};
+\end{tikzpicture}
+\end{center}
+In the full language the canonical law gives \(E_n\) probability \((2/3)^n\). Given this event all \(2^{n+1}\) stopping prefixes are equally likely.
+
+\sub{Taking account of other stationary laws}
+For a horizontally stationary probability \(\xi\) on the rows in question, write
+\[
+ u_n=-\log\xi(E_n),\qquad h_n=H_\xi(C_n\mid E_n).
+\]
+Here \(h_n\) is the entropy of the distribution conditioned on this single event. The proposed formula is
+\[
+               \boxed{\quad 1+d_X=1+\max_\xi\liminf_n h_n/u_n.\quad}
+\]
+The same equality holds with the negative logarithm of the largest conditional probability in place of Shannon entropy. One law can attain both maxima with actual limits.
+
+\sub{Why an initial event sees the whole language}
+The special starts are moved run boundaries, with one per tile. Their relative frequency is the reciprocal mean tile length seen from a boundary. The choices above them encode the digit and all entering colors. This links their conditional entropy to the same sums of powers of lengths that count the full language.
+\source{See \file{singleton_pressure.md}, \file{height_variation.md}, \file{law_pressure.md}, \file{law_uniform.md} and \file{law_moments.md}.}
+
+\sheet{Discrepancy}{What would a biased mean require?}{splitpower}
+Consider a possible slope \(r\ne3/2\). Its worst prefix error through length \(N\) is
+\[
+                    E_r(N)=\max_{0\le i\le N}|S(i)-ri|.
+\]
+If two blocks of length \(L\) in the prefix are complements, their digit sums add to \(3L\). The sum on each block is within \(2E_r(N)\) of \(rL\). Hence
+\[
+                    E_r(N)\ge\tfrac12|r-3/2|\,L.
+\]
+The issue is how long these blocks have to be.
+
+\sub{Look for a first disagreement}
+Let \(p_h\) be the smallest later positive index in a pair \(1\le t<p_h\) for which the iterates of \(S\) agree in parity for \(h\) steps, starting with the indices themselves, and differ on the next step. If no such pair exists, put \(p_h=\infty\).
+
+During each agreeing integration one can add one common site on either side of the equal piece at the two cuts. The disagreeing bit puts the resulting words at odd displacement. Their next integrations are then complements. If \(C(N)\) is the longest complementary pair in \(W[0:N]\), put
+\[
+   \omega=\limsup_N\frac{\log(1+C(N))}{\log N},\qquad
+   \eta=\liminf_h\frac{\log p_h}{h}.
+\]
+For the uniform lower and upper growth bases \(u,v\) of seed-2 tiles, the estimates in both directions give
+\[
+            \frac{\log u}{\log v+\eta}\le\omega
+                  \le\min\left(1,\frac{\log v}{\log u+\eta}\right).
+\]
+
+\focus{THE COST OF A BIAS}{If \(\eta\le(\log2)/2\), then at any noncentral slope the limsup power exponent of \(1+E_r(N)\) exceeds \(0.53913\). Conversely a noncentral slope with absolute counting error \(O(N^{1/2+o(1)})\) would require \(p_h>1.49995317^h\) eventually.}
+
+Exact agreement at all heights does not count as a split. Keeping this distinction permits a test even if some infinite parity lists occur twice. The observed finite splits do not give the required asymptotic estimate.
+\source{See \file{split_rate.md}, \file{prefix_types.md}, \file{power_keys.md} and \file{growth.md}.}
+
+\sheet{Repetitions}{How often can one key occur?}{threehits}
+A key gives a digit and the entering colors for successive integrations. At each depth ask how far apart the first and last of three copies must be, allowing any smooth row and any starting colors.
+
+\sub{Subtract the first returns}
+At distance \(d\), count all returns of the starting key. Subtract those with no earlier return. The difference counts exactly the configurations with at least one interior copy. Every admissible finite word has positive weight in this enumeration. A zero difference therefore excludes every such configuration.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+\hd{Colors}&4&6&8&12&15&16&19&23&24\\
+\midrule
+\hd{Shortest span}&16&34&36&52&60&80&118&160&292\\
+\bottomrule
+\end{tabular}
+\end{center}
+At 24 colors any 292 consecutive sites contain at most two copies, since the first and last sites are only 291 places apart. By taking expectations, the probability of any particular key at a letter in a stationary row is at most \(1/146\).
+
+\sub{What changes along a path}
+Consider a key with positive mass at a letter and positive limiting share of physical length in a cycle. In the stationary path process, let its mean return time be \(M\) and the cycle growth rate be \(R\). Write \(a_j\) for the number of paths returning to the key at step \(j\). They reach distinct sites of the expansion of length \(L_j\).
+\[
+              a_j\le 2+L_j/146,\qquad a_j\le1\quad(0\le j\le17).
+\]
+The second bound uses the periodic path search. Two different returning paths of the same length could be repeated to give two periodic sequences for the same key.
+
+\focus{A FINITE WINDOW}{There are \(N/M\) visits on average in \(N\) consecutive steps. Restart at the first visit, if there is one. A return after \(j\) steps has probability \(a_jR^{-j}\). Including time zero gives \(N/M\le\sum_{j=0}^{N-1}a_jR^{-j}\).}
+
+For \(N=4200\), the height-33 growth estimates bound this sum by less than \(64.615\). Consequently \(M>65\). This is a restriction on a possible cycle. The existence of a key meeting the two positive-mass conditions remains open.
+\source{See \file{key_packing.md}, \file{periodic_paths.md}, \file{data/returns.csv} and \file{verify_packing.py}.}
+
+\sheet{Density}{Can we discard the list labels?}{histograms}
+At the first \(2^N\) sites sort positions into \(2^h\) classes by their parities under successive prefix sums. A histogram records how many lists have each count, including zero. Throw away the lists themselves. One may also restrict the experiment to positions carrying just a 2.
+
+\sub{A one-sided test}
+Write \(g\) for the count of a uniformly chosen list divided by the average count. At some \(h=h_N\to\infty\), ask whether for every fixed \(\eta>0\),
+\[
+                       \Pr\{g<1-\eta\}\to0 .
+\]
+The probability samples lists. There is no randomness in the prescribed sequence. Because \(Eg=1\), the test also gives \(E|g-1|\to0\). Projection by averaging then gives convergence to uniform at every fixed depth. The parity theorem shows that this would yield all ordinary canonical word frequencies. Conversely these frequencies would permit a sufficiently slow choice of \(h_N\).
+
+At \(2^{29}\) sites, all \(2^{20}\) lists have counts between 407 and 628, within a quarter of the mean 512. Add one parity and 26 lists fall below three quarters of the new mean 256.
+
+\sub{What is visible at a fixed mean}
+Take \(h=N-4\). Each digit and list has count eight on average when both digits are included. Compare the two fitted log-loss gains with a calculation using Poisson count distributions of means 8, 16 and 24. The gains are in nats per list. The final column gives total variation for the pooled digit counts against the law of mean eight.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\hd{Power \(N\)}&\hd{Colors \(h\)}&\hd{Digit gain}&\hd{Repeat gain}&\hd{Distance}\\
+\midrule
+\ForecastRows
+\midrule
+\hd{Poisson}&&0.519036&0.514261&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\focus{WHY THE MEAN MATTERS}{Even an exact Poisson law at fixed mean eight would have empty cells. To use the proposed test one must let the mean grow. The table compares marginal distributions only. It gives no independence between nearby positions.}
+The repeat experiment is made in the expanded prefix, grouping by digit and \(h-1\) colors. Its gain plus the digit gain equals a gain for three possible positions in a run, up to a correction from the two endpoints.
+\source{See \file{forecast.md}, \file{count_tails.md}, \file{data/forecast.csv} and \file{data/phase_poisson.csv}.}
+
+\sheet{Repetitions}{What can 51 parity bits distinguish?}{phasefront}
+For a position \(t\), write down the parities of \(t,S(t),S^2(t),\ldots\). Ignore the digit at the position. How many initial bits does it take to tell all the positions in a long prefix apart?
+
+\focus{EXACT SEPARATION}{The first \(134\,217\,728\) positions of \(W\), including zero, need exactly 51 bits. Two pairs still agree at 50 bits. The very next bit separates both.}
+
+\sub{When does the first collision occur?}
+For positive positions, \(v_h\) is the earliest later index in a pair of matching \(h\)-bit lists. The second test \(p_h\) requires the next bits to differ. A pair that matched forever would never enter the second test.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\hd{Bits}&\hd{Pairs}&\hd{Split next}&\hd{First \(v_h\)}&\hd{First \(p_h\)}\\
+\midrule
+\PhaseRows
+\bottomrule
+\end{tabular}
+\end{center}
+The counts in this table use all \(2^{27}\) positions. Sort the lists at height 38. For every surviving pair \((t,p)\), compare the parities of \(S^h(t)\) and \(S^h(p)\) and extend only pairs with matching parities. The two survivors at 49 both fit the smaller physical directory available at height 50.
+
+\sub{From lists to repeated strings}
+Two matching lists give equal blocks by integrating the same cut and including one extra digit on each side per step. An odd shift gives complementary strings after one more expansion. The largest lengths through \(38\,034\,907\,565\,647\,191\) digits in \(W\) are
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\hd{Type}&\hd{Length}&\hd{Earliest second start}\\
+\midrule
+\LongRows
+\bottomrule
+\end{tabular}
+\end{center}
+A second calculation read seven pairs of record words, comparing \(11\,180\,752\,746\) digits on each side in sequence. The long strings alone certify lower bounds. Exhaustiveness uses separate bounds on the possible heights of earlier matches.
+\source{See \file{phase_front.md}, \file{later_pairs.md} and \file{data/long_pair_checks.csv}. Use \file{first_repeat.py} with \file{--extended} to query the tables.}
+
+\sheet{Repetitions}{How close can a long word come to a square?}{nearsquares}
+Look for two copies of the same string of length \(n\) at starts \(p\) sites apart. A square has \(n=p\). There are exactly 46 different squares in the smooth language. All appear in the first 30,367 digits of \(W\). Their possible periods are \(1,2,3,9,27\).
+
+\sub{What if the match only needs to reach halfway?}
+Through \(p=10^{5946}\), exactly 75 displacements admit \(2n\ge p\). The last is \(p=4\,633\), attained at position \(2\,696\,406\,246\) in \(W\). Its first and last 2,513 digits match in a word of length 7,146.
+\begin{center}
+\begin{tikzpicture}[x=.021mm,y=1mm]
+\fill[Sea] (0,0) rectangle (2513,8);
+\fill[Light] (2513,0) rectangle (4633,8);
+\fill[Sea] (4633,0) rectangle (7146,8);
+\node[white] at (1256,4) {\sffamily\small\bfseries 2,513 matching digits};
+\node[Stone] at (3573,4) {\sffamily\small 2,120 in between};
+\node[white] at (5890,4) {\sffamily\small\bfseries 2,513 matching digits};
+\draw[Ink,|<->|] (0,11)--(4633,11) node[midway,above]{\sffamily\small Displacement of 4,633 digits};
+\end{tikzpicture}
+\end{center}
+\labeltext{MAXIMUM FRACTION \(n/p\) BY PERIOD}
+Each point represents a displacement \(28\le p\le10\,389\) with \(n/p\ge0.41\). The horizontal scale is logarithmic. The largest fraction here is \(32/57\).
+\PeriodChart
+\sub{Why the search stops}
+Differentiate the two copies until the displacement is small. Compare the expansion of the match with the expansion of its gap. Three digits of margin at each end absorb the possible loss of a digit at every step. After the finite search through 256 just one displacement, 180, needs more work. Its exceptional descendants stop within ten steps.
+\focus{WHAT HOLDS AT EVERY SCALE}{For all \(p\ge10\,390\) the gap \(p-n\) exceeds \(0.6p^{0.999948}\). This leaves open whether a match can reach halfway beyond the stated range.}
+\source{Read \file{reading/periods.pdf}. The standalone \file{period_certificate.cpp} verifies all 75 rows independently through \(10^{100}\) with no input files.}
+
+\sheet{Density}{Can a single count prove half-density?}{capped}
+Take \(D_N=2\cdot3^N\) consecutive starts from the beginning of \(W\). Read forward at each one. Stop at the first string whose \(N\)-th trimmed derivative is a single letter, or on reaching \(\lfloor s(3/2)^N\rfloor\) letters, whichever comes first. Use a fixed \(s\ge1\). Let \(T_N\) count starts with the same stopped string as a uniformly chosen start, including itself.
+
+\focus{A SUFFICIENT CONDITION}{If for every \(\epsilon>0\)
+\[
+     \Pr\left\{T_N>\epsilon N/\log(N+1)\right\}
+                        \longrightarrow 0 ,
+\]
+the ordinary fraction of twos in \(K\) tends to \(1/2\). One may omit strings that run past the observation endpoint. This sufficient condition is open.}
+
+\sub{What the count actually looks like}
+At \(N=\CapDepth\), there are \(\CapSize\) starts. The table uses lookahead. A word present \(m\) times contributes \(m^2\) to the numerator of the mean and one to the number of distinct strings. The two fractions use all starts as their denominator. Unique counts starts where \(T_N=1\).
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+\hd{Scale}&\hd{Cap}&\hd{Mean}&\hd{Distinct}&\hd{Unique}&\hd{Peak}\\
+\midrule
+\CapRows
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Why repeated strings matter}
+Shift each run boundary one site to the left. Each position within an oriented depth-\(N\) tile then determines a stopping string, including its truncation. Thus a high multiplicity at such a position forces at least that many repetitions of the string.
+
+In a full tile stop whenever the absolute sign mean is at most \(\lambda\). Otherwise split into smaller tiles. The uncovered sites have absolute mean above \(\lambda\) at every depth. Write \(V\) for the sum of squared means in the \(N\) rows preceding the final integration of the whole tile.
+\[
+ \Pr_{\mathrm{slot}}\{\text{uncovered and } V\le u\}
+                 \le \frac{1+u/\lambda^2}{N+1}.
+\]
+For the proof, slide a window of \(N\) trits over \(2N\) uniform trits. At the first successful window each later success uses up more than \(\lambda^2\) of its budget \(u\). The overlap describes a precursor at the first mark and a smaller containing tile at the later mark. A separate length estimate allows \(u=O(\log N)\).
+\source{See the short proof collection in \file{reading/count.pdf}. The stronger estimate is in \file{persistent_marks.md}, with a finite check in \file{verify_persistent.py}.}
+
+\sheet{Density}{One sum for all words and prefix lengths}{pairenergy}
+Compare each ordered pair of positions \(i,j<D_N=t\) in \(W\), including the diagonal. Define two integers for that pair.
+
+\begin{itemize}
+\item \(A\) is one plus the number of common leading digits of \(\lfloor i/2\rfloor,\lfloor j/2\rfloor\) in base three, with \(N\) places each.
+\item \(B\) is the number of shared completed labels, including the first digit. For the common prefix take trimmed derivatives until the length is zero or one. If this takes \(h\) steps ending at length \(e\), use \(B=\min(N+1,h+e)\). For equal starts take \(B=N+1\).
+\end{itemize}
+
+\focus{A TEST WITH A CONVERSE}{All finite words have their canonical frequencies in \(K\) if and only if
+\[
+        E_N=\sum_{i,j<t}A(i,j)B(i,j)-\frac{(3^{N+1}-1)^2}{2}=o(t^2).
+\]
+A bound \(E_N\le t^{s+o(1)}\), \(1\le s<2\), implies at every cutoff \(m\)
+\[
+        \sup_{l\ge1}\ \sum_{|v|=l}(c_v(m)-m\rho[v])^2\le m^{s+o(1)}.
+\]
+Here \(c_v(m)\) counts starts before \(m\). The uniformity includes lengths larger than \(m\).}
+
+\sub{What sets the size of this sum?}
+Each pair shares \(A\) aligned blocks and agrees at \(B\) stopping depths. Summing squares of the centered counts at every block and depth gives exactly \(E_N\). A prefix is a disjoint union of at most two blocks of each size, with at most two sites left. This passes from the complete sample to every earlier cutoff.
+
+The diagonal forces \(E_N\ge(1/2+o(1))tN^2\). For independent samples of complete labels the reference expectation is \(I_N=(N+1)(t(N+1)-(3^{N+1}-1)/2)\).
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+\hd{Depth}&\hd{Starts}&\hd{Observed sum}&\hd{\(E_N/(tN^2)\)}&\hd{\(E_N/I_N\)}\\
+\midrule
+\PairEnergyRows
+\bottomrule
+\end{tabular}
+\end{center}
+The limits are open. Stopping comparisons at the final observed digit, including on the diagonal, changes the score by a relative \(O(N^{-2})\).
+\source{See \file{stopped_discrepancy.md} and \file{stopped_measurements.md}. The standalone \file{pair_score.py} uses \(O(t\log t)\) operations and linear storage.}
+
+\sheet{Density}{What if just two parities disagree?}{parityenergy}
+At \(T=2^N\) positions \(i<T\), record \(N\) parities
+\[
+              b(i)= (i,S(i),S^2(i),\ldots,S^{N-1}(i))\bmod 2 .
+\]
+Let \(P_j\) count ordered pairs of lists differing at \(j\) places, including the self-pairs at zero. Two normalized sums have a direct connection to ordinary word frequencies.
+\[
+ B_N=\frac{NP_0+2P_2}{N^2T}-1,\qquad
+ A_N=\frac{\sum_j3^{N-j}P_j}{8^N}-1.
+\]
+\focus{TWO SUFFICIENT CONDITIONS}{Both sums are nonnegative for any collection of \(2^N\) binary lists. For these particular lists, either \(B_N\to0\) or \(A_N\to0\) would give every finite word its canonical ordinary frequency. Both estimates are open.}
+
+\sub{Why distance two is special}
+Pick two independent lists from the observed distribution and flip a random coordinate of each. The results can coincide in two ways. Equal inputs need the same flip, of probability \(1/N\). Inputs at distance two need those two flips in either order, of probability \(2/N^2\). Thus \(B_N\) is the relative excess of the resulting collision probability over uniformity. The flip touches any fixed set of coordinates with vanishing probability.
+
+For the second test, a coordinate has weight \(2+(-1)^{x+y}\). Expanding the product expresses \(A_N\) as a sum of squared sign averages, weighted by \(2^{-k}\) for sets of size \(k\). Vanishing forces uniformity on every fixed group of coordinates. The parity theorem then applies.
+
+\sub{A comparison at powers of two}
+Write \(R_j=P_j/(T\binom Nj)\). For independent uniform lists the expected values of \(R_0,R_2\) are \(2-1/T,1-1/T\).
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+\hd{Depth}&\hd{\(R_0\)}&\hd{\(R_2\)}&\hd{One flip \(B_N\)}&\hd{Product \(A_N\)}\\
+\midrule
+\ParityScoreRows
+\bottomrule
+\end{tabular}
+\end{center}
+The computation uses a binary transform and exact integer inversion. It checks all distances, including on the subsets of starts with each possible digit.
+\source{See \file{hamming.md}, \file{hamming_data.md}, \file{data/parity_distances.csv} and \file{verify_hamming.py}.}
+
+\sheet{Density}{Letting both heights move}{chooseheights}
+The original journal asks whether two estimates can hold at the same site. One concerns the entire prefix and the other a short interval around the site. Looking at separate sets of successful positions can hide a failure of their intersection.
+
+\sub{A test on the first \(D_N\) positions of \(W\)}
+Write \(t=\lfloor N/2\rfloor\). An address at depth \(k\) records the digit and the first \(k\) trits of its run history. Use the following two tests at a single position.
+\begin{enumerate}
+\item Some interval of length \(D_k\) inside the prefix contains this position and no other copy of its \(k\)-address.
+\item Its address at depth \(d\) appears at most \(2\cdot3^{N-d}\) times in the whole prefix.
+\end{enumerate}
+The fixed pair is \(k=t,\ d=N\). Allowing a height to move gives \(t-2\le k\le t\) or \(2(t-2)\le d\le N\), always with \(d\ge 2k\). The short test moves both and replaces the local length by \(\lceil D_k/(1.13675)^k\rceil\).
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+\hd{Depth}&\hd{Fixed}&\hd{Move \(d\)}&\hd{Move \(k\)}&\hd{Both}&\hd{Short}\\
+\midrule
+\AdaptRows
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each entry is the fraction of starts satisfying both tests for at least one allowed pair. At even \(N\), holding \(k=t\) forces \(d=N\), so the first two results coincide. A site with nearest other occurrences \(r,s\) of its local address to the left and right has an isolating interval of length \(s-r-1\). At an absent neighbor use the endpoint just outside the sample. This reduces the local search to comparisons of consecutive copies.
+
+\focus{WHAT WOULD SUFFICE}{A positive upper limit of the successful fraction under any one of these rules would imply ergodicity of the canonical law. Transferring that conclusion to the prescribed word requires control of the global multiplicity tail. The high observed fractions alone prove neither step.}
+\source{See \file{adaptive_pairs.md}, \file{adaptive_scan.md} and \file{paired_coverage.md}. For bounds between successive tested sizes see \file{prefix_scales.md}.}
+
+\sheet{Coverage}{A million digits with their addresses}{markedevery}
+For each of the million digits, retain the first \(h\) trits locating it in its successive runs. A record consists of the digits and all these trits. Two occurrences of the same ordinary word can yield different records near the endpoints.
+
+\focus{AN EXACT FINITE FORMULA}{For every integer \(0\le h\le14\), the number of records is
+\[
+        912\,143\,297\,883\,050+2^{33}\big((3/2)^h-1\big).
+\]
+All occur in the classical word with its actual run hierarchy. At \(h=14\), adding the trits at every site creates nearly 2.5 trillion extra records, yet extends the shortest complete prefix by only 733 digits.}
+
+\sub{How much longer is the shortest complete prefix?}
+The unmarked answer for \(K\) is \(31\,518\,785\,096\,253\,057\). The last column gives the number of additional digits needed. The corresponding \(W\) prefixes are shorter by one.
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+\hd{Depth}&\hd{Records}&\hd{Extra records}&\hd{Extra digits}\\
+\midrule
+\MarkedOverview
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{How much information can the addresses add?}
+Let \(w\) be a smooth word of any length and \(Z\) an admissible fully marked record above it. Write \(\rho[w]\) for the canonical probability of its ordinary word. In the stationary reference model a single initial address has probability \(1/D_h\). The joint probability satisfies
+\[
+ \frac1{27}\min\{\rho[w],1/D_h\}
+      \ \le\ \Pr(Z)\ \le\ \min\{\rho[w],1/D_h\}.
+\]
+Thus specifying all the marks costs at most \(\log 27\) additional nats beyond the larger of the two individual information contents. The constant is attained in the classical word.
+
+To count the records, sum placements in the top driver. The initial offset and the driver interval of the touched tiles determine every mark. The two endpoint tiles give exact restrictions on that offset. Summing these lengths by the derivative height and final digit count of the driver gives the entire probability distribution.
+\source{Read \file{marked_first.md}, \file{marked_law.md} and \file{marked_counts.md}. See \file{data/marked_mass.csv} for the entropy and collision probabilities of these records.}
+
+\sheet{Repetitions}{How far can a third of a period reach?}{thirdpower}
+Consider a match of \(n\) digits at displacement \(p\). Requiring \(3n\ge p\) means that the containing word of length \(p+n\) has exponent at least \(4/3\) with this period. It need not be its least period.
+
+\focus{A LAST PERIOD IN A SPECIFIED RANGE}{Exactly 347 positive periods through \(10^{80}\) admit a match of at least one third their length. The last is \(592\,669\). At that period the maximum is \(202\,631\) equal digits and the first copy can start at \(6\,426\,788\,697\,113\) in \(W\).}
+
+\begin{center}
+\begin{tikzpicture}[x=1.84mm,y=1mm]
+\fill[Sea] (0,0) rectangle (20.2631,8);
+\fill[Light] (20.2631,0) rectangle (59.2669,8);
+\fill[Sea] (59.2669,0) rectangle (79.5300,8);
+\node[white] at (10.1315,4) {\sffamily\small\bfseries 202,631};
+\node[Stone] at (39.7650,4) {\sffamily\small 390,038 between copies};
+\node[white] at (69.3984,4) {\sffamily\small\bfseries 202,631};
+\draw[Ink,|<->|] (0,11)--(59.2669,11) node[midway,above]{\sffamily\small Displacement of 592,669 digits};
+\end{tikzpicture}
+\end{center}
+
+\sub{Which periods survive a stronger requirement?}
+The second column bounds \(p\). The last entry in a row is the longest match at its last period. Each row holds separately in the smooth language and in \(W\) and \(K\).
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+\hd{Minimum \(n/p\)}&\hd{Through}&\hd{Periods}&\hd{Last \(p\)}&\hd{Match}\\
+\midrule
+\ThirdRows
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{A bound with no finite upper cutoff}
+The argument descends to small periods, retains only branches where the gap can still be short, and integrates the survivors. For \(p\) beyond the finite exceptions the lower bound on \(p-n\) involves \(p^{19486/19487}\). Its exponent is below one. The table therefore makes no assertion excluding all future \(4/3\) powers.
+
+There are 1,422 different optimal words for the 347 periods in the first row. To see all of them requires the prefix of \(K\) of length \(827\,294\,727\,163\,258\). Seeing one optimal example at every period takes \(345\,189\,141\,983\,837\) digits.
+\source{See \file{four_thirds.md}, \file{third_locations.md} and \file{data/third_ranges.csv}. The exact first positions of the optimal words are included with the code.}
+
+\sheet{Repetitions}{Three copies in the classical sequence}{threes}
+Three copies of a word of length \(n\) start at \(x,x+a,x+p\), with \(0<a<p\). The outer span is \(p\). It is the distance between the first and third starts, so the enclosing segment has length \(p+n\).
+
+\focus{AN EXACT CUTOFF}{Among lengths \(n\le10^{9361}\) in \(K\) with \(p\le50n\), the largest possible \(n\) is \(105\,228\). For the bound \(55n\), the largest through \(10^{8555}\) is \(105\,546\). These lengths also attain the corresponding maxima over all smooth words.}
+
+\sub{Where to read the three copies in \(K=122112\ldots\)}
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+\hd{Length \(n\)}&\hd{First start \(x\), from zero}&\hd{Second offset \(a\)}&\hd{Outer span \(p\)}\\
+\midrule
+\(105\,228\)&\(3\,234\,507\,896\,193\,234\)&\(4\,171\,563\)&\(4\,919\,783\)\\
+\(105\,546\)&\(15\,708\,656\,117\,288\,422\)&\(4\,544\,566\)&\(5\,351\,037\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both readings use the ordinary word index. In each case all digits of the enclosing segment also agree with a separate guarded construction after reversing the word and, in the second case, interchanging the two digits.
+
+\sub{What the full smooth language allows}
+For \(p\le kn\) count the distinct possible spans in the range \(74\,438\le n\) up to the stated endpoint. The last two columns give the greatest length and a span attaining it. The upper exclusions hold in \(K\). Attainment there needs its own check.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+\hd{Factor \(k\)}&\hd{Through \(n\)}&\hd{Spans}&\hd{Largest \(n\)}&\hd{Outer span}\\
+\midrule
+\TripleRows
+\bottomrule
+\end{tabular}
+\end{center}
+Differentiate the common block down to a digit or an unequal pair. Track the cut before the seed back through every integration. The three starts must agree on the seed and every entering color. At least 24 integrations are required. Through a top span of 1,024, there are 5,880 starting cases after the final color symmetries. No case reaches height 34. Bounds on the expansion of longer driver intervals complete the exclusions in the table.
+\source{See \file{triple_returns.md}, \file{triple_spans.md} and \file{verify_triples.py}. The standalone \file{triple_example.py} builds four examples directly.}
+
+\sheet{Repetitions}{What if every entering list returns?}{moveall}
+Pass the first \(n\) letters of \(W\) through a stack of alternating run expansions. At height \(h\) each list of \(h\) entering colors gives a list of outgoing colors. The map permutes the \(2^h\) lists. Let \(m_h(n)\) be the fraction of lists that change.
+
+\focus{A NECESSARY CONDITION FOR CONVERGENCE}{Write \(A\) for the sum of the \(n\) letters and \(h(n)=2\lfloor\log_2 A\rfloor+2\). If the ordinary digit frequency exists, of any value, then
+\[
+                           n\,m_{h(n)}(n)\longrightarrow\infty .
+\]
+This is a test on all color choices for the same prefix. A single returning list cannot decide it.}
+
+\sub{When is the permutation the identity?}
+The first common return at seven levels occurs at length \(26\,172\,842\), for either initial digit convention. At eight levels the same prefix changes 112 of the 256 lists. The first return of every eight-bit list occurs much later, at \(24\,463\,234\,024\,144\) in both words.
+
+\sub{A finite test that controls all greater heights}
+Consider every nonempty prefix through \(D_{28}=45\,753\,584\,909\,922\) in \(W\), and through \(D_{28}+1\) in \(K\). There are 2,671 exceptional prefixes when the two conventions are counted separately. Each moves fewer than a quarter of the lists at height eight. The last two columns give minima on those exceptional prefixes only.
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+\hd{Word}&\hd{Identity at 7}&\hd{Exceptions at 8}&\hd{Moved at 9}&\hd{Moved at 10}\\
+\midrule
+\(W\)&1,362,092&1,325&208 of 512&680 of 1,024\\
+\(K\)&1,362,911&1,346&200 of 512&648 of 1,024\\
+\bottomrule
+\end{tabular}
+\end{center}
+A moved list stays moved under every extension. Thus the fraction moved cannot decrease with height. Checking all the exceptional prefixes at the next height shows that every prefix in the tested range moves at least a quarter of the lists at \emph{every} height from nine on. At the first identity of height eight the moved counts rise from zero to 304 and then 792.
+
+This establishes a uniform statement in the height while the prefix length stays within the tested range. The necessary condition for convergence concerns unbounded prefix lengths.
+\source{See \file{prefix_motion.md}, \file{motion_scan.md}, \file{data/low_motion.csv} and \file{verify_motion.py}.}
+
+\sheet{Density}{Two counts for growing words}{tstops}
+Choose a uniform starting position in the first \(D_N=2\cdot3^N\) sites of \(W\). At height \(h\), read forward up to \(\lfloor6(3/2)^h\rfloor\) digits, stopping earlier if \(h\) trimmed run derivatives give a single digit. Include the sampled start in both counts below. Use \(k=\lfloor N/3\rfloor\).
+\begin{itemize}
+\item \(H_N\) counts matches at height \(N\) anywhere in the sample.
+\item \(h_k\) counts matches at height \(k\) in the same block of \(D_k\) starting positions. Block boundaries are multiples of \(D_k\).
+\end{itemize}
+
+\focus{A SUFFICIENT CONDITION}{Suppose that for every \(\epsilon>0\) there is a fixed \(B\) such that for all sufficiently large \(N\),
+\[
+                    \Pr\{\max(H_N,h_k)>B\}<\epsilon .
+\]
+Then for every length \(l(n)=n^{o(1)}\), the distribution of words of length \(l(n)\) among the first \(n\) starts of \(K\) or \(W\) tends in total variation to its canonical law. This means the largest absolute probability error over \emph{all sets} of such words tends to zero. The hypothesis is open.}
+
+\sub{The two counts in the same prefix}
+A uniform bound on the mean of their sum would suffice. The local distinct column counts distinct words separately for each block and divides their total by \(D_N\).
+\begin{center}\small
+\begin{tabular}{rrrrrrr}
+\toprule
+\(N\)&\(k\)&\hd{Mean \(H_N\)}&\hd{Mean \(h_k\)}&\hd{Local distinct}&\hd{Max \(H_N\)}&\hd{Max \(h_k\)}\\
+\midrule
+\TwoCountRows
+\bottomrule
+\end{tabular}
+\end{center}
+The last row covers \(\TwoStarts\) sites. The counts reuse the same letters from row to row. They give no guarantee for arbitrarily large samples.
+
+\sub{Why aligned blocks work}
+The global test bounds how much a physical prefix can concentrate on rare slots. The cap also bounds the probability that a fair tile is unusually short. One large tile can meet many small blocks, but its length divided by \(D_k\) controls how many. Within each block, repeated copies of a smaller tile repeat all its forward strings at their matching offsets. This transfers the local test to counts within the larger tile.
+\source{See \file{two_blocks.md}, \file{two_measurements.md} and \file{verify_block_stops.py}.}
+
+\sheet{Density}{An estimate inside one tile}{tpools}
+There is also a finite bound using ordinary tiles with no length cap. Mark a physical site in the first \(D_N\) digits of \(W\). Take \(M\) to be the number of complete copies of its \(N\)-tile type. Undo the last \(k\) integrations. Among the resulting letters let \(p(v)\) be the fraction generating the type \(v\) at depth \(k\). Write \(L_i(v)\) for its length after just \(i\) integrations.
+\[
+ R=2^{k+1}\sum_v p(v)^2,\qquad
+ C=\frac1k\sum_{i=0}^{k-1}\frac{E_p L_i^2}{(E_p L_i)^2},
+ \qquad F=C\log R .
+\]
+If the original mark lies in an incomplete tile, give it zero scores. Put \(G=E M\) and \(J=E F\).
+
+\focus{A BOUND FOR THE ENTIRE DISTRIBUTION}{At every prefix length from \(D_N/3\) through \(D_N\), the total variation error for ordinary words of length \(l\) is at most
+\[
+ O\!\left(\left[\frac{(1+G)^2(1+J)(m+1)}{k}\right]^{1/5}
+       +(2/3)^N\right)+(l-1)(2/3)^m
+\]
+for \(0\le m\le k/2\), using lookahead in \(W\). The proof gives explicit parameter choices as well. Bounded \(G,J\) would suffice for all \(\log l=o(k)\).}
+
+\sub{Measuring the inputs}
+Take \(k=\lfloor N/3\rfloor\). The last two columns concern \(F'=C(R-1)\), a rational upper bound for \(F\). The means are weighted by the number of physical sites. An isolated very short driver can give a large maximum.
+\begin{center}\small
+\begin{tabular}{rrrrrrr}
+\toprule
+\(N\)&\(k\)&\hd{Mean \(M\)}&\hd{Mean \(R\)}&\hd{Mean \(C\)}&\hd{Mean \(F'\)}&\hd{Max \(F'\)}\\
+\midrule
+\TwoTileRows
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Why a collision count enters}
+The entropy lost relative to fair bits in the sample \(p\) is at most \(\log R\). In each precursor, replace its final \(m+1\) bits by fresh fair bits. Averaged over the precursor levels, the cost of this change in relative entropy is at most \((m+1)\log R/(k-m)\). The replacement gives exactly uniform \(m\)-slots after weighting by length. Controlling the change in this weighting and sliding overlapping trit windows give the bound above.
+\source{See \file{two_samples.md}, \file{tile_tails.md} and \file{verify_two_samples.py}.}
+
+\sheet{Guide}{How to check the work}{guide}
+The archive contains the original journal in \file{Kolakoski_Continuation} and the additional work in the subdirectory \file{research_2026-12-15}. The proofs are working papers and have not been independently peer-reviewed.
+
+\sub{Reading the collection}
+\begin{itemize}
+\item Open \file{reading/index.html} locally after extracting the archive. It links topics and results to their pages in \file{reading/notes.pdf}, their Markdown sources and associated checks.
+\item Start with \file{README.md} for the main results and \file{claims.tsv} for a list of claims. Each entry distinguishes a proof, a conditional criterion, a finite computation or a combination of these.
+\item Follow \file{REPRODUCE.md} for the larger calculations. The original and continuation checksum lists distinguish the archived files from the new materials.
+\end{itemize}
+
+\sub{Four short checks}
+Run these commands from the research directory with Python 3 and assertions enabled. They use only the standard library.
+\begingroup\small\color{Ink}
+\begin{verbatim}
+python3 -B departures.py --elementary --literal --radius 1/10000
+python3 -B lookup.py 1000000
+python3 -B verify_prediction.py
+python3 -B verify_scales.py
+\end{verbatim}
+\endgroup
+The first command scans the initial segment and uses the supplied interval certificates. The second finds an exact coverage threshold. The last two check the decision formulas and the prefix-sum tables. Rebuilding the largest tables takes considerably more time and memory. Checking a summary against its component tables does not repeat the enumeration that produced the tables.
+
+\sub{Three estimates worth pursuing}
+\begin{enumerate}
+\item Bound the changes in the iterated means at successive powers of two, together with the mean at \(2\cdot3^N\). The argument on page~3 shows the precise order of limits.
+\item Bound the two sums on page~4 for the complete tiles that actually occur. A uniform estimate has to cover rare long tiles as well as repeated short ones.
+\item Control the number of eigenvalues very close to one. The rank test in \file{phase_rank.md} permits some exceptional eigenvalues and targets canonical ergodicity.
+\end{enumerate}
+\focus{THE OPEN QUESTION}{The numerical results give sharp finite examples and fixed tolerances valid forever. A proof that \(\D(n)/n\) tends to zero for the prescribed sequence is still missing.}
+\end{document}

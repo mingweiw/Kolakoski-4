@@ -1,0 +1,3 @@
+Verified all arithmetic identities through N = 27
+Matched drivers, endpoints and distinct counts at all 24 earlier heights.
+Independent upward trit counts match all histogram bins for N=1 through 12.

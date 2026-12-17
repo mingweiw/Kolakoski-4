@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kolakoski · Research index</title>
+<style>
+:root{color-scheme:light;--ink:#162c39;--sea:#006863;--stone:#516773;--line:#cfdbd9;--paper:#f8faf7;--glow:#a8e3d6}
+*{box-sizing:border-box}html{scroll-padding-top:10rem}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main,.width{max-width:1160px;margin:auto;padding-inline:clamp(1.1rem,4vw,3.5rem)}
+header{background:var(--ink);color:white;padding:3.5rem 0 2rem;border-top:5px solid #db664c}
+header .width{display:grid;grid-template-columns:3fr 1fr;gap:2rem;align-items:center}
+h1{font:normal clamp(3rem,6vw,4.9rem)/1.12 Georgia,serif;margin:.65rem 0}
+.eyebrow,.tag{font-weight:650;letter-spacing:.075em;font-size:.8rem;font-variant-numeric:tabular-nums}
+.eyebrow{color:var(--glow);text-transform:uppercase}header p{color:#d9e9ed;font-size:1rem;margin:1.2rem 0;max-width:75ch}
+nav{display:grid;gap:.6rem}nav a{display:block;border-bottom:1px solid #4f6470;padding:.6rem 0;color:white}nav a:hover{color:var(--glow)}
+a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:.24em}a:hover{color:#9d3529}
+h2{margin:2rem 0 .4rem;font:normal clamp(1.45rem,2.8vw,2.2rem)/1.2 Georgia,serif}
+h2 span{color:var(--sea);font:600 .84rem/1.2 system-ui,sans-serif;margin-right:.6rem;vertical-align:middle}
+.intro{margin:0 0 1.4rem;color:var(--stone)}
+.panel{background:#e4eeea;border-bottom:1px solid #bacfca;position:sticky;top:0;z-index:1}
+form{padding:1rem 0 .8rem;display:grid;grid-template-columns:1fr minmax(0,1fr) auto auto;gap:.75rem;align-items:end}
+input,select,button{display:block;width:100%;min-width:0;background:white;border:1px solid #afc6c4;color:var(--ink);font:inherit;padding:.5rem;border-radius:5px;margin:.2rem 0;font-size:.97rem;height:2.65rem}
+button{background:var(--sea);color:white;border-color:var(--sea);cursor:pointer;padding-inline:1.25rem}button:hover{background:#074c49}
+label{font-size:.8rem;color:var(--stone);font-weight:600;min-width:0}input,select{font-weight:400}
+:focus-visible{outline:3px solid #d9843c;outline-offset:.24rem}
+summary{cursor:pointer;color:var(--sea)}.meta{display:flex;gap:1.5rem;align-items:baseline;justify-content:space-between;font-size:.93rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+details{max-width:70ch;color:var(--stone)}details p{margin:.6rem 0}output{font-weight:650}
+[hidden]{display:none!important}section{margin-bottom:3.6rem}article{display:grid;grid-template-columns:minmax(9.5rem,1fr) 4.2fr 5rem;gap:1.5rem;border-top:1px solid var(--line);padding:1.14rem 0}
+h3,p{margin:0}h3{font-size:1.1rem;line-height:1.4;margin-bottom:.24rem}h3 a{color:var(--ink);text-decoration:none}h3 a:hover{text-decoration:underline}
+.tag{color:var(--stone)}.tag span{display:block;font-size:.85rem;font-weight:550;letter-spacing:0;margin-top:.28rem}
+.tag .theorem{color:#006863}.tag .criterion{color:#9d4028}.tag .mixed{color:#384f89}.tag .finite{color:#735521}
+.files{margin-top:.58rem;display:flex;flex-wrap:wrap;gap:.7rem;color:var(--stone);font-size:.82rem;overflow-wrap:anywhere}
+.page{text-align:right;font-size:.9rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+footer{padding:1.6rem 0;border-top:1px solid var(--line);text-align:center}
+@media(max-width:800px){header .width{grid-template-columns:1fr;gap:0}header{padding:2rem 0 1rem}nav{grid-template-columns:1fr 1fr;font-size:.9rem}form{grid-template-columns:1fr 1fr;gap:.3rem .6rem}.panel{position:static}article{grid-template-columns:1fr auto;gap:.35rem}.tag{grid-row:1;grid-column:1}.tag span{display:inline;margin-left:.8rem}.page{grid-row:1;grid-column:2}article>div:nth-child(2){grid-column:1/-1}.meta{display:block}details{margin-top:.45rem}}
+@media print{header{color:var(--ink);background:white;padding:0}.eyebrow,header p{color:var(--ink)}.panel,nav,.meta,footer,.files{display:none}article{break-inside:avoid;grid-template-columns:1fr 4fr 3.5rem}h2{break-after:avoid}body{font-size:10pt}h3{font-size:11pt}}
+</style>
+</head>
+<body id="top">
+<header><div class="width">
+<div><div class="eyebrow">Continued research · December 2026</div>
+<h1>Kolakoski</h1>
+<p>Find a result, open the proof or inspect the calculations. The notes use both W = 221121… and K = 1W. Ordinary half-density of the classical sequence remains open in this work.</p></div>
+<nav><a href="report.pdf">Short report ↗</a><a href="explorer.html">Explore the word ↗</a><a href="notes.pdf">Full reading edition ↗</a><a href="../REPRODUCE.md">Reproduce the checks ↗</a><a href="../claims.tsv">Results table ↗</a></nav>
+</div></header>
+<div class="panel"><div class="width"><form id="filter" role="search">
+<label>Find a topic or script<input type="search" name="term" placeholder="Try density, return or predictor"></label>
+<label>Part<select name="part"><option value="">All parts</option>@@options@@</select></label>
+<label>Kind of result<select name="kind"><option value="">All kinds</option><option value="theorem">Proposed theorem</option><option value="criterion">Conditional test</option><option value="finite">Finite result</option><option value="mixed">Proof and computation</option></select></label>
+<button type="reset">Reset</button></form></div></div>
+<main>
+<div class="meta"><output id="count" aria-live="polite">@@count@@ notes</output>
+<details><summary>How to read the labels</summary>
+<p>A proposed theorem is a mathematical argument for review. A conditional test specifies a sufficient, necessary or equivalent condition. Its use may require an estimate still open.</p>
+<p>Finite results describe a specified search. Proof and computation means a mathematical argument is paired with finite data or a numerical certificate. A check script verifies only the operations it implements. The notes have not been peer-reviewed.</p>
+<p>The title and page number open the full PDF. Source links refer to the extracted files. This index works offline.</p></details></div>
+<p id="empty" hidden>No matching notes. Try a shorter search or reset the filters.</p>
+@@sections@@
+<footer><a href="#top">Return to the beginning ↑</a></footer>
+</main>
+<script>
+const form = document.querySelector('#filter');
+const sections = Array.from(document.querySelectorAll('section'), node => ({
+  node, entries: Array.from(node.querySelectorAll('article'), el => ({
+    el, text: (el.innerText + ' ' + el.id + ' ' + node.querySelector('h2').innerText).toLowerCase()
+  }))
+}));
+function update(){
+  const input = new FormData(form);
+  const terms = input.get('term').toLowerCase().trim().split(/\s+/);
+  const part = input.get('part'), kind = input.get('kind');
+  let visible = 0;
+  for(const group of sections){
+    let count = 0;
+    for(const row of group.entries){
+      const match = (!kind || kind===row.el.dataset.kind) && (!part || part===group.node.dataset.part)
+        && terms.every(w => row.text.includes(w));
+      row.el.hidden = !match;
+      if(match) count++;
+    }
+    group.node.hidden = count===0;
+    visible += count;
+  }
+  document.querySelector('#count').textContent = visible+' of @@count@@ notes';
+  document.querySelector('#empty').hidden = visible>0;
+}
+form.addEventListener('input', update);
+form.addEventListener('reset', () => requestAnimationFrame(update));
+form.addEventListener('submit', e => {e.preventDefault(); update()});
+update();
+</script></body>
+</html>

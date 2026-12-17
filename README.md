@@ -1,1 +1,24 @@
 # Kolakoski-4
+
+The classical Kolakoski word begins `122112122...` and gives the lengths of its own runs. Does the fraction of twos tend to one half? This project develops tests for that conjecture, counts factors of the word, and studies the associated smooth language. **The density question remains open here.**
+
+* [Latest results and ongoing investigations](CHECKPOINTS.md)
+* [Illustrated research report](Kolakoski_Continuation/research_2026-12-15/reading/report.pdf)
+* [Two counts for growing words](Kolakoski_Continuation/research_2026-12-15/reading/blocks.pdf) and [measurements](Kolakoski_Continuation/research_2026-12-15/two_measurements.md)
+* [Counting forward matches](Kolakoski_Continuation/research_2026-12-15/reading/count.pdf) and [stronger density test with nested tiles](Kolakoski_Continuation/research_2026-12-15/persistent_marks.md)
+* [Shortest circles and digit balance](Kolakoski_Continuation/research_2026-12-15/reading/cover.pdf) and [counts through order 300](Kolakoski_Continuation/research_2026-12-15/data/balance.csv)
+* [Three equal blocks](Kolakoski_Continuation/research_2026-12-15/triple_spans.md) and [verified starting positions](Kolakoski_Continuation/research_2026-12-15/data/triple_hits.csv)
+* [Near squares, a nine-page proof](Kolakoski_Continuation/research_2026-12-15/reading/periods.pdf) and [standalone C++17 verifier](Kolakoski_Continuation/research_2026-12-15/period_certificate.cpp)
+* [All notes in one PDF](Kolakoski_Continuation/research_2026-12-15/reading/notes.pdf) and [searchable offline index](Kolakoski_Continuation/research_2026-12-15/reading/index.html)
+* [New research and main results](Kolakoski_Continuation/research_2026-12-15/README.md)
+* [Offline explorer](Kolakoski_Continuation/research_2026-12-15/reading/explorer.html) for digit queries, exact prefix sums and the expansion of a digit. Download the file and open it locally.
+* [Results index with proof status and checks](Kolakoski_Continuation/research_2026-12-15/claims.tsv)
+* [How to check the tables or repeat the computations](Kolakoski_Continuation/research_2026-12-15/REPRODUCE.md)
+* [Original research journal](Kolakoski_Continuation/README.md) and [14 December source archive](Kolakoski_Continuation_2026-12-14.zip)
+
+To check the extracted journal and run a first set of comparisons, use Python 3 with assertions enabled.
+
+```sh
+cd Kolakoski_Continuation/research_2026-12-15
+python3 -B check.py --only counts
+```

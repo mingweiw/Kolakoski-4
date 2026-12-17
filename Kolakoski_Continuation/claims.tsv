@@ -1,0 +1,22 @@
+id	status	statement	source	limitation
+K2-01	proved inequality	Uniform harmonic energy bound for length-weighted address credit	length_credit.md	No lower bound on cumulative credit
+K2-02	proved inequality	Adaptive allowance cost bounded by the mean maximum weight of an increasing sequence	adaptive.md	Actual positive coverage unproved
+K2-03	proved inequality	Sparse distinct credit with a threshold on actual block coverage	sparse_credit.md	Threshold-free constant still open
+K2-04	proved inequality	Summable harmonic test with two intervals chosen separately for each site	interval_credit.md	Divergence at actual sites unproved
+K2-05	conditional obstruction	Linear cap and absence of ordinary half-density force concentration on rare cuts	critical_concentration.md	Requires the stated positive average
+K2-06	conditional obstruction	Power growth of length likelihood on a deterministic subsequence under Q	spikes.md	Uses earlier finite extraction
+K2-07	conditional implication	One-sided moving windows and polynomial local counts suffice	rising.md	Both premises open
+K2-08	conditional obstruction	Information rates of a biased cluster under stronger moving-window assumptions	information.md	Premises open
+K2-09	proved inequality	Two empirical entropy deficits at one pair of heights control every comparable prefix	entropy/Two_Entropies.md	Counting asymptotics unproved
+K2-10	conditional obstruction	Under tight global counts, failure would force exponential repeats at all intermediate scales simultaneously	entropy/Simultaneous_Repetition.md	Tightness and the exclusion of repeats unproved
+K2-11	proved inequality	First later hit bound with a canonical to actual occupancy comparison	entropy/canonical_occupancy.md	The correction cannot be dropped in this proof
+K2-12	proof extending earlier estimates	Exponential character cancellation for merging finite state readers and fixed dependent passes	feedback.md	Uses earlier numerical and analytic geometry. Constant mode excluded
+K2-13	finite computation	D20 harmonic table, independent comparisons through D12	computation/harmonic_check.md	Floating point statistics
+K2-14	finite computation	Exactly five aligned blocks lack complete length credit across heights 14 to 24 in D24	computation/exceptions/analysis.md	Integer comparison and separate deficit calculation
+K2-15	finite computation	D27 global squared-count sum 30504050887130 on 15251194969974 sites	entropy/global_counts.csv	Histograms through depth 12 independently checked directly
+K2-16	open	Ordinary limiting frequency of 2 in the original word equals 1/2	README.md	No proof or counterexample
+K2-17	proved inequality	Infimum over every containing interval agrees up to a k-squared factor with the component cylinder frequency eventually almost surely	entropy/Half_Depth.md	Equality of limiting exponents uses background/985.md
+K2-18	conditional implication	Tight global multiplicity and a positive fraction along a subsequence below the (9/8)^k half-depth threshold give every canonical word frequency	entropy/Half_Depth.md	Both asymptotic count hypotheses open. Uses the earlier dimension and parity results
+K2-19	conditional implication	An iterated limit of original-word window counts equals the component entropy under global tightness	entropy/Iterated_Limit.md	No diagonal rate asserted
+K2-20	finite computation	554161603471 of 564859072962 sites meet the D24 half-depth threshold	entropy/halfdepth/counts.csv	Threshold at k=12 is four
+K2-21	finite computation	14927780850326 sites in D27 have unique local witnesses at one of heights 3 to 6 inside their 17-tile	entropy/local_notes.md	Restricted window search, bounded heights

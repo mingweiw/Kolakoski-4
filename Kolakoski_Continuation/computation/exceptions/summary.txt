@@ -1,0 +1,5 @@
+first worst D14 block 52601, affected D14 blocks 13 of 59049
+uncapped harmonic sum 0.595824422619751735
+worst loss 6.11670182629526367e-06
+mean loss 2.47188090335604875e-10
+minimum harmonic sum 0.59581830591792544

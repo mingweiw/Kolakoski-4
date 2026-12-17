@@ -1,0 +1,9 @@
+All small-prefix masks match explicit sliding windows for 1062882 physical sites.
+k = 3. Exactly 13222447391770 witnessed at this height (86.697779537%).
+At least one height in 3..6 yields 14927780850326 (97.879417840%).
+k = 4. Exactly 12465487394851 witnessed at this height (81.734496342%).
+At least one height in 4..6 yields 13959439275019 (91.530134540%).
+k = 5. Exactly 9630712844514 witnessed at this height (63.147267237%).
+At least one height in 5..6 yields 10273969260800 (67.365011601%).
+k = 6. Exactly 3119469760067 witnessed at this height (20.453936667%).
+At least one height in 6..6 yields 3119469760067 (20.453936667%).

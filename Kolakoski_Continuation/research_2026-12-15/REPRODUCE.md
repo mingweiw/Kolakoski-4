@@ -1,0 +1,985 @@
+# Reproducing the calculations
+
+Use the extracted directory with its parent journal intact. Commands start in **research_2026-12-15**. The quick checks need only Python 3. The tested system was 64-bit Linux with CPython 3.12, GCC 14.2, GNU Make, Bash and OpenMP. Keep assertions enabled throughout. The programs read and write uncompressed CSV unless the file name or command says otherwise.
+
+## Start with the saved tables
+
+~~~sh
+(cd .. && sha256sum --check --quiet SHA256SUMS)
+python3 -B check.py --only counts
+python3 -B check.py
+python3 -B check.py --extended
+~~~
+
+Choose one check command. The last includes longer literal comparisons, extra enumerations of small words, and both million-digit reconstructions. To isolate a failure pass one or more group names after `--only`.
+
+| Group | Main checks |
+|---|---|
+| counts | Journal checksums, reading index, three address censuses, prefix and sign scans, complete-tile moments |
+| bounds | Partition of the state ranges, sample agreement, integer certificates and prefix records |
+| returns | Return tables, fixed stems, lags and physical distances |
+| words | Coverage, first appearances, repeat witnesses, rigidity, prediction, sampling |
+| phases | Spectral witnesses, weighted powers, lifts, group actions, optimal list sizes and canonical random laws |
+| residues | Pair counts, potentials, alternating sums and odd alphabets |
+| lengths | Growth, word counts, pressures, coding rates and inverse profiles |
+
+`check.py` prints the underlying commands. For more detail run a named command from this directory with `--help`. The tests have different force. Reading coverage of the state ranges from a CSV guards against missing pieces. It cannot by itself show that the maximum in every piece is correct. The independent small computations and the selected long replays test the enumeration. The integer bounds downstream of those maxima are independently recomputed. For a theorem with an infinite quantifier, read the argument too.
+
+Some individual queries are inexpensive.
+
+~~~sh
+python3 -B departures.py --elementary --literal --radius 1/10000
+python3 -B lookup.py 1000000
+python3 -B first_repeat.py 1000000000
+python3 -B repeat_at.py 0 1000000
+python3 -B verify_stopping.py --extended
+python3 -B verify_network.py --extended
+python3 -B verify_boundaries.py --extended
+python3 -B verify_split.py --extended
+python3 -B split_law.py
+python3 -B verify_index.py
+python3 -B scale_extension.py
+gzip -dc data/million.txt.gz | python3 -B predict.py encode
+~~~
+
+## Compile and test the enumerators
+
+Run these in Bash. The scratch directory must be on a filesystem large enough for the intended job. Quoted variables below refer to this setup. Binaries and raw files stay outside the journal. The optional `gather` targets require a processor with AVX-512F and support in the compiler.
+
+~~~sh
+set -eo pipefail
+export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2
+S=$PWD
+R=$(mktemp -d)
+B="$R/build"
+mkdir -p "$R/survey" "$R/large" "$R/out"
+make -j2 OUT="$B" all variants
+python3 -B smoke.py --bin "$B"
+# Optional on AVX-512F
+make -j2 OUT="$B" gather
+python3 -B smoke.py --bin "$B" --gather
+~~~
+
+The smoke test constructs small inputs from scratch in a temporary directory. It checks split jobs, independent traversals, alternative data layouts, lengths, automata and the bounds. It is a useful first place to inspect the file formats. Executing the full-height commands below can take **many CPU days**. Allow at least 32 GiB of RAM and about 60 GiB of scratch for one major computation at a time. Storing every intermediate indefinitely can take more. Some native binary files hold arrays of integers in host byte order. Regenerate them on the target machine. A stopped job may leave a valid-looking partial file. Check exit status, coverage of every interval and comparison with the released results.
+
+All later examples use this working directory unless indicated.
+
+~~~sh
+cd "$R"
+function join_tables() {
+  awk 'FNR == 1 && NR > 1 { if ($0 != first) exit 1; next }
+       NR == 1 { first=$0 } { print }' "$@"
+}
+~~~
+
+Concatenate numeric heights **in numerical order**. The `out` directory is for regenerated files. Compare byte for byte when using the same format, for example `cmp out/global.csv "$S/data/global.csv"`. For a verifier with `--write`, use a disposable copy of the research directory with a copy of the data. The switch usually replaces derived tables there. The default mode checks the published output.
+
+## Sibling sign test
+
+The [sibling search](sibling_signs.md) integrates both 2s with one common sequence of entering colors. The first line selects the largest starting height in this edition. The last argument to the executable is a safety limit. For every tree the table must end with no survivors.
+
+~~~sh
+t=$(tail -n1 "$S/data/sibling_signs.csv" | cut -d, -f1)
+"$B/sibling_signs" 1 "$t" 23 61 >out/sibling_signs.csv
+cmp out/sibling_signs.csv "$S/data/sibling_signs.csv"
+"$B/sibling_signs" 1 14 12 39 >siblings14.csv
+head -n"$(wc -l <siblings14.csv)" out/sibling_signs.csv | cmp - siblings14.csv
+python3 -B "$S/verify_siblings.py" --source out/sibling_signs.csv --extended
+"$B/sibling_replay" 16 <out/sibling_signs.csv
+python3 -B "$S/verify_sibling_cost.py"
+python3 -B "$S/verify_bound.py" --stack 12
+~~~
+
+## Periodic path search
+
+The [return test](key_cycles.md) requires different primitive trit words with the same infinite decoded history. These programs compare finite prefixes. The optional last argument `check` follows every tested path forward after decoding backward. The separate replay uses one full literal period and a second decoder for the remaining colors.
+
+~~~sh
+files=()
+for t in $(cut -d, -f1 "$S/data/periodic_paths.csv" | tail -n+2 | uniq); do
+  if ((t<=12)); then a=$t; d=$((t+5)); else a=$((3*t/2)); d=$((t+6)); fi
+  "$B/periodic_paths" "$t" "$a" 63 "$d" 2 check >"period$t.csv"
+  files+=("period$t.csv")
+done
+python3 -B "$S/verify_periodic_paths.py" --extended --merge "${files[@]}" --write --path out/periodic_paths.csv
+cmp out/periodic_paths.csv "$S/data/periodic_paths.csv"
+"$B/periodic_replay" 18 <out/periodic_paths.csv
+python3 -B "$S/verify_packing.py"
+python3 -B "$S/verify_initial.py" --bin "$B/word_index"
+~~~
+
+## Spacing in the smooth language
+
+Run the two searches in [the spacing proof](initial_spacing.md). The first records the **fixed** all-2 phase for every allowed driver. The second calculates distances in the expanded sequence by an independent finite-state search, with cutoffs 13 and 14 on the number of derivatives. Both cutoffs suffice at these lengths.
+
+~~~sh
+n=$(tail -n1 "$S/data/initial_spacing.csv"|cut -d, -f1)
+"$B/initial_spacing" "$n" 17 52 21 4 >out/initial_spacing.csv
+cmp out/initial_spacing.csv "$S/data/initial_spacing.csv"
+python3 -B "$S/verify_spacing.py" --path out/initial_spacing.csv --extended --cap 52
+"$B/spacing_distance" 512 13 27 16 20 >out/spacing_distance.csv 2>direct.count
+"$B/spacing_distance" 512 14 27 12 19 >alt.csv 2>alt.count
+cmp out/spacing_distance.csv alt.csv
+cmp direct.count alt.count
+cmp out/spacing_distance.csv "$S/data/spacing_distance.csv"
+head -n257 out/initial_spacing.csv | cut -d, -f1-3 | cmp - direct.count
+python3 -B "$S/verify_distance.py" --source out/spacing_distance.csv --extended
+~~~
+
+The default Python test stops literal expansion of individual long witnesses at a size threshold. The extended run reaches the full physical gaps. The [chain calculation](initial_chains.md) is a separate exclusion at the origin of the classical word.
+
+The [rectangle search](spacing_rectangles.md) first enumerates intervals in the two endpoint coordinates, then joins compatible colors. At the current size the maximum necessary height is determined by the word lengths. Larger height limits also work. Modes 0, 1 and 2 differ in the traversal of equally spaced cuts. The second command goes back through every saved high return in reverse order.
+
+~~~sh
+n=$(tail -n1 "$S/data/spacing_boxes.csv" | cut -d, -f1)
+"$B/spacing_boxes" "$n" 18 9 1 out/spacing_hits.csv >out/spacing_boxes.csv
+"$B/spacing_replay" 22 out/spacing_hits.csv
+python3 -B "$S/verify_boxes.py" --sweep out/spacing_boxes.csv --hits out/spacing_hits.csv \
+  --extended --write --out out/spacing_large.csv
+for t in spacing_boxes spacing_hits spacing_large; do cmp "out/$t.csv" "$S/data/$t.csv"; done
+python3 -B "$S/verify_distance.py" --extended
+python3 -B "$S/million_pair.py" --digits 400575962 80
+python3 -B "$S/spacing_example.py" --all
+~~~
+
+The last two programs need no data files. The first constructs the million-digit pair. The second checks all the known separations at the longest prefix in each row. For the extra step of finding actual occurrences in the classical sequence, see [lifting and locating spans](#lifting-the-directory-and-locating-spans).
+
+## Error histograms
+
+The [error histogram calculation](error_bins.md) covers all slopes simultaneously. Start with the last included exponent, or reduce it in both runs for a smaller replay. The second scan uses a different word generator and reverses pair enumeration.
+
+~~~sh
+b=$(tail -n1 "$S/data/error_bins.csv" | cut -d, -f1)
+"$B/error_bins" "$b" out/error_hist.csv >out/error_bins.csv
+"$B/error_bins" "$b" reverse_hist.csv reverse >reverse_bins.csv
+cmp out/error_bins.csv reverse_bins.csv
+cmp out/error_hist.csv reverse_hist.csv
+python3 -B "$S/verify_error_bins.py" --extended --ledger out/error_bins.csv \
+  --hist out/error_hist.csv --output out/error_entropy.csv --write
+for f in error_bins error_hist error_entropy; do cmp "out/$f.csv" "$S/data/$f.csv"; done
+~~~
+
+## Mean-square linear fits
+
+The [line calculations](line_scan.md) require dyadic ranges in increasing order. The first command reads the last published exponent. A serial scan at another tile depth checks the first part without using any phase hints. Allow about 3 GiB for depth 25.
+
+~~~sh
+b=$(tail -n1 "$S/data/line_fits.csv" | cut -d, -f1)
+"$B/line_sums" 25 "$b" 10 "$S/data/word_index.bin" >out/line_sums.csv
+cmp out/line_sums.csv "$S/data/line_sums.csv"
+s=$((b < 43 ? b : 43))
+"$B/line_sums" 22 "$s" 10 >serial-lines.csv
+head -n"$(wc -l <serial-lines.csv)" out/line_sums.csv | cmp - serial-lines.csv
+python3 -B "$S/verify_lines.py" --extended --binary "$B/word_index" \
+  --raw out/line_sums.csv --fits out/line_fits.csv --write
+cmp out/line_fits.csv "$S/data/line_fits.csv"
+python3 -B "$S/verify_bound.py" --stack 12
+python3 -B "$S/verify_line.py" --extended
+python3 -B "$S/verify_spread.py" --extended
+python3 -B "$S/verify_entropy_rate.py" --extended
+python3 -B "$S/verify_log_transfer.py" --extended
+~~~
+
+## The odd circles and their rotation trees
+
+The [odd circles](odd_circles.md) have prescribed initial colors. The separate canonical samples in the next section are generated from balanced tours. To reproduce the odd-circle tables, the commands below read the final published cutoffs from the last rows. The direct traversal is a second implementation and becomes expensive at large depths.
+
+~~~sh
+J=$(tail -n1 "$S/data/odd_circles.csv" | cut -d, -f1)
+m=$((J-12))
+"$B/odd_circles" "$m" "$J" >out/odd_circles.csv
+cmp out/odd_circles.csv "$S/data/odd_circles.csv"
+"$B/odd_circles" direct 17 20 >direct17.csv
+head -n19 out/odd_circles.csv | cmp - direct17.csv
+python3 -B "$S/verify_odd_circles.py" --binary "$B/word_index" --depth 19 --write out/odd_matches.csv
+cmp out/odd_matches.csv "$S/data/odd_matches.csv"
+python3 -B "$S/verify_odd_circles.py" --extended --binary "$B/word_index" --depth 20
+"$B/rotation_trees" 12 >out/rotation_trees.csv
+"$B/rotation_replay" 12 >out/rotation_replay.csv
+cmp out/rotation_trees.csv "$S/data/rotation_trees.csv"
+cmp out/rotation_replay.csv "$S/data/rotation_replay.csv"
+python3 -B "$S/verify_rotations.py" --extended
+python3 -B "$S/verify_tree_extensions.py" --extended
+~~~
+
+On AVX-512F the faster equivalent of the first scan is `"$B/odd_gather" "$m" "$J" gather`. Changing the literal split does not change the result. The [key incidence calculation](tree_windows.md) descends from one chosen even height, using the counts of whole child tiles to project to all smaller heights. For the smaller jobs a serial pass compares every entry.
+
+~~~sh
+last=$(tail -n1 "$S/data/tree_incidence.csv" | cut -d, -f1)
+files=()
+for ((j=0; j<=last; ++j)); do
+  r=$(awk -F, -v j="$j" 'NR>1 && $1==j {r=$2/2} END{print r}' "$S/data/tree_incidence.csv")
+  if ((j==24)); then
+    "$B/tree_incidence" 24 14 fold >fwd24.csv
+    "$B/tree_missing" 24 15 28 lost24.csv fold >rev24.csv 2>axes24.log
+    tail -n1 rev24.csv | cmp - <(sed -n '2p' fwd24.csv)
+    { head -n3 rev24.csv; tail -n+2 fwd24.csv; } >incidence24.csv
+    gzip -dc "$S/data/tree_lost24.csv.gz" | cmp - lost24.csv
+    python3 -B "$S/verify_axes.py" --missing lost24.csv --log axes24.log --extended
+  else
+    "$B/tree_incidence" "$j" "$r" fold >"incidence$j.csv"
+  fi
+  if ((j<=22)); then
+    d=$(( r>12 ? 12 : r ))
+    "$B/tree_incidence" "$j" "$d" >"incidence$j.ordinary"
+    awk -F, -v h="$((2*d))" 'NR==1 || $2<=h' "incidence$j.csv" | cmp - "incidence$j.ordinary"
+  fi
+  if ((j<=14)); then
+    "$B/tree_incidence" "$j" "$r" serial | cmp - "incidence$j.csv"
+  fi
+  files+=("incidence$j.csv")
+done
+python3 -B "$S/verify_tree_averages.py" --extended --merge "${files[@]}" --write --path out/tree_incidence.csv
+cmp out/tree_incidence.csv "$S/data/tree_incidence.csv"
+python3 -B "$S/tree_witness.py" --check
+python3 -B "$S/tree_witness.py" --word 22 27 min >out/missing27.txt
+printf 'height,phase,seed,minimum,left,right\n27,248166,1,0,0,0\n' >out/tree27.need
+"$B/first_after" 27 3 234593 out/tree27.need "$((128<<27))" out/tree27.hits out/tree27.cuts
+"$B/first_replay" 27 out/tree27.hits out/tree27.cuts
+grep -Fx '248166,477254170,27115071839454,61294' out/tree27.hits
+"$B/word_index" --k --depth 17 --data "$S/data/word_index.bin" digits 27115071767378 201834 | cmp - out/missing27.txt
+"$B/word_index" --depth 19 --data "$S/data/word_index.bin" digits 27115071767377 201834 | cmp - out/missing27.txt
+~~~
+
+To check the [symmetries](circle_axes.md) and [exceptional words](circle_gaps.md) at round 23, use two reverse scans. The output order for the missing keys can differ, so sort before comparing. The forward comparison assumes the preceding incidence calculation.
+
+~~~sh
+"$B/tree_missing" 23 14 27 out/tree_lost23.csv >rev23.csv 2>axes23.log
+"$B/tree_missing" 23 14 27 folded23.csv fold >alt23.csv 2>axes23b.log
+cmp rev23.csv alt23.csv
+head -n3 incidence23.csv | cmp - rev23.csv
+sort folded23.csv | cmp - <(sort out/tree_lost23.csv)
+cmp out/tree_lost23.csv "$S/data/tree_lost23.csv"
+python3 -B "$S/verify_axes.py" --extended --log axes23.log axes23b.log
+python3 -B "$S/verify_circle_gaps.py" --lost out/tree_lost23.csv --targets miss23.targets
+"$B/span_scan" "$S/data/word_index.bin" miss23.targets 26 9650000000 26 >miss23.hits
+python3 -B "$S/verify_circle_gaps.py" --scan miss23.hits --binary "$B/word_index" --depth 22 --extended
+~~~
+
+## Canonical circular samples
+
+Use the [optimal sample construction](circular.md) for exact canonical probabilities. Read a single copy cyclically. The Python script takes a target window size. The C++ command takes the depth. Both include one final newline. Comparing the decompressed digits avoids any dependence on gzip metadata.
+
+~~~sh
+python3 -B "$S/canonical_cycle.py" 300 > out/circle300.txt
+"$B/circle_census" --digits 11 | cmp - out/circle300.txt
+gzip -dc "$S/data/circle300.txt.gz" | cmp - out/circle300.txt
+python3 -B "$S/count_circles.py" --stop 11
+for h in 10 14 18; do "$B/positive_traces" "$h" 8 > "p$h.csv"; done
+"$B/positive_pairs" 20 10 > p20.csv
+join_tables p10.csv p14.csv p18.csv p20.csv > out/positive_traces.csv
+cmp out/positive_traces.csv "$S/data/positive_traces.csv"
+python3 -B "$S/verify_circles.py" --extended
+~~~
+
+The [window census](circle_census.md) takes a tile height, a driver depth and the corresponding padded minimum. The code refuses to certify a range if any starting cut uses more driver letters. For the longest job, optional final arguments after 5154 give a half-open range of initial phases from 0 to 1024, followed by a batch size. Put every chunk in a separate file and pass the exact partition to the merge command. Partial ranges with missing phases are rejected. To stop at a smaller height, pass the matching upper limit via `--through` to the verifier and omit all higher input files.
+
+~~~sh
+while read -r h d b; do
+  "$B/circle_census" "$h" "$d" "$b" > "window$h.csv"
+done <<'END'
+1 2 5
+2 3 9
+3 5 24
+4 6 37
+5 8 87
+6 10 199
+7 11 300
+8 13 678
+9 15 1527
+10 16 2290
+11 18 5154
+END
+python3 -B "$S/verify_circle_census.py" --extended --merge window{1..11}.csv \
+  --write --table out/circle_census.csv
+cmp out/circle_census.csv "$S/data/circle_census.csv"
+~~~
+
+To locate the four extrema and the three other symmetries of each witness in the actual sequence, use the shipped query directory. The large scanner uses the same near-origin convention as the first-arrival search. For the separate test of first complete prefixes, the ordinary cut files must also be present.
+
+~~~sh
+python3 -B "$S/verify_circle_locations.py" --keys out/extreme.csv
+awk -F, 'NR>1 && $2<=25 {print $2,$3,$4,$5}' out/extreme.csv | \
+  "$B/first_codes" 4000000000 > out/extreme.small
+"$B/span_scan" "$S/data/word_index.bin" out/extreme.csv 26 0 25 first > out/extreme.big
+python3 -B "$S/verify_circle_locations.py" --index "$B/word_index" --depth 24 \
+  --small out/extreme.small --large out/extreme.big --extended
+python3 -B "$S/verify_marked_first.py" --index "$B/word_index" --extended
+~~~
+
+## Counting marked windows
+
+To replay [the mixed length calculation](marked_counts.md), give the last $h$ steps of each length tree no guard letters. The B family begins with a pair and the C family with a singleton. The final scan uses the same central expansion for all 15 marking depths. It takes substantially longer than the comparison of earlier tables.
+
+~~~sh
+mkdir -p "$R/marked"
+(
+  cd "$R/marked"
+  for pair in 1:2 2:4 3:7 4:9 5:12 6:14 7:17 8:20 9:23 10:25 11:28; do
+    h=${pair%:*}
+    j=${pair#*:}
+    d=$((j<24?j:24))
+    "$B/complexity" "$((j-1))" "$((d<j?d:j-1))" "b$h.raw" --literal "$h" >"b$h.csv"
+    "$B/complexity" "$j" "$d" "c$h.raw" --single --literal "$h" >"c$h.csv"
+  done
+  "$B/mixed_lengths" 30 24 14 1000000 C >million.csv
+)
+python3 -B "$S/verify_marked_mass.py" --extended --raw "$R/marked"
+~~~
+
+The default check reads the materialized hinge values in the archive. The extended option also constructs small marked windows on circles. The two implementations of the length sums can be compared at any common depth by collecting the weighted length histogram below the chosen window length minus one. In addition, the verifier compares the exact expected positive parts of the scaled height statistic with the formulas in [the physical length analysis](marked_scales.md).
+
+## Three address counts and prefix extrema
+
+Read [the definitions](censuses.md) before comparing the three experiments. The first pass saves one byte per oriented key through height 31. The long scan builds a sparse index of exact cuts of the height-33 expansion. The independent pass uses that index to reconstruct the last two prefixes, four bits per key. It records early occurrences and higher cuts used in the repeat searches.
+
+~~~sh
+for n in {2..31}; do
+  "$B/global" "$n" "all$n" >"g$n.csv"
+done
+"$B/long_scan" 33 30 survey survey/cuts33.csv >out/prefix.csv
+"$B/wide_counts" 33 29 survey/cuts33.csv all 256 52 >combined33.csv
+for n in 32 33; do
+  awk -F, -v n="$n" 'NR==1 || $1==n' combined33.csv >"g$n.csv"
+done
+for n in 31 32 33; do cmp "g$n.csv" "survey/g$n.csv"; done
+"$B/sign_census" 33 29 --lanes out/prefix_copy.csv survey/cuts33.csv >out/signs.csv
+cmp out/prefix.csv out/prefix_copy.csv
+~~~
+
+For the aligned count, each job owns the blocks **starting** between consecutive cuts. For odd height 33 the block size and threshold agree with height 32. Its calculation can reuse the height-32 results. The two ranges of job numbers overlap at the single cut interval straddling the old endpoint. The option `--after-even` takes only new block starts. Split these half-open ranges further for checkpointing and pass all pieces once to `join_aligned.py`.
+
+~~~sh
+for n in {2..31}; do
+  "$B/aligned" "$n" >"a$n.csv"
+  "$B/nested" "all$n" >"z$n.csv"
+done
+"$B/aligned_lanes" 32 survey/cuts33.csv 0 174763 >large/al32_0.csv
+python3 "$S/join_aligned.py" large/al32_*.csv >a32.csv
+"$B/aligned_lanes" 33 survey/cuts33.csv 174762 524288 --after-even >large/al33_174762.csv
+python3 "$S/join_aligned.py" --prefix a32.csv large/al33_*.csv >a33.csv
+for n in 32 33; do
+  "$B/nested" "all$n.nib" --batch >"z$n.csv"
+done
+python3 "$S/collect.py" --raw . --maxima 33 33 33 --data out
+python3 "$S/type_profile.py" . --max 33 --data out
+~~~
+
+The serial aligned program is simple and slow. A faster equivalent for a large single height is `aligned_lanes` with just the height and a covering cuts file, followed by `join_aligned.py` on its output. To reproduce every witness position use a second index for the smaller heights. The difference between the cut height and the requested height may be at most 19.
+
+~~~sh
+"$B/long_scan" 21 19 survey survey/cuts21.csv >survey/prefix21.csv
+for n in {2..33}; do
+  cuts=survey/cuts33.csv
+  if ((n < 14)); then cuts=survey/cuts21.csv; fi
+  "$B/locate" "$n" "$cuts" out/witnesses.csv >"survey/pos$n.csv"
+done
+join_tables survey/pos{2..33}.csv >out/positions.csv
+~~~
+
+The [adaptive pair census](adaptive_scan.md) uses three local heights and up to six global heights in each prefix. The program writes the nonempty cells without a header. The default last parameter below comes from the shipped summary. The optional third argument of the scanner is a physical batch width. It must be at least twice three to the power of the largest local height.
+
+~~~sh
+mkdir -p "$R/adapt"
+P=$(tail -1 data/adaptive_summary.csv | cut -d, -f2)
+for i in $(seq 6 "$P"); do
+  for w in W K; do
+    "$B/adaptive_scan" "$i" "$w" > "$R/adapt/$w$i.csv"
+    if test "$i" -le 18; then
+      "$B/adaptive_scan" "$i" "$w" "$((2*3**(i/2)+1))" | cmp - "$R/adapt/$w$i.csv"
+    fi
+  done
+done
+python3 -B verify_adaptive.py --input "$R/adapt" --through "$P" --write --out "$R/adapt" --extended
+cmp "$R/adapt/adaptive.csv" data/adaptive.csv
+cmp "$R/adapt/adaptive_summary.csv" data/adaptive_summary.csv
+~~~
+
+For [harmonic coverage](harmonic_caps.md), each height is a separate sweep over the prefix. The first sweep also computes results for shorter prefixes at each completed power of three. The direct command below writes all 650 histograms in height order. The separate group implementation evaluates the smallest five heights over the three largest prefixes.
+
+~~~sh
+"$B/harmonic" 25 > "$R/harmonic.csv"
+"$B/harmonic_groups" 25 17 5 > "$R/groups25.csv"
+awk -F, 'NR==1 || ($2>=23 && $3<=5)' "$R/harmonic.csv" | cmp - "$R/groups25.csv"
+cmp "$R/harmonic.csv" data/harmonic.csv
+python3 -B verify_harmonic.py --extended
+~~~
+
+## Lengths, paired counts and two moments of the observed word
+
+The top count excludes a terminal partial tile. Each descent adds exactly the complete children dictated by the relevant endpoint convention. The paired binary stream for height 31 supplies the cross-checks in [the length calculation](length_moments.md). Separate programs marginalize the top list and measure it against independent length and discrepancy traversals.
+
+~~~sh
+for n in {2..30}; do "$B/paired" "all$n" >"paired$n.csv"; done
+"$B/paired" all31 p31. >paired31.csv
+"$B/phase_certificate" 30 all 31 lengths.csv p31. out/moments31.csv >out/phase_certificate.csv
+"$B/cut_profile" all 31 >cut31.csv
+"$B/observed" all 2 31 24 >observed31.csv
+"$B/cut_profile" all 33 32 --nibbles >cut33.csv
+"$B/observed" all 32 33 25 --nibbles >observed33.csv
+join_tables cut31.csv cut33.csv >out/cut_profile.csv
+join_tables observed31.csv observed33.csv >out/observed.csv
+for n in 32 33; do
+  "$B/wide_moments" "all$n.nib" 25 "extra$n"
+  cp "extra$n.moments.csv" "out/moments$n.csv"
+done
+join_tables paired{2..31}.csv extra{32,33}.paired.csv >out/paired.csv
+join_tables lengths.csv extra{32,33}.lengths.csv >out/lengths.csv
+~~~
+
+The wide traversal works directly from packed orientations. The secondary argument 25 is the split depth for the lookup table. It has no mathematical significance. For small heights the smoke test compares every column with the byte-based program. Compare the auxiliary phase rows with the last columns of `observed.csv`. The separately named `phase_certificate.csv` ends at 30, which is also the cutoff of some of the original calibrations.
+
+## Coverage, frequencies and records of first arrival
+
+Use a **copy** of the research directory for `S` in this and subsequent examples that include `--write`. Keep the supplied auxiliary tables in the copy while rebuilding one family at a time. Rebuilding cross-checked families in isolation can require the others as inputs. The coverage search records cuts close to both ends of each prefix separately. Project the height-33 cuts to lower heights by ordinal. The last driver position follows the last complete tile.
+
+~~~sh
+mkdir -p gaps law series lift again
+for n in {5..33}; do
+  if ((n<=6)); then h=$n; elif ((n<=14)); then h=$((n-1)); else h=$((n-2)); fi
+  end=$(awk -F, -v n="$n" '$1==n {printf "%.0f\n",$3+1}' out/global.csv)
+  p=gaps/$n
+  project=()
+  if ((n < 33)); then project=(--project "$end"); fi
+  "$B/coverage" "$n" "$h" survey/cuts33.csv "$p.missing" "$p.edges" \
+    "${project[@]}" --counts "law/$n.bin" >"$p.report"
+done
+python3 "$S/verify_coverage.py" --write --raw gaps --last 33 --direct 13 --exhaustive 8 --classes 6
+gzip -cd "$S/data/missing.csv.gz" | "$B/verify_ranges" 14
+~~~
+
+`verify_ranges` tests the four extreme inverse words of every missing class by direct integration. `prefix_law` uses the interior counts, the boundary visits and the cutoffs from the smaller coverage calculations. It computes both the law of a sampled window and the list of short classes required for the all-length appearance search.
+
+~~~sh
+awk -F, '$2=="W" && $1>=15 && $1<=33 {print $4,$6}' "$S/data/coverage.csv" >series/input
+"$B/prefix_law" 33 31 1001871 law/33.bin gaps/33.edges law/33.levels \
+  series/input series/33.short law/33.pairs >law/33.law
+python3 "$S/window_law.py" --raw law --N 33 --write
+python3 "$S/window_pairs.py" --raw law --N 33 --write
+python3 "$S/sharp_windows.py" --write
+~~~
+
+For each required height, a first scan records the first occurrence of each requested key. A second program regenerates the driver differently and checks that **all earlier occurrences were excluded**. Its optional outputs measure independent questions on the same interval. The last command of the loop recomputes every end offset.
+
+~~~sh
+for n in {15..33}; do
+  h=$((n-2))
+  p=series/$n
+  { cat "gaps/$n.missing"; awk -F, -v d="$h" '$1==d' series/33.short; } >"$p.need"
+  end=$(awk -F, '$1==2 {print $2+$4}' "gaps/$n.edges")
+  "$B/first_after" "$h" 3 "$end" "$p.need" "$((128<<h))" "$p.hits" "$p.cuts"
+  "$B/first_replay" "$h" "$p.hits" "$p.cuts" "lift/$h.csv" "again/$h.csv" >"$p.report"
+  { echo N,height,phase,seed,minimum,left,right; tail -n+2 "$p.need" | sed "s/^/$n,/"; } |
+    "$B/verify_ranges" 14 --offsets >"$p.margins"
+done
+python3 "$S/appearance.py" --raw series --N 33 --deep --direct 58 --write
+~~~
+
+The first-hit search for the prefix itself uses one key at the small heights. Below height 5 the Python checker enumerates literally. The dyadic and nearby tables have their own small-height generators.
+
+~~~sh
+for h in {1..12}; do
+  "$B/dyadic" "$h" "lift/$h.csv"
+  "$B/raw_early" "$h" 1024 --next "$((64*(1<<h)+4096))" >"again/$h.csv.nearby"
+done
+mkdir -p small
+for h in {5..12}; do
+  n=$h
+  if ((h>=7)); then n=$((h+1)); fi
+  end=$(awk -F, '$1==2 {print $2+$4}' "gaps/$n.edges")
+  p=small/$h
+  printf 'height,phase,seed,minimum,left,right\n%d,%d,2,0,0,0\n' "$h" "$(((2<<h)-2))" >"$p.in"
+  "$B/first_after" "$h" 3 "$end" "$p.in" "$((128<<h))" "$p.hits" "$p.cuts"
+  "$B/first_replay" "$h" "$p.hits" "$p.cuts" - "$p.csv"
+  cp "$p.csv" "again/$h.csv"
+done
+python3 "$S/dyadic.py" --raw lift --height 31 --direct 12 --write
+python3 "$S/verify_clocks.py" --extended --write
+python3 -B "$S/verify_skew.py" --extended --write
+python3 -B "$S/verify_relative.py" --extended
+mkdir -p marg
+for h in {1..28}; do
+  "$B/dyadic" "$h" "marg/$h.csv" "marg/$h.hist"
+  awk -F, -v n="$((h+4))" 'NR==1 || $1==n' "$S/data/dyadic.csv" | cmp - "marg/$h.csv"
+done
+python3 -B "$S/verify_forecast.py" --extended --write --raw marg --top 28
+python3 -B "$S/verify_phase_poisson.py" --write
+python3 -B "$S/verify_count_tails.py" --write
+python3 -B "$S/verify_split_information.py" --write
+python3 "$S/prefix_repeats.py" --raw again --height 31 --write
+python3 "$S/suffix_repeats.py" --raw again --height 31 --write
+~~~
+
+## Parity lists and Hamming distances
+
+For the [exceptional lists](count_tails.md), the first two commands emit all positions for the extreme counts, including all ties. The verifier compares the small run to a literal traversal and the endpoint multiplicities to the separately computed histograms. The index options check the recorded positions again. Drop `--all` to check just the unique list with count 643 in the large sample. Drop `--sums` to check images and digits without the extra 23 individual prefix sums per position.
+
+~~~sh
+"$B/parity_extrema" "$S/data/word_index.bin" 17 11 9 >tiny.csv
+"$B/parity_extrema" "$S/data/word_index.bin" 32 24 22 >top32.csv
+python3 -B "$S/verify_parity_extrema.py" --raw tiny.csv top32.csv --extended \
+  --index "$B/word_index" --depth 23 --all --sums
+~~~
+
+The [pair calculation](hamming_data.md) uses the complete transform through height 28 and splits it into pieces at higher levels. The first program needs about `12 * 2^N` bytes at its last height. The two programs give the same result where they overlap. Run the verifier without `--raw` to read the saved sums instead.
+
+~~~sh
+"$B/parity_spectrum" 2 28 >spec.csv
+"$B/split_spectrum" "$S/data/word_index.bin" 29 26 26 >spec29.csv
+tail -n+2 spec29.csv >>spec.csv
+"$B/split_spectrum" "$S/data/word_index.bin" 30 27 27 >spec30.csv
+tail -n+2 spec30.csv >>spec.csv
+python3 -B "$S/verify_hamming.py" --extended --raw spec.csv
+~~~
+
+## Three equal blocks
+
+[The proof](triple_returns.md) uses the stored smooth-word length histograms, the interval estimates and the exact cut-return table. The following command reproduces the one additional affine length bound and related comparisons. The Python check uses rational arithmetic throughout.
+
+~~~sh
+for h in 9 12 15 17; do
+    "$B/image_charge" "$h" 11 960 970 975 980 985 990 >"out/image$h.csv"
+done
+{ cat out/image9.csv; for h in 12 15 17; do tail -n+2 "out/image$h.csv"; done; } >out/image_charge.csv
+cmp out/image_charge.csv "$S/data/image_charge.csv"
+~~~
+
+For the [finite list](triple_spans.md), the following first enumeration is the expensive step. The input to the first two calls is the same list of even lags. Splitting at 320 gives the row order used for identifiers. For a shorter replay, extract the supplied compressed case table directly into out/threes24.csv and start at the lift.
+
+~~~sh
+awk -F, '$2==24 && $8!=$9 {print $1}' "$S/data/returns.csv" >out/lags24
+"$B/returns" 24 320 --triples 2 <out/lags24 >out/early24.csv
+"$B/returns" 24 1024 --triples 322 <out/lags24 >out/later24.csv
+{ cat out/early24.csv; tail -n+2 out/later24.csv; } >out/threes24.csv
+"$B/triple_lift" 24 42 23 <out/threes24.csv >out/raised24.csv
+"$B/triple_images" 24 34 <out/threes24.csv >out/length3.csv
+"$B/triple_windows" out/threes24.csv <out/raised24.csv >out/windows3.csv
+python3 -B "$S/verify_triples.py" --raw out --extended
+python3 -B "$S/triple_example.py" --all --save out/triple_371402.txt.gz
+~~~
+
+A second driver enumeration accepts every even lag and tests the height-ten trajectories while traversing the prefix tree. On a machine without AVX-512 the ordinary loop runs automatically. Defining KOLA_PORTABLE selects that loop on all systems. The two files should agree after sorting.
+
+~~~sh
+"$B/triple_driver" 24 2 1024 out/driver.audit >out/driver.csv
+LC_ALL=C sort out/driver.csv >out/driver.sorted
+LC_ALL=C sort out/threes24.csv >out/threes.sorted
+cmp out/driver.sorted out/threes.sorted
+~~~
+
+The checks of the exhibited classical positions are much faster than the search. The first command reads the three full blocks for each saved occurrence. The second reconstructs all twenty targets. The last two commands are optional. They scan candidate cuts and write examples to a separate directory for comparison. Additional occurrences are possible as the scanned prefix grows.
+
+~~~sh
+python3 -B "$S/verify_triple_hits.py" --binary "$B/word_index" --extended
+python3 -B "$S/triple_keys.py" out/tri_keys.csv
+"$B/span_scan" "$S/data/word_index.bin" out/tri_keys.csv 26 0 25 >out/tri_hits.csv
+python3 -B "$S/verify_triple_hits.py" --binary "$B/word_index" --keys out/tri_keys.csv --raw out/tri_hits.csv --out out --write
+~~~
+
+## Early cuts, repeated blocks and long comparisons
+
+The medium control at heights 20 and 21 checks the fast algorithm against a direct traversal. The high cuts in `all32.starts` and `all33.starts` and the marker files through height 52 come from `wide_counts` above. The last two heights of the frontier use the early hits. Read [first collisions](first_collisions.md) for the precise stopping rule.
+
+~~~sh
+"$B/wide_counts" 21 17 survey/cuts21.csv all 256 >combined21.csv
+for n in 20 21; do
+  "$B/raw_early" "$n" 256 | cmp - "all$n.starts"
+done
+for n in 21 33; do python3 "$S/near_origin.py" --raw all --height "$n" --write; done
+python3 "$S/frontier.py" --raw again --height 33 --write
+python3 "$S/verify_nearby.py" --raw again --height 31 --size 3000000 --direct 45 --write
+python3 "$S/record_returns.py" --direct 160 --write
+"$B/initial_pairs" 33 52 all pairs.csv spans.csv
+python3 "$S/verify_collisions.py" --raw pairs.csv spans.csv --base 33 --direct 500 --literal 13 --write
+python3 "$S/verify_billion.py" --cuts series/32.cuts series/33.cuts --bin "$B/window_stream" --write
+"$B/sum_queries" 22 17 --powers 9007199254740992 series/32.cuts series/33.cuts >out/scale_orbits.csv
+python3 "$S/verify_scales.py" --raw out/scale_orbits.csv --cuts series/32.cuts series/33.cuts \
+  --bin "$B/sum_queries" --depth 21 --extended
+python3 "$S/verify_bar.py" --cuts series/33.cuts survey/cuts33.csv --bin "$B/window_stream" --write
+~~~
+
+The billion-digit and complementary-word programs stream the digits and compare the copies. The default checks in `check.py` use short witnesses, indices and recorded digests. To extend the orbit table through \(2^{54}\) and reproduce the [portable index](word_index.md), use the same two cut files. The last line also works on its own with the supplied index.
+
+~~~sh
+python3 "$S/scale_extension.py" --bin "$B/sum_queries" --cuts series/32.cuts series/33.cuts --depth 22 --write
+python3 "$S/scale_extension.py" --bin "$B/sum_queries" --cuts series/32.cuts series/33.cuts --depth 21
+python3 "$S/verify_index.py" --source series/33.cuts --bin "$B/word_index" --write --extended
+python3 "$S/verify_index.py" --bin "$B/word_index" --extended
+python3 -B "$S/verify_index_images.py" "$B/word_index" --extended
+~~~
+
+The [repeated-cut scan](iterate_scan.md) can run without any large cut files. The optional directory in these commands provides checked starting phases. The final command compares the supplied table with the separate scan. The program accepts a final argument giving a filename prefix for intermediate tables at powers of two.
+
+~~~sh
+"$B/iterate_extrema" 22 24 128 "$S/data/word_index.bin" >out/short_iterates.csv
+"$B/iterate_extrema" 25 24 64 "$S/data/word_index.bin" >out/iterate_extrema.csv
+python3 "$S/verify_iterate_extrema.py" --extended --path out/iterate_extrema.csv \
+  --also out/short_iterates.csv --binary "$B/word_index" --depth 21
+cmp out/iterate_extrema.csv "$S/data/iterate_extrema.csv"
+~~~
+
+For the [moving cuts](split_search.md) capture both output streams separately. Keep the diagnostics free of timing messages. The last sum query uses an inclusive input ceiling. The rare cases requested by the Python program finish within that ceiling.
+
+~~~sh
+cuts=(series/32.cuts series/33.cuts)
+"$B/split_search" 16777216 30 22 "${cuts[@]}" >out/split_exits.csv 2>out/split_details.csv
+"$B/pair_starts" 16777216 15 22 "${cuts[@]}" >out/split_pairs.csv 2>out/split_starts.csv
+"$B/split_integers" 16777216 25 21 "${cuts[@]}" >out/split_integers.csv
+python3 "$S/verify_split.py" --folder out --request split.req
+"$B/sum_queries" 22 17 --trajectories 9713530965254363 "${cuts[@]}" <split.req >out/split_sums.csv
+python3 "$S/verify_split.py" --folder out --extended --bin "$B/sum_queries" --depth 21 --cuts "${cuts[@]}"
+for f in out/split_*.csv; do cmp "$f" "$S/data/$(basename "$f")"; done
+python3 "$S/split_law.py"
+~~~
+
+As a second pass replace the two depth arguments for each of the first three commands by 26 and 21, 13 and 21, and 22 and 19 respectively. For the second paired detail file retain the header and rows with at least 15 pairs before comparing. The direct tests with small starting positions are part of the smoke suite.
+
+For the lag calculation use the extra output of the height-31 replay.
+
+~~~sh
+python3 "$S/verify_lags.py" --raw again/31.csv.lag --write
+python3 "$S/lag_cuts.py" --cuts series/33.cuts --bin "$B/sum_queries" --write
+"$B/extend_cuts" 31 series/33.cuts "$S/data/lag_cuts.csv" \
+  72981124181 106767878830 109471694522 2 liftcheck >lifted.csv
+python3 "$S/lag_paths.py" --raw lifted.csv --bin "$B/fixed_witness" --write
+~~~
+
+## Lifting the directory and locating spans
+
+Keep the height-31 cuts from the preceding lag calculation. The [directory builder](long_index.md) appends the two lifted intervals to the regular data, puts a bound on the retained step size and constructs the trailer with the reader. The validation checks a selection of the original cut coordinates, including values omitted from the compressed file.
+
+~~~sh
+python3 -B "$S/long_index.py" out/word_index_long.bin liftcheck{1,2}.csv --binary "$B/word_index"
+cmp out/word_index_long.bin "$S/data/word_index_long.bin"
+python3 -B "$S/verify_long.py" "$B/word_index" out/word_index_long.bin liftcheck{1,2}.csv -n 15 --depth 22
+~~~
+
+The [first locations](spacing_positions.md) use the regular index for the full projected scan. The enlarged index is needed for the higher color tests on the much smaller list of survivors. To recheck these locations without the full scan, omit the two C++ search commands and run the verifier against the saved tables with just `--binary "$B/word_index" --depth 22`.
+
+~~~sh
+python3 -B "$S/spacing_targets.py" --extended
+"$B/span_scan" early "$S/data/spacing_targets.csv" 24 1600000000 26 >spEarly.csv
+"$B/span_scan" "$S/data/word_index.bin" "$S/data/spacing_targets.csv" 27 0 26 >spLate.csv
+python3 -B "$S/verify_spans.py" --write --binary "$B/word_index" --depth 22 \
+  --early spEarly.csv --late spLate.csv --out out --index out/word_index_long.bin
+for t in span_hits span_first span_queries; do cmp "out/$t.csv" "$S/data/$t.csv"; done
+~~~
+
+## Larger phase matches and physical records
+
+The height-38 base uses all \(2^{27}\) initial positions. A table depth of 27 controls speed and memory independently of this count. The second step uses the height-31 directory to extend the surviving positions. The full physical replay decodes more than 22 billion digits. Without the binary options the verifiers check the saved tables and their relations.
+
+~~~sh
+idx="$S/data/word_index_long.bin"
+"$B/phase_front" base 38 134217728 27 "$idx" >front38.txt
+"$B/phase_front" extend 55 27 "$idx" front38.txt >front38.csv
+python3 -B "$S/verify_front.py" --binary "$B/phase_front" --raw front38.csv \
+    --query "$B/word_index" --index "$idx"
+python3 -B "$S/verify_higher.py" --pilot 12 --binary "$B/phase_widths"
+python3 -B "$S/verify_higher.py" --source front38.csv --query "$B/word_index" \
+    --index "$idx" --binary "$B/phase_widths" --limit 38034907565647191
+python3 -B "$S/verify_long_pairs.py" --bin "$B/window_stream" --index "$idx"
+python3 -B "$S/height_returns.py" --direct 7
+python3 -B "$S/first_repeat.py" --extended --kind complement --prefix 33354363399333138
+~~~
+
+## Squares and large fractional powers
+
+The [independent single-file program](period_certificate.cpp) uses no data or project headers. Its cutoff is \(10^{100}\). The [full calculation](near_squares.md) reaches \(10^{1500}\) using the longer discrepancy searches in the next section. Keep assertions enabled throughout.
+
+~~~sh
+"$B/period_certificate" >out/three_halves.csv
+cmp out/three_halves.csv "$S/data/three_halves.csv"
+python3 -B "$S/verify_squares.py" --extended
+python3 -B "$S/verify_squares.py" --words 55 | "$B/small_cuts" 17 55 >out/small_cuts.csv
+cmp out/small_cuts.csv "$S/data/small_cuts.csv"
+python3 -B "$S/interval_bounds.py" --extended
+python3 -B "$S/verify_period_lengths.py" --extended \
+  --binary "$B/first_codes" --index "$B/word_index" --search "$B/period_lengths"
+~~~
+
+To repeat the small period search alone, run the next three comparisons. Only the first 256 lags enter the proof. The larger direct search checks the first several lifts independently.
+
+~~~sh
+"$B/period_lengths" 256 >out/period256.csv
+head -n 257 "$S/data/period_lengths.csv" | cmp - out/period256.csv
+"$B/period_lengths" 180 58 | cmp - "$S/data/exception180.txt"
+awk -F, 'NR>1 {print $1,$3}' out/period256.csv | "$B/period_lengths" 256 --peaks >out/peaks.txt
+gzip -dc "$S/data/period_peaks.txt.gz" | awk 'length($1)<=256' | cmp - out/peaks.txt
+~~~
+
+For [matches of at least one third of the displacement](four_thirds.md), the two-input verifier reruns the initial search, compares all recorded cuts with the native lifts and integrates the first 20 steps literally. Its stack and slope inputs are documented immediately below. Running without flags checks the supplied lists and the rational inequalities, including every claimed endpoint.
+
+~~~sh
+python3 -B "$S/verify_thirds.py" --extended --search "$B/period_lengths" \
+  --binary "$B/guarded" --depth 21
+~~~
+
+To find the first occurrences of all 1,422 optimal words, use the regular directory. The targets with height through 26 use direct tables. Higher targets use the projected scan with removal of completed requests. The last command also works without the two scan files, using the saved positions to check all 1,422 words against the index.
+
+~~~sh
+awk -F, 'NR>1 && $2<=26 {print $2,$3,$4,$5}' "$S/data/third_targets.csv" \
+  | "$B/first_codes" 4000000000 >out/third_small.txt
+"$B/span_scan" "$S/data/word_index.bin" "$S/data/third_targets.csv" 27 0 26 first \
+  >out/third_large.csv
+python3 -B "$S/verify_third_hits.py" --index "$B/word_index" --extended \
+  --small out/third_small.txt --large out/third_large.csv
+~~~
+
+## Global discrepancy bounds
+
+The [fixed-cost proof](fixed_cost.md) and [the prefix argument](departures.md) specify which finite maxima are needed. The following examples give one choice of table split for each search. Use `charged` and `folded` on any supported CPU. On the AVX-512 machine, `gather` and `folded_gather` accelerate the same two calculations. Before trying the large search, the following commands suffice for all four small modes and the word-gap bound.
+
+~~~sh
+"$B/smooth_bound" 12 8 240 7 0 2048 2 >out/bound12.csv
+"$B/stack_bound" 12 8 400 7 8 0 4096 2 >out/stack12.csv
+"$B/charged" final 12 8 240 127 7 9 0 2048 2 >out/fixed_bound12.csv
+"$B/charged" stack 12 8 400 381 7 9 0 4096 2 >out/fixed_stack12.csv
+"$B/smooth_bound" 16 8 550 11 0 32768 2 >out/gap_bound16.csv
+"$B/departures" 15 32029 >out/prefix_records.csv
+~~~
+
+The length-based tests at height 28 use two enumeration orders. Compare all ten common columns. The stack test at height 33 covers all entering phases. The height-35 last-row test pairs the two penultimate colors and uses the last-color symmetry. Its input range has length `2^33` and each input yields two outputs, for a total of `2^34` roots before restoring the implicit last color.
+
+~~~sh
+"$B/smooth_bound" 28 11 8192 17 0 134217728 8 >out/bound28.csv
+"$B/bound_batch" 28 11 8192 17 26 0 134217728 8 >out/batch28.csv
+cut -d, -f1-10 out/batch28.csv | cmp - out/bound28.csv
+"$B/charged" stack 33 11 32000 1939030 17 31 0 8589934592 8 >out/fixed_stack33.csv
+function run_last_row() {
+  "$B/folded" 35 11 28000 1454037 17 "$1" "$2" "$3" 8 "$4" --pairs >"part$2.csv"
+}
+run_last_row 31 0 16777216 2
+run_last_row 32 16777216 67108864 2
+run_last_row 32 67108864 2516582400 2
+run_last_row 33 2516582400 8589934592 4
+join_tables part{0,16777216,67108864,2516582400}.csv >all_parts.csv
+{ head -1 all_parts.csv; tail -n+2 all_parts.csv | LC_ALL=C sort -t, -k4,4n; } >out/fixed_bound35.csv
+~~~
+
+For split jobs preserve starts and lengths divisible by `2^20`. The first argument of `run_last_row` controls the memory footprint. The last part uses roughly 16 GiB for the lower lookup table alone. Reduce the split depth to trade memory for time. The sample executables do depth-first expansion with different phase and driver representations. They accept the height, driver depth, denominator, lookup cutoff, optional toll, then any list of endpoint pairs. The following routine takes only the schedule from the released sample. The verifier checks the schedule includes ranges with both extrema.
+
+~~~sh
+function sample_ranges() {
+  local table=$1 program=$2
+  shift 2
+  local ranges=()
+  while IFS=, read -r lo hi; do ranges+=("$lo" "$hi"); done < <(
+    awk -F, 'NR>1 {print $4 "," $5}' "$S/data/$table"_samples.csv)
+  "$B/$program" "$@" "${ranges[@]}" >"out/$table"_samples.csv
+}
+sample_ranges bound12 bound_sample 12 8 240 10
+sample_ranges stack12 stack_sample 12 8 400 10
+sample_ranges fixed_bound12 bound_sample 12 8 240 10 127
+sample_ranges fixed_stack12 stack_sample 12 8 400 10 381
+sample_ranges gap_bound16 bound_sample 16 8 550 13
+sample_ranges bound28 bound_sample 28 11 8192 24
+sample_ranges fixed_stack33 stack_sample 33 11 32000 25 1939030
+sample_ranges fixed_bound35 bound_sample 35 11 28000 26 1454037
+~~~
+
+To verify the released bounds run `python3 -B check.py --only bounds --extended` in the research directory. To regenerate a fitted certificate in the disposable copy after changing the inputs use `tower.py --fit --write` and `mesh.py --fit --write`. Checking the saved rational certificates requires no fitter. The degree-eight arithmetic check can also start with a new enumeration via `python3 "$S/perron.py" --bin "$B/perron"`.
+
+## Other direct enumerations
+
+These use the same binaries. See [the results index](claims.tsv) for the Python verifiers. If a native generator writes a histogram, compare the decompressed text including its header. Gzip timestamps are irrelevant.
+
+~~~sh
+"$B/raw_pairs" 15 >out/raw_pairs.csv
+"$B/raw_pairs" 14 1 --maximal >out/maximal.csv
+"$B/complexity" 30 26 strong.csv >out/strong_levels.csv
+"$B/complexity" 30 26 single.csv --single >out/single_levels.csv
+"$B/complexity" 31 26 single-full.csv --single >out/single-full-levels.csv
+awk -F, 'NR==1 || $1==31' out/single-full-levels.csv >out/single31.csv
+awk -F, 'NR==1 || $1==31' single-full.csv | gzip -n >out/single31_hist.csv.gz
+cmp out/single31.csv "$S/data/single31.csv"
+gzip -cd out/single31_hist.csv.gz | cmp - <(gzip -cd "$S/data/single31_hist.csv.gz")
+python3 "$S/verify_heights.py" --extended
+"$B/seed_hist" 31 28 seed.csv >out/seed_levels.csv
+for stem in single strong seed; do
+  gzip -cd "$S/data/$stem"_hist.csv.gz | cmp - "$stem.csv"
+done
+"$B/odd_pairs" 26 9 >out/odd_pairs.csv
+"$B/alternating" 20 7 >alternating20.csv
+for k in 0 1 2; do "$B/alternating_blocks" 18 26 "$k" >"alt$k.csv"; done
+{ cat alternating20.csv
+  awk -F, '$1+0>20' alt{0,1,2}.csv | LC_ALL=C sort -t, -k1,1n -k2,2n
+} >out/alternating.csv
+~~~
+
+The cut-return enumeration has three implementations, with a common denominator at depth 24. The lifted search can start with a specified first lag. The version using six-letter blocks is preferable for the large lags. The next two generators work on the prescribed driver. The last runs compute the opposite-digit extension of the first-collision search.
+
+~~~sh
+"$B/returns" 24 1024 --blocks 2 >out/returns.csv
+python3 "$S/fixed_stems.py" 24 | "$B/fixed" 54 23 >out/fixed.csv
+"$B/native" 30 survey/cuts33.csv >out/native.csv
+"$B/integrals" 591396796 16 33 28 >out/native_witness.csv
+"$B/distance_fibres" 33 23 "$S/data/lag16_driver.txt" >out/distance_fibres.csv
+"$B/initial_pairs" 33 23 all expanded.csv expanded_spans.csv 48
+python3 "$S/verify_complements.py" --extra expanded.csv expanded_spans.csv \
+  --cuts series/32.cuts series/33.cuts --bin "$B/sum_queries" --write
+~~~
+
+For the deterministic automata bounds leave `BLOCK_SAMPLE_BITS` unset. The small masked runs in the smoke test are for diagnostics. They give no certificate of the full count.
+
+~~~sh
+"$B/prefix_motion" 17 28 >out/prefix_motion.csv
+"$B/prefix_motion" 17 28 --quarter >out/quarter.csv 2>out/quarter.log
+grep '^candidate ' out/quarter.log >out/movement.txt
+"$B/motion_follow" 20 10 <out/movement.txt >out/low_motion.csv
+awk '$5==0' out/movement.txt | "$B/motion_follow" 19 10 >out/identity_moves.csv
+awk -F, 'NR==1 || $4==0' out/low_motion.csv | cmp - out/identity_moves.csv
+python3 -B "$S/verify_motion.py" --extended --data out/prefix_motion.csv --quarter out/quarter.csv --rare out/low_motion.csv
+for table in prefix_motion quarter low_motion; do cmp "out/$table.csv" "$S/data/$table.csv"; done
+unset BLOCK_SAMPLE_BITS
+"$B/automaton_blocks" survey/cuts33.csv 22 11118121133111046 131072 177147 100000 >out/automaton_blocks.csv
+~~~
+
+## Phase graphs and optional searches
+
+The C++ programs below accumulate integer bounds or exact counts, except for the potential proposed by `phase_projection`. That potential is checked via its integer residual. The solver need not return identical coefficients on all machines.
+
+~~~sh
+"$B/phase_powers" 14 96 >out/phase_powers.csv
+"$B/weighted_powers" 14 144 >out/weighted_powers.csv
+"$B/phase_cycles" 20 >out/phase_cycles.csv
+"$B/phase_trace" 17 18 >out/phase_trace.csv
+"$B/phase_projection" 22 | python3 "$S/verify_cochains.py" --raw -
+python3 "$S/verify_transfer.py" --direct 12
+python3 -B "$S/verify_physical_gap.py" --extended
+python3 "$S/phase_edge.py"
+~~~
+
+The last two checks use the released integer matrices. To search again, install NumPy and SciPy in a separate environment. CVXPY and SCS are also needed by `phase_search.py`. The optional numerical gaps can change in the last digits or use a different vector within a multiple eigenspace. A numerical residual alone does not establish that every vector satisfies a proposed inequality.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 "$S/phase_numerics.py" 20 >out/phase_numeric.csv
+python3 "$S/phase_search.py" --out transfer.json
+python3 "$S/verify_transfer.py" --input transfer.json --direct 12
+python3 "$S/phase_edge_search.py" --out edge4.json.gz
+python3 "$S/phase_edge.py" --input edge4.json.gz
+~~~
+
+## Signed trit scores and ordinary factor errors
+
+The [signed scan](orientation_scan.md) compares both orientations sharing the same run positions. For W the output includes signed heights 0 through 26 and one unsigned upper bound. The initial unit for K shifts all right endpoints by one. For K the sweep below checks the same heights. To repeat the initial control without pruning, use parameters 17 0 18 1 0.
+
+~~~sh
+"$B/orientation" 25 0 26 1 15 >out/orientation.csv
+"$B/orientation" 25 0 26 1 18 --initial >out/orientation_k.csv
+"$B/orientation_replay" out/orientation.csv 20
+"$B/orientation_replay" out/orientation_k.csv 21 --initial
+cmp out/orientation.csv "$S/data/orientation.csv"
+cmp out/orientation_k.csv "$S/data/orientation_k.csv"
+"$B/orientation_edge" all33.nib 24 64 >out/orientation_edge.csv
+cmp out/orientation_edge.csv "$S/data/orientation_edge.csv"
+python3 -B "$S/verify_orientation.py" --extended
+~~~
+
+The [factor search](factor_scan.md) compares every ordinary word of any length against the canonical probability. It also tests the difference of even and odd starts. Supply a sufficiently high final level to distinguish all the visited codes. The program checks this property. The alternate traversal uses an independent encoding of the word and visits the occurrences in a different order.
+
+~~~sh
+"$B/factor_scores" 34 37 >out/factor_scores.csv
+"$B/factor_scores" 34 37 --forward >out/second.csv
+cmp out/factor_scores.csv out/second.csv
+"$B/factor_replay" out/factor_scores.csv >out/factor_starts.csv
+python3 -B "$S/verify_factors.py" --extended --data out/factor_scores.csv --starts out/factor_starts.csv --binary "$B/word_index"
+cmp out/factor_scores.csv "$S/data/factor_scores.csv"
+cmp out/factor_starts.csv "$S/data/factor_starts.csv"
+python3 -B "$S/verify_tree.py" --extended
+~~~
+
+## Joint counts of stopping prefixes
+
+Use the setup at the top of the guide. The third argument to the first scanner sets the table depth. A smaller value costs more time. The second scanner makes two passes for each of two cut conventions and emits all three joint histograms.
+
+~~~sh
+"$B/stopping_counts" 0 28 26 >out/stopping_counts.csv
+cmp out/stopping_counts.csv "$S/data/stopping_counts.csv"
+python3 -B "$S/verify_stopping_counts.py" --extended --binary "$B/word_index"
+"$B/joint_stops" 2 23 >out/joint_stops.csv
+cmp out/joint_stops.csv "$S/data/joint_stops.csv"
+python3 -B "$S/verify_joint_stops.py" --extended --show
+python3 -B "$S/verify_stopping.py" --extended
+~~~
+
+## Counting forward matches
+
+The six caps at depth $N$ are the integer parts of $s(3/2)^N$ for $1\le s\le6$. The histogram verifier also checks the summaries against the independent uncapped census, the first-appearance records and the two length trees for the full mass spectrum.
+
+~~~sh
+"$B/capped_words" 0 28 >out/capped_hist.csv
+python3 -B "$S/verify_capped_words.py" --raw out/capped_hist.csv --extended
+python3 -B "$S/verify_single_count.py" --through 8
+python3 -B "$S/verify_persistent.py" --through 9 --overlap 6
+~~~
+
+The last check works with Python alone and a copy of the summary table in the data directory. It also works without the table, in which case it omits the comparisons against archived rows.
+
+## Two counts for whole distributions
+
+The [ordinary tile test](two_samples.md) takes two inclusive depth arguments. The [aligned block test](two_blocks.md) takes the local depth and the final sample depth. Every run emits a header. The [measurements](two_measurements.md) describe the units and bounds for the integer summaries.
+
+~~~sh
+"$B/two_samples" 3 26 >out/two_samples.csv
+cmp out/two_samples.csv "$S/data/two_samples.csv"
+python3 -B "$S/verify_two_samples.py" --path out/two_samples.csv --extended
+for h in $(seq 1 8) ; do
+    last=$((3*h+2))
+    if [ "$last" -gt 26 ]; then last=26; fi
+    "$B/block_stops" "$h" "$last" >"out/block-$h.csv"
+done
+{
+    head -n1 out/block-1.csv
+    for h in $(seq 1 8) ; do tail -n+2 "out/block-$h.csv"; done
+} >out/block_stops.csv
+cmp out/block_stops.csv "$S/data/block_stops.csv"
+python3 -B "$S/verify_block_stops.py" --path out/block_stops.csv --extended
+~~~
+
+## A single pair sum at all block sizes
+
+The [complete pair table](stopped_measurements.md) uses one pass per stopping depth, each of which can be run separately by appending its two inclusive height limits. The independent second program works site by site. Without the two input flags the verifier reads the stored tables. The standalone calculator needs only Python.
+
+~~~sh
+"$B/stopped_pairs" 21 >out/rect21.csv
+"$B/visible_pairs" 15 >out/vis15.csv
+python3 -B "$S/verify_stopped_pairs.py" --raw out/rect21.csv --visible out/vis15.csv --extended
+python3 -B "$S/pair_score.py" 9 --test
+python3 -B "$S/pair_score.py" 9 --full
+~~~
+
+## Offline explorer
+
+The [explorer](reading/explorer.html) runs as a single local HTML file in a browser with BigInt and web workers. It renders a digit block in pages of 64. Downloading the digits writes the whole requested block without a trailing newline. Counts can be saved as CSV. For exact values beyond the safe integer range of spreadsheets, import the large integers as text.
+
+The Python builder embeds the binary directory and local scripts. No separate JavaScript packages are required. Node.js 18 or later can run the optional cross-checks. Use the first command with `--check` to compare an existing page without rewriting it.
+
+~~~sh
+python3 "$S/reading/build_explorer.py"
+node "$S/reading/verify_explorer.cjs" --extended
+~~~
+
+## Reading edition
+
+To produce the separate editions on near squares, the single-count criterion and the two-count criteria, use the same typesetting tools as for the main notes.
+
+~~~sh
+python3 -B "$S/reading/make_periods.py" --work "$R/periods"
+python3 -B "$S/reading/make_count.py" --work "$R/count"
+python3 -B "$S/reading/make_blocks.py" --work "$R/blocks"
+~~~
+
+The documents are readable as Markdown. Typesetting is optional and separate from the mathematical checks. The edition uses Pandoc, XeLaTeX, Noto Serif, Noto Sans and DejaVu Sans Mono. The required TeX packages are listed at the top of the style and report sources. Use a fresh output directory or `--refresh` after editing the conversion rules. Two passes resolve the cross-references.
+
+~~~sh
+python3 "$S/reading/build_book.py" --work "$R/book"
+python3 "$S/reading/index_notes.py" --book "$R/book"
+python3 "$S/reading/report_data.py" "$R/book"
+(cd "$R/book" && for pass in 1 2; do
+  xelatex -interaction=nonstopmode -halt-on-error -no-shell-escape "$S/reading/report.tex"
+done)
+~~~
+
+Place the resulting `notes.pdf`, `report.pdf` and `index.html` together in the `reading` directory of the extracted copy to keep every link in the offline index. Its search and filters run locally.
