@@ -9,7 +9,7 @@ import subprocess
 
 from build_book import HERE,NOTES,address,note,raw
 
-NAMES=["single_count","persistent_marks","band_counts","capped_words"]
+NAMES=["single_count","persistent_marks","band_counts","relative_lengths","capped_words"]
 INTRO=r"""
 \input{book-style.tex}
 \hypersetup{pdftitle={Kolakoski | Counting forward matches},pdfsubject={A sufficient condition for ordinary half-density}}
@@ -44,7 +44,7 @@ Read forward until \(N\) trimmed run derivatives leave one digit or until a cap 
 {\color{Faint}\rule{\linewidth}{.6pt}}\par
 {\sffamily\bfseries\color{Sea}Read the argument}\par
 %LINKS%
-{\small The band test in paper 3 allows a linear scale across a growing set of heights. The archive includes the checks and tables.}\par
+{\small Paper 3 uses random heights. Paper 4 uses one match count and the observed tile lengths.}\par
 """
 
 

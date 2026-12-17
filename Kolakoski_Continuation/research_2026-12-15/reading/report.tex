@@ -1917,6 +1917,39 @@ The proof places each tile's digit excess on sites whose slots determine the tes
 Any growing number of distinct heights suffices if that number replaces \(N\) as the divisor of \(Z\). The paper gives a version for ordinary strings and a separate summability conclusion at \(h=N\) alone.
 \source{See \file{band_counts.md}, \file{data/band_counts.csv} and \file{verify_band_counts.py}.}
 
+\sheet{Density}{How long is the tile at a typical site?}{relativetiles}
+Use the ordinary substring experiment with \(D_N=2\cdot3^N\) starts in \(W\). Count matches of the next \(l_N\) digits at a uniform start \(x\), including that start. Write \(M\) for this global count. The length is
+\[
+ l_N=\min\{\lfloor(3/2)^N\rfloor,\lceil D_N/T_N\rceil\},
+       \qquad T_N=\min\{t:S^N(t)\ge D_N\}.
+\]
+
+\sub{An observation using only cuts}
+Keep the complete \(N\)-tiles, of combined length \(m\). Independently choose \(h\) uniformly from 1 through \(N\). There are \(t_h\) consecutive \(h\)-tiles in the retained prefix. If \(x\) lies in a tile of length \(L_h\), compare it with the mean length of those \(t_h\) tiles. Put \(Y=1\) outside the retained prefix.
+
+\focus{A SUFFICIENT CONDITION}{Ordinary half-density would follow if both
+\[
+             \frac{M}{N}\qquad\hbox{and}\qquad
+                  Y=\frac{L_h}{m/t_h}
+\]
+were tight. This means arbitrarily large fixed thresholds leave arbitrarily small fractions above them for all sufficiently large \(N\). The second quantity needs no further string comparisons.}
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(N\)&\hd{Retained sites}&\hd{Mean \(Y\)}&\hd{Peak \(Y\)}&\hd{Share \(Y>2\)}\\
+\midrule
+\RelativeRows
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each row weights all pairs of a retained site and a height equally. Longer tiles therefore receive more weight. At the last depth, \(\RelativeTail\) of the \(\RelativePairs\) pairs exceed twice the average length.
+
+\sub{Why the comparison helps}
+In an abstract uniform slot, two disjoint parts of a ternary address give the length of the smaller tile and the number of such tiles in its parent. Independence bounds the cost of using an observed mean. A separate subdivision handles very long parents. Under a tight \(M/N\), failure of half-density would force \(Y\) to diverge at almost every height on a positive share of sites along a subsequence. The asymptotic observations are open.
+\source{See \file{relative_lengths.md}, \file{data/relative_lengths.csv} and \file{verify_relative_lengths.py}.}
+
 \sheet{Density}{An estimate inside one tile}{tpools}
 There is also a finite bound using ordinary tiles with no length cap. Mark a physical site in the first \(D_N\) digits of \(W\). Take \(M\) to be the number of complete copies of its \(N\)-tile type. Undo the last \(k\) integrations. Among the resulting letters let \(p(v)\) be the fraction generating the type \(v\) at depth \(k\). Write \(L_i(v)\) for its length after just \(i\) integrations.
 \[

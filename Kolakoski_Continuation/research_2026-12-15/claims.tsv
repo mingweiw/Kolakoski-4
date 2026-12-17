@@ -5,6 +5,7 @@ part	source	status	result_or_question	finite_checks
 1	single_count.md	criterion	Reduces half-density to slow growth in probability of one count of forward strings and proves stability under edits.	verify_single_count.py
 1	persistent_marks.md	criterion	Shows that growth of a single forward count slower than N/log N in probability suffices for ordinary half-density.	verify_persistent.py verify_single_count.py
 1	band_counts.md	criterion	Shows that a stopped match count, normalized for the number of starts and tight on a linear scale across a growing set of heights, suffices for ordinary half-density. Proves a summable discrepancy bound.	verify_band_counts.py verify_single_count.py
+1	relative_lengths.md	criterion	Allows a single linear-scale count of forward matches for half-density if the length of a typical tile stays tight relative to the observed mean at a random height.	verify_relative_lengths.py
 1	two_samples.md	criterion	Tightness of an ordinary tile multiplicity and a local collision score would imply canonical frequencies in total variation for growing word lengths.	verify_two_samples.py
 1	tile_tails.md	criterion	The same observed means give a fifth-root error estimate. Higher moment hypotheses improve this to a fourth root.	verify_two_samples.py
 1	two_blocks.md	criterion	Two capped forward string counts would suffice for all word lengths growing more slowly than every positive power of the prefix size.	verify_block_stops.py

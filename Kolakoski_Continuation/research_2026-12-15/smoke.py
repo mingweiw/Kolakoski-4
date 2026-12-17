@@ -490,6 +490,8 @@ def test(bin_dir, tmp, avx):
     match("raw_pairs", run("raw_pairs", 10), subset("raw_pairs", through(10)))
     match("maximal", run("raw_pairs", 10, 1, "--maximal"), subset("maximal", through(10)))
     match("nested", run("nested", "all10"), subset("nested", only(10)))
+    match("relative tile lengths",run("relative_lengths",13),subset("relative_lengths",through(13)))
+    match("shifted tile lengths",run("relative_lengths",13,"--shifted"),subset("relative_shifted",through(13)))
     match("paired", run("paired", "all10", "p10."), subset("paired", only(10)))
     match("phase_certificate", run("phase_certificate", 9, "all", 10, "lengths", "p10.", "moments"),
           subset("phase_certificate", through(9)))

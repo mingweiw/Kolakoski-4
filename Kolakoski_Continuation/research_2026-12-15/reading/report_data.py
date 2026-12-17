@@ -483,6 +483,24 @@ def measurements(out):
         a.append([str(n),fmt(b),fmt(l),str(L),f"{p/d:.6f}",f"{s/d:.6f}",str(u),str(z)])
     lines("PlainRows",a[-6:])
     number(out,"PlainStarts",d)
+    group={}
+    for v in table("relative_lengths"):
+        r={k:int(z) for k,z in v.items()}
+        group.setdefault(r["N"],[]).append(r)
+    a=[]
+    for n,rows in group.items():
+        m=rows[0]["sites"]
+        assert [r["h"] for r in rows]==list(range(n,0,-1))
+        assert all(r["sites"]==m for r in rows)
+        mean=Fraction(sum(r["tiles"]*r["sum_squares"] for r in rows),n*m*m)
+        maximum=max(Fraction(r["tiles"]*r["maximum"],m) for r in rows)
+        over=Fraction(sum(r["over_two"] for r in rows),n*m)
+        if n in (10,16,20,24) or n>max(group)-3:
+            a.append([str(n),fmt(m),f"{float(mean):.6f}",f"{float(maximum):.6f}",
+                      f"{float(100*over):.5f}"+r"\%"])
+    lines("RelativeRows",a)
+    number(out,"RelativePairs",n*m)
+    number(out,"RelativeTail",sum(r["over_two"] for r in rows))
 
 
 def main():

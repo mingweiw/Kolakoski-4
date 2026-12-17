@@ -1110,6 +1110,28 @@ python3 -B "$S/verify_band_counts.py" --extended
 
 The single-height checker can also run without the summary table, in which case it omits the comparisons against archived rows. The band checker combines the cap summary and the pair table, replays short words independently, and checks both ordinary and shifted tiles.
 
+## A match count and relative tile lengths
+
+The [length test](relative_lengths.md) uses ordinary tiles on the complete part of the sample. Each row of the table counts every height-$h$ tile in that same part. The columns for lengths below half or above two, three and four times the mean count sites, with strict comparisons. The last three columns check counts by key against the earlier paired enumeration. For a short run, replace 27 by 13 and compare just the initial rows.
+
+~~~sh
+"$B/relative_lengths" 27 >out/relative_lengths.csv
+python3 -B "$S/verify_relative_lengths.py" --extended --data out/relative_lengths.csv
+cmp out/relative_lengths.csv "$S/data/relative_lengths.csv"
+~~~
+
+The default build checks a 16-bit count on each addition during the first nine levels from the top. All lower counts use 64 bits. Compile with `-DKOLA_RELATIVE_WIDE` to use 64 bits throughout. In either case retain the assertions. All rows through depth 19 were compared in both modes. An upper count exceeding 65,535 stops the default build before narrowing.
+
+Use the [shifted cut table](data/relative_shifted.csv) for full stopping words in §5 of the same proof. Run
+
+~~~sh
+"$B/relative_lengths" 25 --shifted >out/relative_shifted.csv
+python3 -B "$S/verify_shifted_cuts.py" --extended --data out/relative_shifted.csv
+cmp out/relative_shifted.csv "$S/data/relative_shifted.csv"
+~~~
+
+The two tables have the same columns. Here the retained part starts at site 1. The leading omitted site and the final partial tile are excluded from all length counts. At a first child the shifted convention reverses the emitted digit. This also changes the initial steps used to look up lengths at lower heights. All entering colors at the first shift are 1 because every iterate of the shifted cut map fixes 1. The checker compares the top count and the omitted tail with [the stopping census](data/stopping_counts.csv). It also rebuilds the lengths and key frequencies at all lower heights directly for small depths. The output gives the depth, sites, top tile count, mean uncapped match count, mean and peak of length divided by (3/2)^h, mean and peak of length divided by its observed mean, and peak uncapped match count. The match counts include every starting site.
+
 ## Two counts for whole distributions
 
 The [comparison at two fixed heights](fixed_letters.md) and the [random local height](marked_letter.md) use the same Python check. In extended mode it constructs every slot at depths five through eight, compares both kinds of conditional test and checks projections on overlapping trit strings. The global and local string counts in the fixed version use the same sampling rules as the earlier aligned block calculation.

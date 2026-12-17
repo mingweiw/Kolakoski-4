@@ -2,6 +2,32 @@
 
 The [source journal](Kolakoski_Continuation/README.md) is the extracted 14 December archive. The [continuation](Kolakoski_Continuation/research_2026-12-15/README.md) contains the research since then. Proofs are offered for review. The ordinary half-density conjecture for the classical sequence is still open. Times below are UTC. The [claims table](Kolakoski_Continuation/research_2026-12-15/claims.tsv) distinguishes proposed theorems, conditional tests and finite results. Use the Markdown sources for updates between PDF editions.
 
+## 17 December 2026, 20:34
+
+[Previous checkpoint](https://github.com/mingweiw/Kolakoski-4/commit/b1bf8f150f3f2498c31e14aa09e10f6f7555fcd1) verified through Git and GitHub on `research/continuation-2026-12`. The ordinary half-density problem remains open. The new arguments are proposed for review.
+
+**A global count and the length of a typical tile**
+
+* The [length test](Kolakoski_Continuation/research_2026-12-15/relative_lengths.md) needs only one comparison of forward strings per start. Use either an ordinary length calibrated by iterated prefix sums or a capped stopping word. At a uniform site count matching starts among the first 2·3^N sites. At a second, independently uniform height h between 1 and N, divide the containing tile length by the observed mean length at h in the complete part of the sample. Tightness of the match count divided by N and of this length ratio would imply ordinary half-density. Neither asymptotic estimate is proved here.
+* The argument also works for a full stopping word with no cap if the length comparison uses (3/2)^h. More generally one may use a quantile over growing sets of heights, choose comparison intervals separately at every site and combine several upper heights. A maximal inequality controls all the upper comparisons at once. The [reading edition](Kolakoski_Continuation/research_2026-12-15/reading/count.pdf) includes the proof as paper four.
+* The [ordinary cut table](Kolakoski_Continuation/research_2026-12-15/data/relative_lengths.csv) has 377 rows through N = 27. At that depth 2,387,354,727,140 of 411,782,263,762,536 pairs of a retained site and a height exceed twice the mean. The peak ratio was 2.049353. The earlier [sums of squares](Kolakoski_Continuation/research_2026-12-15/data/moments31.csv) give a mean ratio of 1.27470556 at N = 31. They give no peak at that depth.
+* The [shifted cuts](Kolakoski_Continuation/research_2026-12-15/data/relative_shifted.csv) start at site one. The 324 rows through N = 25 agree with the top cut counts and omitted tails from the [stopping census](Kolakoski_Continuation/research_2026-12-15/data/stopping_counts.csv). At N = 25, over 1,694,577,212,167 retained sites and 25 heights, the mean and peak ratios to the observed mean were 1.165376 and 1.801111. The uncapped match count across all starts averaged 2.000024 with maximum 10.
+* The [first checker](Kolakoski_Continuation/research_2026-12-15/verify_relative_lengths.py) verified 6,551 literal stopping endpoints. Through depth nine it checked the joint distributions of a lower tile type and the full vector of upper lengths, covering 63,120 shifted and 26,324 ordinary combinations. The maximal inequality passed 806 threshold cases. The [second checker](Kolakoski_Continuation/research_2026-12-15/verify_shifted_cuts.py) rebuilt 3,155,134 shifted and 3,155,377 ordinary keys at literal cuts through depth 12. The [guide](Kolakoski_Continuation/research_2026-12-15/REPRODUCE.md) gives the commands.
+* The [report](Kolakoski_Continuation/research_2026-12-15/reading/report.pdf) now has 70 pages. The [collected papers](Kolakoski_Continuation/research_2026-12-15/reading/notes.pdf) have 1,149 pages. The index check verified 362 notes in 13 parts and 3,542 local links.
+
+**Investigations in progress**
+
+All earlier investigations remain open. The finite checks above establish no growth bounds.
+
+| Subject | Status and next checks |
+|---|---|
+| Density | Seek a direct bound on repetitions in the classical word. Can a linear upper bound in probability suffice on its own? Study the simultaneous occurrence of long intermediate tiles and a short parent. Keep the uncapped and ordinary reading problems distinct and continue work on general word frequencies. |
+| Tile measurements | The lower-memory ordinary scan is extending the table to 28. The shifted extension to 27 has started. Compare every overlapping row in both runs. Keep the two ordinary substring experiments, the stopped blocks, rectangles through 22, joint stops, parity replay and depth-33 moments active. |
+| Aligned addresses | The [depth-33 table](Kolakoski_Continuation/research_2026-12-15/data/aligned_jobs33.csv) is verified up to job 412330 exclusive. The next segment covers 412330 to 420522 exclusive. Continue with `--after-even` to 524288 exclusive. |
+| Factors | The larger search `35 38 --forward` is under way. Reproduce the old rows, compare reverse traversal and check the first witnesses. |
+| Coverage and returns | Continue the two coverage passes and the lifted index, the unrestricted height-24 four-return search, the further triple replay and the spacing calculation through lag 8,192. |
+| Full language | Continue paired changes through one million, both length trees through generation 32, endpoint laws and the extended replay of the earlier archive. |
+
 ## 17 December 2026, 19:50
 
 [Previous checkpoint](https://github.com/mingweiw/Kolakoski-4/commit/ce9f62b4c3c7ed8a4a8093146be533bd674903bb) verified through Git and GitHub on `research/continuation-2026-12`. The ordinary half-density question remains open. The new proofs are for review.
