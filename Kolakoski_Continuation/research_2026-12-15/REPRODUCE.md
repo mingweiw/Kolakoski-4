@@ -1175,6 +1175,44 @@ python3 -B "$S/verify_walk_phases.py" --extended --data out/walk_phases.csv
 
 Each new entry is the old entry at the suffix plus the old entry after the inverse permutation. If the old list of values has squared sum $T$, the new squared sum is $8T$ minus the sum of squared differences over both permutations. The program checks this identity at each step. The checker builds the forward permutations by literal integration through input length 13 and compares signed expectations with direct walks from the first 64 positive sites. For a small run use 12 instead of 25 and compare the rows with $h+n\le12$.
 
+### Independently randomized integration colors
+
+The [six-state law](walk_law.md) concerns the random column in which one new fair color is used for every integration. Its [entropy bounds](data/walk_entropy.csv), [endpoint information](walk_information.md), [simultaneous walks](walk_pressure.md) and [horizontal shifts](walk_shift.md) are distinct from the fixed sequence calculations above.
+
+~~~sh
+"$B/walk_entropy" 20 >out/walk_entropy.csv
+cmp out/walk_entropy.csv "$S/data/walk_entropy.csv"
+python3 -B "$S/verify_walk_law.py" --extended --data out/walk_entropy.csv
+python3 -B "$S/verify_walk_law.py" --trits 0202
+python3 -B "$S/walk_moments.py" --through 24 --literal 10 >out/walk_moments.csv
+cmp out/walk_moments.csv "$S/data/walk_moments.csv"
+python3 -B "$S/verify_walk_shift.py" --extended
+python3 -B "$S/verify_walk_shift.py" --digit 2 --trits 100202
+python3 -B "$S/verify_walk_shift.py" --digit 1 --trits 200202 --step -1
+~~~
+
+The entropy computation visits all ternary words separately at every length through the requested one. Its two weighted log sums and final two bounds use scale $2^{52}$. The bounds are on nats per decision. Use length 10 for a short run, keeping just those rows for comparison. The Python verifier reconstructs the integer matrices from literal integrations, compares the trit law against actual paths through seven layers, checks the entropy sums independently through length nine and verifies the enclosure arithmetic for every supplied row. The trit query prints the probability starting from the initial state and from the stationary hidden distribution. It sums over the independent first digit.
+
+In the [collision table](data/walk_moments.csv) the last two columns enclose a Perron root at scale $10^{12}$. Divide that root by $2^{s+1}$ to obtain the exponential rate factor of the probability of $s$ simultaneous walks reaching the same endpoint. The checker also compares the return counts to power sums of literal profiles. To test smaller cases against the saved table run
+
+~~~sh
+python3 -B "$S/walk_moments.py" --check "$S/data/walk_moments.csv"
+~~~
+
+For shifts the input has a digit and trits in order from the nearest parent. To move right supply trits through the first 1 and then a complete 0202. To move left use the first 2 and then 0202. The example gives a factor of two thirds and its reciprocal. The density is the probability of the translated cylinder divided by the original probability. The extended run checks both directions in all shifted tiles through depth nine, including comparison with actual run derivatives. None of these exponents has been assumed for the fixed classical word.
+
+### Resets without randomizing the colors
+
+The [fixed-column argument](walk_fixed.md) gives local translation densities in every endpoint limit of the fair walk, including the one in the prescribed word. It uses a finite certificate at depth 14. The [native table](data/walk_fixed.csv) continues through 17.
+
+~~~sh
+"$B/walk_fixed" 17 >out/walk_fixed.csv
+cmp out/walk_fixed.csv "$S/data/walk_fixed.csv"
+python3 -B "$S/verify_walk_fixed.py" --extended --data out/walk_fixed.csv
+~~~
+
+A case consists of a nonconstant top triple and an entering color at the left shifted cut of every new level. The third column counts cases having at least one path whose endpoint and both following sites all report a reset. The next four columns give the minimum number of such paths, the first minimizing input key, the maximum and the total. The final three columns use just the endpoint, which does not suffice to control later walks. The Python calculation combines shifted tiles as bit sets independently, checking all columns through depth 14. At depth eight it also compares counts from the matrix formula at every position of all three tiles. A short check runs without the extended option.
+
 ## Two counts for whole distributions
 
 The [comparison at two fixed heights](fixed_letters.md) and the [random local height](marked_letter.md) use the same Python check. In extended mode it constructs every slot at depths five through eight, compares both kinds of conditional test and checks projections on overlapping trit strings. The global and local string counts in the fixed version use the same sampling rules as the earlier aligned block calculation.

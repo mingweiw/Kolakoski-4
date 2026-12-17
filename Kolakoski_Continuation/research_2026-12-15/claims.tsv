@@ -8,6 +8,11 @@ part	source	status	result_or_question	finite_checks
 1	relative_lengths.md	criterion	Allows a single linear-scale count of forward matches for half-density if the length of a typical tile stays tight relative to the observed mean at a random height.	verify_relative_lengths.py
 1	cut_walk.md	mixed	The two sides of a boundary give fair digits. Their iterates concentrate on exponentially few sites compared with the reachable interval. Recent conditional histories lose dependence on starting weights.	verify_cut_walk.py
 1	walk_words.md	mixed	A forward reading distinguishes fair boundary paths from every horizontal sampling law. The maximum number of paths between two specified sites has a sharp Fibonacci bound.	verify_walk_words.py
+1	walk_law.md	mixed	Derives a minimal six-state process for greedy addresses with independent integration colors and sides. The trit entropy rate lies between 1.0637931 and 1.0638007 nats.	verify_walk_law.py
+1	walk_information.md	theorem	Determines the typical endpoint information rate in a random hierarchy. Proves exponential concentration and a joint central limit theorem.	verify_walk_law.py
+1	walk_pressure.md	mixed	Uses s squared states to count coincidences of s walks in the same random column. Proves analyticity of the exponential growth rate of the mean power sums.	walk_moments.py verify_walk_law.py
+1	walk_shift.md	theorem	Proves quasi-invariance and conservativity of the random walk law under horizontal shifts. Computes the growth of translation densities and the local dimension on rays.	verify_walk_shift.py
+1	walk_fixed.md	mixed	Every limit of fair endpoint sampling in fixed columns has the same local shift ratios as the randomized law. The horizontal shift is conservative and the density sums grow sublinearly.	verify_walk_fixed.py
 1	two_samples.md	criterion	Tightness of an ordinary tile multiplicity and a local collision score would imply canonical frequencies in total variation for growing word lengths.	verify_two_samples.py
 1	tile_tails.md	criterion	The same observed means give a fifth-root error estimate. Higher moment hypotheses improve this to a fourth root.	verify_two_samples.py
 1	two_blocks.md	criterion	Two capped forward string counts would suffice for all word lengths growing more slowly than every positive power of the prefix size.	verify_block_stops.py

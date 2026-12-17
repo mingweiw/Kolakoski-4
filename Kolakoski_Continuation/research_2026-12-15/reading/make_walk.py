@@ -23,16 +23,16 @@ INTRO=r"""
 Remove the initial 1 of the classical sequence and number the remaining sites from zero. Start at site 1. From site \(i\), look at the run numbered \(i\), counting from zero. Toss a fair coin to visit either its first site or the last site of the preceding run.\par
 \vspace{1mm}
 {\sffamily\bfseries\color{Sea}How sixteen paths reach nine sites}\par
-{\small The circles give the number of paths to each site. Color gives the digit, \textcolor{Coral}{\textbf{1}} or \textcolor{Sea}{\textbf{2}}. Every circle has one child of each color in the next row.}\par
+{\small The circles count paths. Color gives the digit, \textcolor{Coral}{\textbf{1}} or \textcolor{Sea}{\textbf{2}}. Each parent has one child of each color.}\par
 %TREE%
 {\sffamily\bfseries\color{Sea}Which sites attract more paths than average?}\par
-{\small At each step, keep the sites reached by more than the mean number of paths. Compare their share of all sites with their share of all paths. The gap is the total variation distance.}\par
+{\small Compare their share of sites with their share of paths. The gap is the total variation distance.}\par
 %CHART%
 {\small At step 42, just \(19.95\%\) of the sites receive \(81.90\%\) of the paths. We prove the gap tends to one exponentially fast. Ordinary half-density for the original word remains open.}\par
 \vspace{1mm}
 {\color{Faint}\rule{\linewidth}{.6pt}}\par
 %LINKS%
-{\small The second paper shows how to distinguish the two kinds of sampling even when only the string starting at the observed site is available.}\par
+{\small Papers 3–6 randomize colors. Paper 7 returns to fixed columns, including the classical sequence.}\par
 """
 
 
@@ -77,7 +77,7 @@ def main():
     work=a.work.resolve()
     work.mkdir(parents=True,exist_ok=True)
     intro=INTRO.replace("%TREE%",tree()).replace("%CHART%",walk_chart())
-    render(work,["cut_walk","walk_words"],"walk",intro)
+    render(work,["cut_walk","walk_words","walk_law","walk_information","walk_pressure","walk_shift","walk_fixed"],"walk",intro)
 
 
 if __name__=="__main__":

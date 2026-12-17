@@ -56,7 +56,51 @@ def walk_chart():
     return "\n".join(lines)
 
 
+def walk_information(out):
+    from math import log
+    reset=[]
+    for r in table("walk_fixed"):
+        h,n,k,l,i,u,z,t,v,b=map(int,r.values())
+        assert n==6*2**h and 0<=l<=u<=2**h and 0<=k<=t<=n
+        assert (k==n)==(l>0)
+        if h>=10:
+            reset.append(" & ".join(map(fmt,(h,n,k,l,u)))+r"\\")
+    tex(out,"ResetRows","\n".join(reset))
+    rows=list(table("walk_entropy"))
+    assert [int(r["length"]) for r in rows]==list(range(21))
+    coords=[]
+    lines=[r"\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\scriptsize]"]
+    for j in range(1,6):
+        y=4.1-.81*(j-1)
+        lines.append(r"\draw[Stone!22] (14.7,"+str(y)+")--(1.3,"+str(y)+
+                     r") node[left,text=Stone]{\(10^{-"+str(j)+r"}\)};")
+    for r in rows[1:]:
+        n,k,z,a,b,lo,hi=map(int,r.values())
+        assert k==3**n and z==336*4**n and 0<lo<hi
+        x=1.3+13.4*(n-1)/19
+        y=4.1+.81*(1+log10((hi-lo)/2**52))
+        coords.append(f"({x:.4f},{y:.4f})")
+        if n in (1,4,8,12,16,20):
+            lines.append(r"\node[below,text=Stone] at ("+str(x)+",.67) {"+str(n)+"};")
+    assert 10637931*2**52<lo*10**7<hi*10**7<10638007*2**52
+    lines.append(r"\draw[line width=1.2pt,line join=round,Sea] plot coordinates {"+" ".join(coords)+"};")
+    for c in coords:
+        lines.append(r"\fill[Sea] "+c+r" circle (1.55pt);")
+    lines+=[r"\node[text=Stone] at (8,0) {Number of trits};",r"\end{tikzpicture}\end{center}"]
+    tex(out,"InfoChart","\n".join(lines))
+    table_rows=[]
+    for r in table("walk_moments"):
+        s,n,k,j,l,u=map(int,r.values())
+        assert n==s*s and u-l==1
+        if s in (2,3,4,6,8,12,16,20,24):
+            factor=l/(10**12*2**(s+1))
+            val=log(factor)/(1-s)
+            table_rows.append(" & ".join([str(s),str(n),fmt(k),f"{factor:.7f}",f"{val:.6f}"])+r"\\")
+    tex(out,"WalkMoments","\n".join(table_rows))
+
+
 def plot(out):
+    walk_information(out)
     tex(out,"WalkChart",walk_chart())
     walk=[]
     fib = [1,1]

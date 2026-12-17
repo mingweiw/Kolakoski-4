@@ -2000,6 +2000,85 @@ The comparison here uses all reachable sites and all paths from 1. The last colu
 For any fixed start and endpoint, there are at most \(F_{h+1}\) routes, where \(F_1=F_2=1\) are the first two Fibonacci numbers. The test score counts several possible starts and is at most \(2F_{h+1}\) for \(h\ge1\). Both bounds can be attained if one may choose the colors at successive integrations. The proof uses three classes of triples of letters.
 \source{See \file{walk_words.md}, \file{data/walk_words.csv} and \file{verify_walk_words.py}.}
 
+\sheet{Random walks}{What can the endpoint tell us?}{walkinfo}
+Suppose a smooth row is integrated repeatedly. Give each new integration an independent fair starting color. Within this random column make the usual fair choice between the two sides of a boundary. Two paths can diverge and later arrive at the same site.
+
+\focus{INFORMATION PER STEP}{If the colors are known, the final position reveals about \textbf{0.535 bits} per step of the path. For almost every sequence of fair colors and almost every path,
+\[
+             -\frac1n\log p_n^f(X)\longrightarrow h-\log 2,
+             \qquad 1.0637931<h<1.0638007.
+\]
+Here \(p_n^f(X)\) is the probability of reaching the observed site given the colors \(f\), and \(h\) is an entropy rate in natural logarithms.}
+
+\sub{Why six states suffice}
+Start at the endpoint and always choose the rightmost possible parent. One of three symbols records the side of the cut and the parent digit. Write 0 for a left choice with parent 1, 1 for a left choice with parent 2 and 2 for a right choice with parent 2.
+
+At every layer the chosen parent is at most two sites to the right of the actual path. Read from the path to that parent, including both sites. Up to interchanging the digits there are just six possibilities,
+\[
+                        1,\quad 11,\quad 12,\quad 112,\quad 121,\quad 122.
+\]
+These are the hidden states. A rank calculation shows that fewer cannot work. The string 0202 always resets the state. Long strings of 1s can preserve information about what came before them.
+
+\sub{Width of the certified interval for \(h\)}
+The upper bound uses the conditional entropy of the next symbol. The lower bound gives the observer the starting state as well. The vertical scale is logarithmic.
+\InfoChart
+At length 20 the calculation covers all \(3\,486\,784\,401\) strings. The uncertainty in \(h\) is below \(0.000008\). The model uses independently chosen integration colors. At a specified site of the classical word the colors are already determined.
+\source{See \file{walk_law.md}, \file{walk_information.md}, \file{verify_walk_law.py} and \file{data/walk_entropy.csv}.}
+
+\sheet{Random walks}{When paths come back together}{walkcollision}
+Start several walks at the same site. They have independent side choices and share every integration color. How often do they reach the same endpoint?
+
+\focus{TWO WALKS}{Their probability of meeting at time \(n\), averaged over fair colors, is \(a_n/8^n\). Starting with \(a_0=1,\ a_1=4,\ a_2=20\), use
+\[
+                  a_{n+3}=9a_{n+2}-21a_{n+1}+12a_n.
+\]
+The exponential factor per step is approximately \(0.708635\).}
+
+\sub{The configurations that can still meet}
+Walks three sites apart cannot meet again. For two walks this leaves just four possibilities. They are together, adjacent, or two sites apart with the two intervening spacings equal or different. Counting all eight choices of two sides and one color gives a four by four matrix. One linear relation reduces the recurrence to order three.
+
+For \(s\) walks the matrix has \(s^2\) states. If the chance they all meet at step \(n\) is \(B_n(s)\), write \(b_s=\lim_n B_n(s)^{1/n}\). The last column gives \(\log(b_s)/(1-s)\), in nats per step. Larger groups give more weight to sites with many incoming paths.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\hd{Walks}&\hd{States}&\hd{Nonzero entries}&\hd{Factor \(b_s\)}&\hd{Rate}\\
+\midrule
+\WalkMoments
+\bottomrule
+\end{tabular}
+\end{center}
+The bounds on the matrix roots come from ratios of integers. Directly counting paths for all integration choices through ten steps gives the same probabilities as taking powers of the matrices.
+
+\sub{Moving sideways in the same row}
+In the stationary walk law, shifting a mark generally changes probabilities. The reset gives an exact comparison. Take an address starting with digit 2 and the trits 100202. One site to the right the digit is 1 and the trits are 200202. The latter cylinder has two thirds of the original mass, even when both are restricted to the same continuation after the reset.
+\source{See \file{walk_pressure.md}, \file{walk_moments.py}, \file{walk_shift.md} and \file{verify_walk_shift.py}.}
+
+\sheet{Density}{The shift rule survives fixed colors}{fixedwalk}
+Return to the prescribed sequence. Fix every integration color in advance, including the choices in \(W\). Walk with fair side choices from any positive starting index. Consider any limiting probability law of the forward string observed at the endpoint as the walk gets longer.
+
+\focus{A LOCAL RULE SHARED BY ALL LIMITS}{The shift ratios from the random model still apply. For example the probability of digit 1 with trits 200202 equals two thirds of the probability of digit 2 with trits 100202. The same identity holds if both observations also specify an identical string of higher trits. Both probabilities may be zero.}
+
+\sub{The six matrices count actual paths}
+The greedy choice takes the largest available parent at every step. Every competing route stays at most two sites to its left. The six states record the string between the two sites up to exchanging colors. With every color fixed, the same matrices now count routes from each potential ancestor. Seeing 0202 forces all routes through a single site at the corresponding height.
+
+\sub{Why the reset cannot disappear}
+Look fourteen steps ahead. Count the paths whose endpoint and both following sites each report a reset in their own trits. Any later greedy reading will pass through one of these three sites. This protects the observation from all later side choices.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\hd{Steps}&\hd{Cases}&\hd{Cases with a path}&\hd{Least paths}&\hd{Most paths}\\
+\midrule
+\ResetRows
+\bottomrule
+\end{tabular}
+\end{center}
+Each case specifies a top triple and the entering colors. At depth 14 the minimum is positive. Successive disjoint trials thus give an exponentially small chance of missing a reset. A second computation represents the positions by sets of bits and checks all \(98\,304\) cases at this depth.
+
+\sub{What carries over}
+Every limit has a unique two-sided extension almost surely. Moving by any fixed number of sites preserves null sets. Its local probability ratio can be computed from a finite string by reading to a common reset. It remains open whether the walk has a unique limit. Ordinary horizontal sampling gives a different probability law and the ordinary density question remains open.
+\source{See \file{walk_fixed.md}, \file{walk_fixed.cpp}, \file{verify_walk_fixed.py} and \file{data/walk_fixed.csv}.}
+
 \sheet{Density}{An estimate inside one tile}{tpools}
 There is also a finite bound using ordinary tiles with no length cap. Mark a physical site in the first \(D_N\) digits of \(W\). Take \(M\) to be the number of complete copies of its \(N\)-tile type. Undo the last \(k\) integrations. Among the resulting letters let \(p(v)\) be the fraction generating the type \(v\) at depth \(k\). Write \(L_i(v)\) for its length after just \(i\) integrations.
 \[

@@ -2,6 +2,36 @@
 
 The [source journal](Kolakoski_Continuation/README.md) is the extracted 14 December archive. The [continuation](Kolakoski_Continuation/research_2026-12-15/README.md) contains the research since then. Proofs are offered for review. The ordinary half-density conjecture for the classical sequence is still open. Times below are UTC. The [claims table](Kolakoski_Continuation/research_2026-12-15/claims.tsv) distinguishes proposed theorems, conditional tests and finite results. Use the Markdown sources for updates between PDF editions.
 
+## 17 December 2026, 21:59
+
+The [previous checkpoint](https://github.com/mingweiw/Kolakoski-4/commit/b8bb8dbfd68ce536fe8b265df21b732bccbddcd0) was verified by Git and the GitHub reference on the public branch `research/continuation-2026-12`. The ordinary half-density problem remains open. The [seven papers on the boundary walk](Kolakoski_Continuation/research_2026-12-15/reading/walk.pdf) contain proposed proofs for review.
+
+**A shift rule that holds with prescribed colors**
+
+* [Every limiting law of endpoints](Kolakoski_Continuation/research_2026-12-15/walk_fixed.md) of the fair boundary walk in the prescribed word has the same local probability ratios under horizontal shifts. For example moving the mark one site right takes digit 2 and trits 100202 to digit 1 and trits 200202. It multiplies probability by two thirds even after fixing the same higher trits. The rule does not require uniqueness of the limiting law. The sums of the shift densities diverge and grow strictly sublinearly on the logarithmic scale.
+* The proof counts all paths with six matrices. A four-trit string forces all possible routes through one ancestor. The [enumeration](Kolakoski_Continuation/research_2026-12-15/data/walk_fixed.csv) at depth 14 checks 98,304 inputs. For each one at least five of the 16,384 paths force the reset regardless of later choices. A [second calculation](Kolakoski_Continuation/research_2026-12-15/verify_walk_fixed.py) reproduced those counts by concatenating bit sets and checked the matrix formula on 118,098 individual counts. At depth 17 the minimum is 620 among 131,072 paths, over 786,432 inputs.
+
+**A comparison model with independently fair integration colors**
+
+* The [hidden Markov description](Kolakoski_Continuation/research_2026-12-15/walk_law.md) uses exactly six states. A rank test proves minimality and rules out finite memory even though seeing 0202 resets the state. Integration of literal strings verified all 6,560 address probabilities through depth seven. Two complete evaluations of the [integer entropy table](Kolakoski_Continuation/research_2026-12-15/data/walk_entropy.csv) agreed through length 20, with 3,486,784,401 trit words at the last length.
+* With the colors known, the [information in the endpoint](Kolakoski_Continuation/research_2026-12-15/walk_information.md) has a limiting rate between 0.3706459 and 0.3706536 nats per step, or about 0.535 bits. The proof gives exponentially small probabilities of fixed proportional deviations and a central limit theorem under joint sampling.
+* [Coincidence probabilities](Kolakoski_Continuation/research_2026-12-15/walk_pressure.md) of s independent walks in the same random column use a matrix with s squared states. For two paths the probability has exponential factor about 0.708635. The [integer bounds](Kolakoski_Continuation/research_2026-12-15/data/walk_moments.csv) cover 2 to 24 walks, with direct checks of every color list through ten steps. The limiting log power sum per step is analytic for every real nonnegative order.
+* In the [random law](Kolakoski_Continuation/research_2026-12-15/walk_shift.md), the prefix dimension and the growth exponent of the density sums are respectively h/u and (h − log 2)/u for the trit entropy rate h and fair expansion speed u. The [shift calculator](Kolakoski_Continuation/research_2026-12-15/verify_walk_shift.py) checked 114,004 directed moves in all 59,048 addresses through depth nine. The numerical rates for the random law have not been proved for walks in the classical sequence.
+* The short edition has 26 pages. The [report](Kolakoski_Continuation/research_2026-12-15/reading/report.pdf) has 75, with the new results on pages 66–68. The [collected notes](Kolakoski_Continuation/research_2026-12-15/reading/notes.pdf) have 1,174 pages. The index check covered 369 notes in 13 parts and 3,631 local links. The [instructions](Kolakoski_Continuation/research_2026-12-15/REPRODUCE.md) include the two shift examples and commands to regenerate the tables.
+
+**Investigations in progress**
+
+All previous investigations are preserved. Only completed rows are included in the published tables.
+
+| Subject | Current status |
+|---|---|
+| Fixed columns | Determine whether endpoint limits are unique and whether the entropy rate can be identified from the observed path. Investigate the averaging operator on parity lists and its connection with phase graph energies. The same local ratios need not by themselves imply equality of probability laws. |
+| Ordinary frequencies | Continue the single global match count, intermediate tile lengths, upper-parent tails, two-height localization and transfer to ordinary digit and word frequencies. |
+| Tile measurements | Both scans through 28 are running. The [ordinary](Kolakoski_Continuation/research_2026-12-15/data/relative_lengths.csv) and [shifted](Kolakoski_Continuation/research_2026-12-15/data/relative_shifted.csv) tables are certified through 27. Ordinary substring tests, stopped blocks, joint stopping counts, rectangles through 22, parity replay and depth-33 moments continue. |
+| Aligned addresses | The [depth-33 table](Kolakoski_Continuation/research_2026-12-15/data/aligned_jobs33.csv) is verified through job 420521. The next segment covers 420522 through 428713, with 7,000 jobs completed inside that segment. The target remains 524288 exclusive. |
+| Factors and coverage | The forward factor scan with arguments `35 38 --forward` continues. Check earlier rows and perform a reverse comparison with the first witnesses. Both coverage passes and the lifted index remain in progress. |
+| Returns and full language | Continue unrestricted four-return counts at height 24, triple replay, spacing to lag 8,192, paired changes to one million, both length trees through generation 32, endpoint laws and the extended replay of the earlier snapshot. |
+
 ## 17 December 2026, 21:15
 
 The [previous checkpoint](https://github.com/mingweiw/Kolakoski-4/commit/54d23623120e1f8bb2e71ee2442e08ba53fbcb9b) was verified on the public branch `research/continuation-2026-12` using Git and the GitHub reference. The ordinary half-density question remains open. The proofs below are proposed for review.

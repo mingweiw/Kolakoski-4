@@ -202,8 +202,11 @@ def run(group, extended):
                  "verify_local_likelihood.py", "verify_linear_counts.py",
                  "verify_likelihood_bands.py", "verify_relative_lengths.py",
                  "verify_shifted_cuts.py", "verify_cut_walk.py", "verify_walk_words.py",
-                 "verify_walk_phases.py"):
+                 "verify_walk_phases.py", "verify_walk_law.py", "verify_walk_shift.py",
+                 "verify_walk_fixed.py"):
         plain["counts"].append(test + (" --extended" if extended else ""))
+    plain["counts"].append("walk_moments.py --check data/walk_moments.csv" +
+                           (" --through 24 --literal 10" if extended else ""))
     plain["counts"].append("ordinary_test.py " + ("13" if extended else "9") +
                            " --through --check data/plain_tests.csv")
     plain["counts"].append("verify_marked_letter.py --ordinary" + (" --extended" if extended else ""))
