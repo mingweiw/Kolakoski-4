@@ -13,10 +13,10 @@ These sums measure the total relative weight of neighboring sites, counting the 
 **Theorem 1.** For \(\eta\)-almost every ray \(x\) and both signs,
 \[
  \begin{aligned}
-    0.9131 < \frac{L}{\log_2 z_+}
+    0.9133 < \frac{L}{\log_2 z_+}
        &\le\liminf_{r\to\infty}\frac{\log G_\pm(r,x)}{\log r}\\
        &\le\limsup_{r\to\infty}\frac{\log G_\pm(r,x)}{\log r}
-          \le\frac{U}{\log_2 z_-}<0.9151 .                           \tag{1}
+          \le\frac{U}{\log_2 z_-}<0.9149 .                           \tag{1}
  \end{aligned}
 \]
 The same inequalities hold for the sum over the whole interval \([-r,r]\). We give the measure comparison since conditioning on the part of the hierarchy above a tile could in principle change its relative weights considerably.

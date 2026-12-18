@@ -111,7 +111,7 @@ if __name__=="__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data",type=Path,default=DATA/"joint_stops.csv")
     p.add_argument("--raw",type=Path,default=DATA/"stopping_counts.csv")
-    p.add_argument("--through",type=int,default=23)
+    p.add_argument("--through",type=int,default=27)
     p.add_argument("--extended",action="store_true")
     p.add_argument("--show",action="store_true")
     a = p.parse_args()

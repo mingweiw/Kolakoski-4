@@ -18,7 +18,7 @@ INTRO=r"""
 \renewcommand{\SectionNo}{01}
 \renewcommand{\SectionHead}{Counting ordinary substrings}
 \hypertarget{nav}{}\hypertarget{part-01}{}\bookmark[dest=nav,level=0]{Counting ordinary substrings}
-{\color{Sea}\Overline{KOLAKOSKI\enskip / \enskip 17 DECEMBER 2026\enskip / \enskip PROOF FOR REVIEW}}\par
+{\color{Sea}\Overline{KOLAKOSKI\enskip / \enskip 18 DECEMBER 2026\enskip / \enskip PROOF FOR REVIEW}}\par
 \vspace{3mm}
 {\sffamily\bfseries\fontsize{27}{32}\selectfont Counting ordinary substrings}\par
 \vspace{2mm}

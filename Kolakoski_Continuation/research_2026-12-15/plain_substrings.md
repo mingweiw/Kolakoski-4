@@ -1,6 +1,6 @@
 # Two ordinary substrings and one prefix endpoint
 
-17 December 2026 · Proposed proof for review
+18 December 2026 · Proposed proof for review
 
 Here is a test for the classical sequence that compares **fixed numbers of digits** at each of two scales. The measurements use neither a run derivative nor an address. One additional observation locates the sample end among the values of an iterated prefix sum. A second version in §5 uses only the lengths of ordinary matches and deterministic weights.
 
@@ -177,7 +177,8 @@ The [paired tests](data/plain_tests.csv) use \(H=N,\ k=\lfloor N/3\rfloor\). The
 | 24 | 33,555,452 | 16,834 | 25 | 47.474018 | 36.104892 | 125 | 85 |
 | 25 | 67,110,555 | 25,251 | 25 | 47.482206 | 36.104917 | 133 | 85 |
 | 26 | 134,220,177 | 37,876 | 25 | 47.489069 | 36.104897 | 133 | 85 |
+| 27 | 268,438,321 | 56,815 | 38 | 47.490050 | 38.925099 | 133 | 120 |
 
-The last row compares 5,083,731,656,658 starting positions in 387,420,489 blocks. The [sample endpoint](data/global.csv) is the number of complete ordinary tiles plus one if the tail has positive length. The [global count](data/capped_words.csv) is taken from scale one. Through this range the earlier stopping rule never intervenes, as checked from the zero count reaching its singleton threshold.
+The last row compares 15,251,194,969,974 starting positions in 387,420,489 blocks. The [sample endpoint](data/global.csv) is the number of complete ordinary tiles plus one if the tail has positive length. The [global count](data/capped_words.csv) is taken from scale one. Through this range the earlier stopping rule never intervenes, as checked from the zero count reaching its singleton threshold.
 
 For the [local histograms](data/plain_blocks.csv) the [program](plain_blocks.cpp) uses shifted tiles purely to compress the finite calculation. It generates the [guarded words](single_count.md) and verifies they reach the requested length at every offset. Associate to each ordinary word the multiset of all tile types supplying it, repeated once per contributing offset. Words with equal multisets have the same number of occurrences in the complete tiles of any block. Evaluate that sum once per group and add its contribution with the number of words in the group. Finally correct the individual word counts for both partial tiles, combining the two corrections before updating the histogram if a word occurs at both ends. The [checker](verify_plain_blocks.py) compares byte strings directly for small samples, inverts the literal prefix sums at small depths, and checks the groups and the two resulting tables. Running the [conditional tests](verify_marked_letter.py) with `--ordinary` checks the change of integration convention in §3. The finite calculations give no uniform bound on the counts.

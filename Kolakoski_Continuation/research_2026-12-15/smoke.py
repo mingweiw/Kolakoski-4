@@ -506,6 +506,8 @@ def test(bin_dir, tmp, avx):
                           ("verify_walk_eight.py","walk_eight")):
         subprocess.run([sys.executable,"-B",HERE/verify,"--binary",bin_dir/binary],
                        check=True)
+    subprocess.run([sys.executable,"-B",HERE/"verify_recurrence.py","--through","6",
+                    "--bin",bin_dir],check=True)
     match("all colors",run("walk_reach",5,18),subset("walk_reach",through(5)))
     match("all colors direct",run("walk_reach",5,18,"--direct"),
           subset("walk_reach",through(5)))

@@ -94,7 +94,7 @@ def run(group, extended):
                   "split_law.py", "verify_index.py", "scale_extension.py", "verify_initial.py",
                   "verify_stabilized.py", "verify_unbounded.py",
                   "verify_spread.py", "verify_line.py", "verify_prediction.py",
-                  "verify_sequential.py", "verify_sampling.py", "verify_iterates.py"],
+                  "verify_sequential.py", "verify_sampling.py", "verify_iterates.py", "verify_missing34.py"],
         "phases": ["verify_phase.py", "verify_trace.py", "verify_weighted.py", "verify_decay.py",
                    "verify_group.py", "verify_probes.py", "verify_motion.py",
                    "verify_orbits.py", "verify_haar.py", "verify_conjugacy.py",
@@ -205,7 +205,7 @@ def run(group, extended):
                  "verify_walk_phases.py", "verify_walk_law.py", "verify_walk_shift.py",
                  "verify_walk_fixed.py", "verify_walk_matches.py", "verify_walk_typical.py",
                  "verify_walk_reach.py", "verify_padded.py", "verify_walk_eight.py",
-                 "verify_walk_limits.py"):
+                 "verify_walk_limits.py", "verify_recurrence.py", "verify_partial_walk.py"):
         plain["counts"].append(test + (" --extended" if extended else ""))
     plain["counts"].append("walk_moments.py --check data/walk_moments.csv" +
                            (" --through 24 --literal 10" if extended else ""))

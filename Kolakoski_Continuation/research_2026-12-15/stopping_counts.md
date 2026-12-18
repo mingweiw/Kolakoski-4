@@ -1,6 +1,6 @@
 # Counting repeated stopping prefixes at the same site
 
-17 December 2026 · Exact finite computations
+18 December 2026 · Exact finite computations
 
 Take \(W=221121\ldots\), \(D_N=2\cdot3^N\) and use the [two forward observations](stopping_test.md) at sites \(0\le x<D_N\). The strings used for comparison can continue past the cutoff. Throughout this note the code \(V\) at depth \(N\) means \(V_{N+1}\). The three observations are
 
@@ -50,6 +50,14 @@ At \(N=23,k=11\) the original threshold is 3 and the relaxed one is 4. Among \(1
 | U | 63,707,634,504 | 67,954,296,545 | 25,475,310,181 |
 | C | 63,698,579,852 | 67,949,546,825 | 25,470,558,415 |
 | V | 107,124,172,820 | 109,130,269,983 | 63,633,161,158 |
+
+At \(N=27,k=13\), the thresholds become 4 and 5. The [joint table](data/joint_stops.csv) includes all \(15,251,194,969,974\) starts for each rule at this depth.
+
+| Rule | \(g=1,\ m\le4\) | \(g=1,\ m\le5\) | \(g=m=1\) |
+|---|---:|---:|---:|
+| U | 5,503,007,055,597 | 5,588,743,616,911 | 2,064,029,917,272 |
+| C | 5,502,853,756,007 | 5,588,710,320,838 | 2,063,771,299,773 |
+| V | 8,830,917,914,241 | 8,856,868,351,113 | 5,150,357,500,182 |
 
 For the ergodicity part of [the test](stopping_test.md), the column for a unique global occurrence and the allowed local count is especially useful. Even a positive upper limit of its fraction would suffice. A bound at the final measured depth alone does not imply this. The transfer to the prescribed word then also requires control of the global upper tail.
 

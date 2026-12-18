@@ -569,6 +569,16 @@ python3 "$S/verify_coverage.py" --write --raw gaps --last 33 --direct 13 --exhau
 gzip -cd "$S/data/missing.csv.gz" | "$B/verify_ranges" 14
 ~~~
 
+The separate [height-32 forward census](coverage.md#6-forward-census-at-the-next-prefix) for prefix parameter 34 uses the two saved directories. The short check reads the compressed file. Repeating the scan costs several gigabytes of memory and a long traversal.
+
+~~~sh
+python3 -B "$S/verify_missing34.py"
+"$B/cover32" "$S/data/word_index.bin" "$S/data/word_index_long.bin" 32 >out/missing34.csv
+gzip -dc "$S/data/missing34_forward.csv.gz" | cmp - out/missing34.csv
+~~~
+
+To replay in reverse, append `reverse` after `32`, save to a separate file and compare it to the forward output. The full reverse traversal remains unfinished.
+
 `verify_ranges` tests the four extreme inverse words of every missing class by direct integration. `prefix_law` uses the interior counts, the boundary visits and the cutoffs from the smaller coverage calculations. It computes both the law of a sampled window and the list of short classes required for the all-length appearance search.
 
 ~~~sh
@@ -1127,7 +1137,7 @@ Use the setup at the top of the guide. The third argument to the first scanner s
 "$B/stopping_counts" 0 28 26 >out/stopping_counts.csv
 cmp out/stopping_counts.csv "$S/data/stopping_counts.csv"
 python3 -B "$S/verify_stopping_counts.py" --extended --binary "$B/word_index"
-"$B/joint_stops" 2 23 >out/joint_stops.csv
+"$B/joint_stops" 2 27 >out/joint_stops.csv
 cmp out/joint_stops.csv "$S/data/joint_stops.csv"
 python3 -B "$S/verify_joint_stops.py" --extended --show
 python3 -B "$S/verify_stopping.py" --extended
@@ -1323,6 +1333,57 @@ python3 -B "$S/verify_padded.py" --extended
 
 The extended test sums the tails of the full length histograms through height 31, checks both sides of each threshold, and reconstructs all the displayed witnesses digit by digit. For a local test of all directions use `6 17` for the two height parameters and compare the extrema to the corresponding earlier full tables. The height for `pair` is counted from the starting pair.
 
+## Partial target groups
+
+The [unfinished tests](walk_padded.md#4-partial-counts-for-the-next-tests) save only groups that ran through the first step with no failures. The final argument is an exclusive endpoint.
+
+~~~sh
+"$B/walk_eight" 10 colors 0 88 >out/walk_colors10_partial.csv
+"$B/walk_blocks" 11 padded 0 120 >out/walk_padded11_partial.csv
+for name in walk_colors10_partial walk_padded11_partial; do
+  cmp "out/$name.csv" "$S/data/$name.csv"
+done
+python3 -B "$S/verify_partial_walk.py" --extended --data out
+~~~
+
+To continue from the saved tables, run the first command with endpoints `88 128` and the second with `120 256`, using fresh output files. The short replay without `--data out` uses the saved tables. Neither search certifies coverage of all its targets yet.
+
+## Exact interval thresholds
+
+The [recurrence calculation](recurrence.md) uses an independent traversal of the padded masks in prefix order. It records a pair once per orbit of eight. Within a group it orders inputs by their early colors, then lists the missing targets in numerical order. The last two arguments request all missing pairs at the specified step. The ordinary output still runs to full coverage. Use Bash with `S` the research directory, `B` the build directory and `out` a separate working folder.
+
+~~~sh
+mkdir -p out
+PYTHONPATH="$S" python3 -B - <<'PY'
+from verify_recurrence import small_cases
+for k in (4,5):
+    with open(f"out/miss_{k}.csv","w") as out:
+        print("k,steps,representative,target",file=out)
+        for row in small_cases(k):
+            print(*row,sep=",",file=out)
+PY
+for k in {4..10}; do
+  n=$((2*k))
+  if test "$k" = 4; then n=5; fi
+  if test "$k" = 5; then n=8; fi
+  if test "$k" -ge 6; then
+    "$B/walk_blocks" "$k" padded 0 "$((1<<(k-3)))" "$n" "out/miss_$k.csv" >"out/pad_$k.csv"
+    tail -n+2 "out/pad_$k.csv" | cmp - <(awk -F, -v k="$k" '$3==k' "$S/data/walk_padded.csv")
+  fi
+  "$B/key_gaps" "$k" "$n" "out/miss_$k.csv" >"out/gaps_$k.csv"
+done
+awk 'FNR>1 || NR==1' out/miss_{4..10}.csv >out/key_omissions.csv
+gzip -dc "$S/data/key_omissions.csv.gz" | cmp - out/key_omissions.csv
+gzip -nc out/key_omissions.csv >out/key_omissions.csv.gz
+awk 'FNR>1 || NR==1' out/gaps_{4..10}.csv >out/key_gaps.csv
+cmp out/key_gaps.csv "$S/data/key_gaps.csv"
+cp "$S/data/walk_padded.csv" out/
+python3 -B "$S/verify_recurrence.py" --data out --write --bin "$B"
+cmp out/recurrence.csv "$S/data/recurrence.csv"
+~~~
+
+For the shorter test, run `python3 -B "$S/verify_recurrence.py"`. It checks both endpoints of every printed range and reconstructs every lower witness using the literal digits, independently of the movement tables. The full upper certificates require the two C++ enumerations above. The option `--extended` evaluates every length and tests additional omissions. The option `--bin "$B"` also replays the full six-bit enumeration and gap calculation. To compare different sizes of the context, replace the constant `depth=7` in a copy of `key_gaps.cpp` with `depth=6` for the runs at six through ten bits and compare columns 1 through 5. The context numbers themselves change with the encoding width.
+
 ## Information for a prescribed integration column
 
 The [uniform bound](walk_limits.md) uses conditional first-side information, the entropy increment at the last step and bounds on all possible subsequent losses. The [column table](data/walk_profiles.csv) reports the last-step increment and estimated loss on each of 256 inputs with the uninflated values rounded down, followed by the two outward bounds. The [simple averages](data/walk_limits.csv) repeatedly apply the phase transition to those bounds for several choices of initial height. The [second bound](data/walk_dual.csv) uses potential functions of the indicated height. Every row certifies two bounds independently. No convergence tolerance is involved. The lower and upper integers must be divided by 268435456 to obtain bits. The sums of the differences are checksums, without a further division by the number of states.
@@ -1337,18 +1398,19 @@ awk 'FNR>1 || NR==1' out/averages_4.csv out/averages_8.csv out/averages_12.csv \
   out/averages_14.csv out/averages_16.csv >out/walk_limits.csv
 for pair in 8_12 12_17 15_19 16_20 16_22 17_23 18_26; do
   steps=48
-  if test "$pair" = 18_26; then steps=32; fi
+  if test "$pair" = 18_26; then steps=56; fi
   "$B/walk_limits" "${pair%_*}" "${pair#*_}" --dual "$steps" >"out/dual_$pair.csv"
 done
+"$B/walk_limits" 18 27 --ordered 64 >out/dual_18_27.csv
 awk 'FNR>1 || NR==1' out/dual_8_12.csv out/dual_12_17.csv out/dual_15_19.csv \
-  out/dual_16_20.csv out/dual_16_22.csv out/dual_17_23.csv out/dual_18_26.csv >out/walk_dual.csv
+  out/dual_16_20.csv out/dual_16_22.csv out/dual_17_23.csv out/dual_18_26.csv out/dual_18_27.csv >out/walk_dual.csv
 for t in walk_spread walk_profiles walk_limits walk_dual; do
   cmp "out/$t.csv" "$S/data/$t.csv"
 done
 python3 -B "$S/verify_walk_limits.py" --binary "$B/walk_limits" --extended --data out
 ~~~
 
-For a second traversal replace `--dual` by `--ordered`. It builds the inverse actions in lexicographic order directly from shorter lists, with no use of the eightfold symmetry. The two traversals use the same reward profiles and integer inequalities and should agree byte for byte, including on the smallest witness among ties. The largest saved potential calculation uses about 1.4 GB. The brief alternative is to run the last command without `--data out`, which reads the saved tables. Its independent Python calculation uses decimal logarithms and a forward enumeration of digit actions at small heights. It compares the full endpoint entropies to the increment calculation, replays all 48 potential steps at height 12, and checks extremal columns, bounds and arithmetic in the larger tables. The [spreads](data/walk_spread.csv) report the minimum of lower bounds and maximum of upper bounds, including the first witness in least-significant-bit order.
+Through height 26, for a second traversal replace `--dual` by `--ordered`. It builds the inverse actions in lexicographic order directly from shorter lists, with no use of the eightfold symmetry. The two traversals use the same reward profiles and integer inequalities and should agree byte for byte, including on the smallest witness among ties. The largest saved potential calculation uses about 2.8 GB. The 64 rounds at height 27 use the ordered traversal. The brief alternative is to run the last command without `--data out`, which reads the saved tables. Its independent Python calculation uses decimal logarithms and a forward enumeration of digit actions at small heights. It compares the full endpoint entropies to the increment calculation, replays all 48 potential steps at height 12, and checks extremal columns, bounds and arithmetic in the larger tables. The [spreads](data/walk_spread.csv) report the minimum of lower bounds and maximum of upper bounds, including the first witness in least-significant-bit order.
 
 ## Two counts for whole distributions
 
@@ -1361,7 +1423,7 @@ The [ordinary tile test](two_samples.md) takes two inclusive depth arguments. Th
 ~~~sh
 python3 -B "$S/verify_marked_letter.py" --extended
 python3 -B "$S/verify_interval_choice.py" --extended
-"$B/two_samples" 3 27 >out/two_samples.csv
+"$B/two_samples" 3 28 >out/two_samples.csv
 cmp out/two_samples.csv "$S/data/two_samples.csv"
 python3 -B "$S/verify_two_samples.py" --path out/two_samples.csv --extended
 for h in $(seq 1 9) ; do
@@ -1396,14 +1458,14 @@ python3 -B "$S/ordinary_test.py" 13 --through --check "$S/data/plain_tests.csv"
 The [ordinary substring test](plain_substrings.md) uses the first scale of the global capped table at depths where no derivative threshold is reached. It also uses the complete ordinary tile and tail fields in the global census. To rebuild the local histograms and verify the paired table, run
 
 ~~~sh
-for h in $(seq 1 8) ; do
+for h in $(seq 1 9) ; do
     last=$((3*h+2))
-    if [ "$last" -gt 26 ]; then last=26; fi
+    if [ "$last" -gt 27 ]; then last=27; fi
     "$B/plain_blocks" "$h" "$last" 1 >"out/plain-$h.csv"
 done
 {
     head -n1 out/plain-1.csv
-    for h in $(seq 1 8) ; do tail -n+2 "out/plain-$h.csv"; done
+    for h in $(seq 1 9) ; do tail -n+2 "out/plain-$h.csv"; done
 } >out/plain_blocks.csv
 cmp out/plain_blocks.csv "$S/data/plain_blocks.csv"
 python3 -B "$S/verify_plain_blocks.py" --path out/plain_blocks.csv --extended

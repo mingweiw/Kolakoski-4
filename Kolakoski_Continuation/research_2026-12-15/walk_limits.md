@@ -1,6 +1,6 @@
 # Endpoint information when every color is prescribed
 
-17 December 2026 · Proposed proof with integer certificates for review
+18 December 2026 · Proposed proof with integer certificates for review
 
 Start at a marked site of a smooth row. At each integration take either the first site \(S(i)\) of the run made from the current digit, or the site \(P(i)=S(i)-1\) immediately to its left. The choices are independent and fair. **Fix the entire integration column before walking.** This includes the classical word \(W=22112122\ldots\) from any positive site, with \(S(i)\) the sum of its first \(i\) digits.
 
@@ -12,13 +12,13 @@ where \(m_N^f(x)\) counts paths to \(x\).
 
 **Theorem 1.** Use
 \[
-       L=\frac{143398359}{2^{28}},\qquad U=\frac{143684282}{2^{28}} .
+       L=\frac{143425262}{2^{28}},\qquad U=\frac{143657439}{2^{28}} .
 \]
 For every column and every \(N\ge18\),
 \[
  \begin{aligned}
-    L(N-18)-0.19 &\le H_N(f)-H_{18}(f)
-                       \le U(N-18)+0.19,\\
+    L(N-18)-0.21 &\le H_N(f)-H_{18}(f)
+                       \le U(N-18)+0.21,\\
     10.02599 &\le H_{18}(f)\le 11.05282 .
  \end{aligned}                                                     \tag{1}
 \]
@@ -27,7 +27,7 @@ For each \(\epsilon>0\) there are positive \(C,c\), independent of the column an
        \Pr_f\{ I_N/N\notin[L-\epsilon,U+\epsilon]\}\le C e^{-cN}.
                                                                     \tag{2}
 \]
-In particular, for every fixed column the almost sure lower and upper information rates lie between **0.53420 and 0.53527 bits**. The log path counts divided by \(N\) have rates in \([1-U,1-L]\). The result applies to columns that depend on \(N\) in (1)–(2), including arbitrary deterministic choices. We do not prove existence of a rate for the particular list in \(W\).
+In particular, for every fixed column the almost sure lower and upper information rates lie between **0.53430 and 0.53517 bits**. The log path counts divided by \(N\) have rates in \([1-U,1-L]\). The result applies to columns that depend on \(N\) in (1)–(2), including arbitrary deterministic choices. We do not prove existence of a rate for the particular list in \(W\).
 
 The [random column](walk_information.md) has a single typical rate near \(0.53474\) bits. That fact on its own gives no bounds on the exceptional columns. The [horizontal consequence](walk_offsets.md) of (2) concerns every possible limiting law of endpoint rays.
 
@@ -120,7 +120,7 @@ For the [iteration table](data/walk_dual.csv), initialize two potentials \(v_0^\
 \]
 Round to the same grid. The two successor indices for each extension use the [inverse permutations](walk_inverse.hpp). In row \(t+1\), the minimum of \(v_{t+1}^--v_t^-\) and maximum of \(v_{t+1}^+-v_t^+\) certify (6) with potentials \(v_t^\pm\). Each row is valid on its own. The true unseen bit can be either value, even when it is correlated with the preceding colors. The code subtracts a constant from each potential to control the stored range, accounting for it in the differences.
 
-If the row bounds are \(l_s,u_s\), both unnormalized potentials at time \(t\) lie in \([\sum_{s\le t}l_s,\sum_{s\le t}u_s]\) since \(v_t^-\le v_t^+\). At \(m=18,h=26\) the sum of the first 31 differences \(u_s-l_s\) is \(48472347/2^{28}<0.19\). Row 32, on \(67\,108\,864\) states with two extensions each, gives \(L,U\). The [independent transport](walk_spread.cpp) bounds the initial term by evaluating \(n-2^{-n}\sum_i M_i\log_2 M_i\) over all lists through step 18. See the [extremal entropies](data/walk_spread.csv). This proves (1).
+If the row bounds are \(l_s,u_s\), both unnormalized potentials at time \(t\) lie in \([\sum_{s\le t}l_s,\sum_{s\le t}u_s]\) since \(v_t^-\le v_t^+\). At \(m=18,h=27\) the sum of the first 63 differences \(u_s-l_s\) is \(55570690/2^{28}<0.21\). Row 64, on \(134\,217\,728\) states with two extensions each, gives \(L,U\). This row uses lexicographic order. At height 26 the lexicographic and symmetry-based traversals agree on all 56 rounds, including the extremizers and sums. The [independent transport](walk_spread.cpp) bounds the initial term by evaluating \(n-2^{-n}\sum_i M_i\log_2 M_i\) over all lists through step 18. See the [extremal entropies](data/walk_spread.csv). This proves (1).
 
 A second traversal stores lists in lexicographic order. It computes the inverse action on all lists ending in zero directly from the preceding level, using the fact that flipping the final bit commutes with both maps. It restores the original bit order for the reported witnesses. This provides a check on the lookup tables used for (6).
 

@@ -48,13 +48,15 @@ def targets(k, low):
     return {t for t in range(1 << k) if low <= t % (1 << (k-3)) < low+8}
 
 
-def groups(records, k, padded, extended=True, keys=True):
+def groups(records, k, padded, extended=True, keys=True, limit=None):
     by = defaultdict(list)
     for r in records:
         low, block, height, *rest = r
         assert height == k and block == 8
         by[low].append(rest)
-    assert list(by) == list(range(0, 1 << (k-3), 8))
+    end = (1 << (k-3)) if limit is None else limit
+    assert 0 < end <= 1 << (k-3) and end % 8 == 0
+    assert list(by) == list(range(0, end, 8))
     total = Counter()
     for low, part in by.items():
         goal = targets(k, low)
@@ -74,7 +76,8 @@ def groups(records, k, padded, extended=True, keys=True):
     n = max(total)
     assert total[n] == 0 and total[n-1] > 0
     print("Padded" if padded else "Two sides", "keys" if keys else "colors", k,
-          "first full step", n, "previous missing pairs", total[n-1], flush=True)
+          "first full step" if limit is None else f"groups [0,{end}) first full step",
+          n, "previous missing pairs", total[n-1], flush=True)
     return n, total
 
 

@@ -2123,10 +2123,10 @@ If the canonical law were nonergodic, a typical long tile would have to contain 
 \sheet{Phase lists}{Which words must keep appearing?}{reach}
 In a smooth row the runs have length one or two. The same holds every time we take a row of run lengths. Which short words must occur even when we can choose the entire smooth row and start reading anywhere in it?
 
-\focus{AN INTERVAL GUARANTEE}{Every interval of \(1\,694\,146\) digits contains all \(30\,266\) smooth words of length 133. This holds in the classical sequence too. The bound need not be sharp.}
+\focus{THE SHORTEST GUARANTEE}{Every interval of \(1\,104\,098\) digits contains all \(30\,266\) smooth words of length 133. In the classical sequence an interval one digit shorter misses a word.}
 
 \sub{A walk looking for a key}
-A key gives a digit and the colors at its next \(k-1\) ordinary run starts. To reach every key, choose either a run start or the site immediately before it. In the second test, allow the site immediately after it too, except on the last move. The first two step columns show when all keys can first be reached from \emph{every} input. The interval uses the shorter test.
+A key gives a digit and the colors at its next \(k-1\) ordinary run starts. To reach every key, choose either a run start or the site immediately before it. In the second test, allow the site immediately after it too, except on the last move. The first two step columns show when all keys can first be reached from \emph{every} input. The last column gives the exact length obtained by studying gaps in the earlier steps.
 \begin{center}\small
 \begin{tabular}{@{}rrrrrr@{}}
 \toprule
@@ -2154,9 +2154,9 @@ Expand one letter \(k-1\) times, adding a site at both ends after each expansion
 \node[anchor=west,Coral] at (8.3,-.38) {Padded double \(2112\)};
 \end{tikzpicture}
 \end{center}
-The shortest overlap plus one gives \(L\). All reached blocks fit in one larger padded interval. The maximum length from a single letter at height \(n+k-1\), less one, gives the stated bound for any starting position.
+The shortest overlap plus one gives \(L\). When an interval misses a key, look for the closest copies on either side. For length 133 the longest necessary gap is \(1\,103\,966\). Add 132 to fit the whole word. The lower witness is checked on the individual digits.
 
-\source{See \file{walk_padded.md}, \file{walk_language.md} and \file{verify_walk_eight.py}. Success at every \(k\) would be equivalent to minimality of the whole smooth shift. This remains open.}
+\source{See \file{recurrence.md}, \file{walk_padded.md} and \file{verify_recurrence.py}. Success at every \(k\) would be equivalent to minimality of the whole smooth shift. This remains open.}
 
 \sheet{Density}{A hundred quadrillion digits}{highsamples}
 How many twos are there in the first \(10^{17}\) digits of \(K=122112122\ldots\)? The sequence is too large to store digit by digit in the present computation. Instead we track run boundaries and integrate only small stretches at full resolution.
@@ -2191,7 +2191,7 @@ In the classical word, the run colors at the successive ordinary cuts are alread
 \focus{ANY PRESCRIBED COLUMN}{Almost surely, the information per step in the endpoint has lower and upper limits between \(\FixedLower\) and \(\FixedUpper\) bits. For every positive tolerance the chance of falling outside the enlarged interval decreases exponentially in \(N\).}
 
 \sub{Narrowing the interval}
-These bounds use the possible moves on lists of 26 colors. Each horizontal segment is a valid interval for the limiting rates after the indicated number of rounds of a finite calculation. The rounds improve the bounds for the same experiment.
+These bounds use the possible moves on lists of 27 colors. Each horizontal segment is a valid interval for the limiting rates after the indicated number of rounds of a finite calculation. The rounds improve the bounds for the same experiment.
 \FixedChart
 The dashed line gives the rate for independently fair colors. The intervals apply to every column, including the exceptional lists that an average over colors could miss.
 

@@ -12,7 +12,7 @@ B = 1 << 28
 Q = 1 << 40
 LOW = (4, 8, 12, 14, 16)
 DUAL = {(8, 12): 48, (12, 17): 48, (15, 19): 48, (16, 20): 48,
-        (16, 22): 48, (17, 23): 48, (18, 26): 32}
+        (16, 22): 48, (17, 23): 48, (18, 26): 56, (18, 27): 64}
 
 
 def read(directory, name):
@@ -205,10 +205,10 @@ def main():
             lines = subprocess.check_output([str(args.binary.resolve()), *map(str, command)],
                                             text=True).splitlines()
             assert [tuple(map(int, r.split(","))) for r in lines[1:]] == expected, name
-    last = results[18, 26][-1]
-    width = sum(r[4]-r[3] for r in results[18, 26][:-1])
-    assert (*last[3:5], width) == (143398359, 143684282, 48472347)
-    assert width*100 < 19*B
+    last = results[18, 27][-1]
+    width = sum(r[4]-r[3] for r in results[18, 27][:-1])
+    assert (*last[3:5], width) == (143425262, 143657439, 55570690)
+    assert width*100 < 21*B
     # Rational checks on the printed decimal endpoints. The logarithm
     # bounds use a positive series with a geometric remainder.
     from fractions import Fraction
@@ -216,9 +216,9 @@ def main():
     tr, tr_hi = log_bounds(Fraction(2))
     zlo, _ = log_bounds(Fraction("1.499984389662743"))
     _, zhi = log_bounds(Fraction("1.500015600271525"))
-    assert 53420*B < last[3]*100000 <= last[4]*100000 < 53527*B
-    assert 10000*last[3]*tr > 9131*B*zhi
-    assert 10000*last[4]*tr_hi < 9151*B*zlo
+    assert 53430*B < last[3]*100000 <= last[4]*100000 < 53517*B
+    assert 10000*last[3]*tr > 9133*B*zhi
+    assert 10000*last[4]*tr_hi < 9149*B*zlo
     assert spread[-1][2]*100000 >= 1002599*B
     assert spread[-1][3]*100000 <= 1105282*B
     print("Literal profiles, averaged columns and 48 steps at height 12 agree.")

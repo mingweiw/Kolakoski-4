@@ -83,6 +83,7 @@ The proof uses \(C\log R\). For measurement we use the upper bound \(F'=C(R-1)\)
 | 25 | 8 | 2.000066 | 1.508821 | 1.214522 | 0.617963 | 511 |
 | 26 | 8 | 2.000006 | 1.339382 | 1.214524 | 0.412184 | 511 |
 | 27 | 9 | 2.000109 | 1.690695 | 1.222084 | 0.844079 | 1023 |
+| 28 | 9 | 1.999832 | 1.460598 | 1.222085 | 0.562886 | 1023 |
 
 The maximum can be large even when the mean is small. A driver with just one letter yields \(R=2^{k+1}\), \(C=1\). Keeping a one-letter word for the first \(N-k\) steps is possible by choosing the seed and intermediate orientations appropriately. The complete enumeration, including rare types, determines each reported peak. The proof concerns sampling by site, so a maximum over types would be a substantially stronger requirement.
 

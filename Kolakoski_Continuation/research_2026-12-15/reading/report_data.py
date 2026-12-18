@@ -142,7 +142,7 @@ def phase_chart():
 
 
 def reach_rows():
-    """Successful two- and three-move key tests and the shorter interval bound."""
+    """Successful key tests and exact interval thresholds from the gap search."""
     keys = {int(r["k"]):int(r["steps"]) for r in table("walk_keys")
             if int(r["failed_inputs"]) == 0}
     for k, total in ((9,64),(10,24)):
@@ -172,19 +172,27 @@ def reach_rows():
                 break
             count += max(0,L[10]-s-1)*z
     counts[L[10]] = count
+    exact = {}
+    for record in table("recurrence"):
+        a,b,d,last = (int(record[x]) for x in ("first","last","gap","at_last"))
+        assert d+b-1 == last and a == len(exact)+1
+        for j in range(a,b+1):
+            exact[j] = d+j-1
+    assert len(exact)==133
     rows = []
     for k in range(3,11):
         h = k+padded[k]-1
-        row = k,keys[k],padded[k],L[k],counts[L[k]],M[h]-1
+        assert exact[L[k]] <= M[h]-1
+        row = k,keys[k],padded[k],L[k],counts[L[k]],exact[L[k]]
         rows.append(" & ".join(map(fmt,row))+r"\\")
-    assert row==(10,25,22,133,30266,1694146)
+    assert row==(10,25,22,133,30266,1104098)
     return "\n".join(rows)
 
 
 def prescribed_chart():
     """Bounds from an arbitrary prescribed column, in bits per walk step."""
     rows = [tuple(map(int,r.values())) for r in table("walk_dual")
-            if int(r["height"]) == 26]
+            if int(r["height"]) == 27]
     assert [r[2] for r in rows] == list(range(1,len(rows)+1))
     assert len(rows) >= 24
     grid = 2**28
@@ -201,7 +209,7 @@ def prescribed_chart():
     draw.append(r"\draw[Coral,thick,densely dashed] ("+f"{x(.53474):.3f},4.31)--({x(.53474):.3f},0.45);")
     for i, t in enumerate(select):
         m,h,_,l,u,*_ = rows[t-1]
-        assert (m,h) == (18,26) and .52 < l/grid < u/grid < .55
+        assert (m,h) == (18,27) and .52 < l/grid < u/grid < .55
         y = 4.12-3.45*i/(len(select)-1)
         a,b = x(l/grid),x(u/grid)
         draw.append(r"\node[anchor=east,text=Stone] at (1.46,"+f"{y:.3f})"+

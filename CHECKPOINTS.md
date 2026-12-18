@@ -2,6 +2,43 @@
 
 The [source journal](Kolakoski_Continuation/README.md) is the extracted 14 December archive. The [continuation](Kolakoski_Continuation/research_2026-12-15/README.md) contains the research since then. Proofs are offered for review. The ordinary half-density conjecture for the classical sequence is still open. Times below are UTC. The [claims table](Kolakoski_Continuation/research_2026-12-15/claims.tsv) distinguishes proposed theorems, conditional tests and finite results. Use the Markdown sources for updates between PDF editions.
 
+## 18 December 2026, 00:50 UTC
+
+This is the final checkpoint for this session on the public branch `research/continuation-2026-12`. The [previous checkpoint](https://github.com/mingweiw/Kolakoski-4/commit/d0189c31f213a105445eb3b0c4397fd418a84483) was verified with Git and the GitHub API. **The ordinary half-density problem remains open.**
+
+### Exact interval lengths through 133
+
+The [proposed computer-assisted proof](Kolakoski_Continuation/research_2026-12-15/recurrence.md) gives the shortest interval guaranteed to contain every smooth word of a given length. The answers agree for the classical Kolakoski word, its tail starting with two twos and the bound uniform over all smooth rows.
+
+| Word length | Smooth words | Shortest guaranteed interval |
+|---:|---:|---:|
+| 58 | 3,434 | 105,557 |
+| 88 | 10,174 | 345,559 |
+| 133 | 30,266 | 1,104,098 |
+
+For example, some interval of 1,104,097 digits in the classical sequence misses a word of length 133. The [table](Kolakoski_Continuation/research_2026-12-15/data/recurrence.csv) covers every length from 1 to 133 in 27 ranges. The [verifier](Kolakoski_Continuation/research_2026-12-15/verify_recurrence.py) checks the bounds at each length in extended mode and reconstructs the lower witnesses from actual digits. A second [traversal](Kolakoski_Continuation/research_2026-12-15/walk_blocks.cpp) agrees with the earlier padded counts at six through ten bits. The [gap calculation](Kolakoski_Continuation/research_2026-12-15/key_gaps.cpp) checks seven letters on each side of a cut. The six-letter check gives the same gaps at six through ten bits. Finiteness at all lengths remains open.
+
+### Other completed work
+
+* For every prescribed column the [information bounds](Kolakoski_Continuation/research_2026-12-15/walk_limits.md) are now **0.53430 to 0.53517 bits per step**. Two traversals agree on all 56 rounds at height 26. The ordered calculation gives the new bounds after 64 rounds at height 27 on 134,217,728 states. See the [integer rows](Kolakoski_Continuation/research_2026-12-15/data/walk_dual.csv) and the [corresponding exponents](Kolakoski_Continuation/research_2026-12-15/walk_offsets.md).
+* The [ordinary substring comparisons](Kolakoski_Continuation/research_2026-12-15/plain_substrings.md) and [joint stopping counts](Kolakoski_Continuation/research_2026-12-15/stopping_counts.md) now include all 15,251,194,969,974 starts at depth 27. The [two-count measurements](Kolakoski_Continuation/research_2026-12-15/two_measurements.md) reach 45,753,584,909,922 starts at depth 28. These finite observations leave the required asymptotic bounds open.
+* At prefix parameter 34 the [forward scan](Kolakoski_Continuation/research_2026-12-15/coverage.md#6-forward-census-at-the-next-prefix) found 1,060,110 missing height-32 keys and 64 phases lacking both seeds. Every lower key is covered. The [check](Kolakoski_Continuation/research_2026-12-15/verify_missing34.py) reconstructs the second-child sources. Finding the first missing word still requires additional work.
+* See the [illustrated recurrence notes](Kolakoski_Continuation/research_2026-12-15/reading/reach.pdf), [80-page report](Kolakoski_Continuation/research_2026-12-15/reading/report.pdf) and [1,220-page collection](Kolakoski_Continuation/research_2026-12-15/reading/notes.pdf). The [offline index](Kolakoski_Continuation/research_2026-12-15/reading/index.html) covers 384 notes. The [reproduction guide](Kolakoski_Continuation/research_2026-12-15/REPRODUCE.md) contains build instructions, checks and commands for the large computations.
+
+### Unfinished investigations and restart points
+
+The outstanding computations were paused before publication. Only completed groups enter the tables. Process memory is local to the original environment. The following restart points use the published programs and saved data. Regenerate a partially completed pass in a fresh output file.
+
+| Investigation | Last complete result and next work |
+|---|---|
+| Half-density and word frequencies | Study whether a linear global count at a single height suffices. The [ordinary and shifted length scans](Kolakoski_Continuation/research_2026-12-15/relative_lengths.md) reach 27. Repeat `relative_lengths 28` with and without `--shifted`. Continue the intermediate-length, two-height and upper-parent tail tests. |
+| Finite samples | Joint counts, ordinary substrings and stopped blocks reach 27. Resume with `joint_stops 28 28`, `plain_blocks 9 28 1` and `block_stops 9 28`. The joint scan completed its first ordinary pass at 28. |
+| Phase searches | The [partial results](Kolakoski_Continuation/research_2026-12-15/walk_padded.md#4-partial-counts-for-the-next-tests) and [replay instructions](Kolakoski_Continuation/research_2026-12-15/REPRODUCE.md#partial-target-groups) cover 11 of 16 ten-color groups and 15 of 32 eleven-bit padded groups. Continue at low values 88 and 120, respectively. The collision census ends at 14. Repeat `walk_matches 15`. Existence of a single information rate in the classical sequence remains open. |
+| Aligned addresses | [Depth 33](Kolakoski_Continuation/research_2026-12-15/data/aligned_jobs33.csv) covers 9,438,807,937,117,878 sites through job 445097. Resume with `--after-even` at job 445098, next block 109634459, through job 524288 exclusive. |
+| Factors and coverage | The reverse height-32 scan last reported 36,509,319,168 driver letters. Repeat it and compare against the saved forward file. Resume `factor_scores 35 38 --forward` and compare both directions. Keep the parity, rectangle and depth-33 moment checks open. |
+| Returns and language | The height-24 triple search covers lags 1026 through 1536 in the unfinished run. The four-return search covers spans 1554 through 2280. Follow the guide for both. Continue spacing through lag 8192, paired changes through one million, and both length trees at generation 32. |
+| Index and verification | Preserve the four-pass directory for the next lift. The full extended replay of an earlier snapshot was paused at the appearance check. Targeted checks on the revised data passed. A fresh full replay uses `python3 -B check.py --extended` in the research directory. |
+
 ## 18 December 2026, 00:10
 
 The [preceding checkpoint](https://github.com/mingweiw/Kolakoski-4/commit/91d647b72b4057e410507579e7d5d5bad32205b0) was verified on the public branch `research/continuation-2026-12` using both Git and the GitHub API. The ordinary half-density question remains open.

@@ -15,12 +15,12 @@ INTRO = r"""
 \renewcommand{\SectionNo}{01}
 \renewcommand{\SectionHead}{Words in every interval}
 \hypertarget{nav}{}\hypertarget{part-01}{}\bookmark[dest=nav,level=0]{Which words must occur?}
-{\color{Sea}\Overline{KOLAKOSKI\enskip / \enskip 17 DECEMBER 2026\enskip / \enskip PROOFS FOR REVIEW}}\par
+{\color{Sea}\Overline{KOLAKOSKI\enskip / \enskip 18 DECEMBER 2026\enskip / \enskip PROOFS FOR REVIEW}}\par
 \vspace{3mm}
 {\sffamily\bfseries\fontsize{27}{32}\selectfont Which words must occur?}\par
 \vspace{2mm}
-{\large Every interval of \(1\,694\,146\) digits contains all \(30\,266\) smooth words of length 133. This holds even if we change the row or move the starting point.}\par
-A smooth row uses the digits 1 and 2, as do its successive rows of run lengths. The classical sequence \(122112122\ldots\) gives its own run lengths, so the interval guarantee applies there. It is an upper bound on the required length.\par
+{\large Every interval of \(1\,104\,098\) digits contains all \(30\,266\) smooth words of length 133. This holds even if we change the row or move the starting point.}\par
+A smooth row uses the digits 1 and 2, as do its successive rows of run lengths. The classical sequence \(122112122\ldots\) gives its own run lengths, so the interval guarantee applies there. Some interval one digit shorter misses a word.\par
 \vspace{1mm}
 {\sffamily\bfseries\color{Sea}Reaching words by expanding runs}\par
 Each digit expands into that many copies of a color, with colors alternating. At a run start visit that site or the one before it. The third option allows the site after it too, except on the last step. A key records a digit and the next \(k-1\) colors at successive ordinary run starts.\par
@@ -37,7 +37,7 @@ Each digit expands into that many copies of a color, with colors alternating. At
 \node[anchor=west,Coral] at (8.3,-.38) {Padded \(11\)};
 \end{tikzpicture}
 \end{center}
-{\small The middle columns give the first times every key is reachable from every starting list. The last column gives an interval containing all smooth words of length \(L\), using three moves.}\par
+{\small The middle columns give the first times every key is reachable from every starting list. The last column gives the exact threshold from the gaps between appearances.}\par
 \begin{center}\small
 \begin{tabular}{@{}rrrrrr@{}}
 \toprule
@@ -49,7 +49,7 @@ Each digit expands into that many copies of a color, with colors alternating. At
 \end{center}
 {\color{Faint}\rule{\linewidth}{.6pt}}\par
 %LINKS%
-{\small Paper 1 gives the improved bounds. Paper 2 shows why success at every depth would be equivalent to minimality of the full smooth shift. This infinite assertion remains open.}\par
+{\small The first paper gives the exact answer for each length from 1 through 133. Minimality of the full smooth shift remains open.}\par
 """
 
 
@@ -58,7 +58,7 @@ def main():
     p.add_argument("--work", type=Path, required=True)
     work = p.parse_args().work.resolve()
     work.mkdir(parents=True, exist_ok=True)
-    render(work, ["walk_padded", "walk_language", "padded_extrema", "walk_entrance"],
+    render(work, ["recurrence", "walk_padded", "walk_language", "padded_extrema", "walk_entrance"],
            "reach", INTRO.replace("%ROWS%", reach_rows()))
 
 

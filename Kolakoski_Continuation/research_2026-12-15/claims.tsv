@@ -19,7 +19,8 @@ part	source	status	result_or_question	finite_checks
 1	walk_matches.md	criterion	Tests horizontal ergodicity of the canonical and walk laws by counting matching phases at distinct sites. The diagonal census covers every starting color list through 14 steps.	verify_walk_matches.py verify_walk_typical.py
 1	walk_entrance.md	theorem	Identifies all possible endpoint laws of long boundary walks with compatible distributions of the remaining colors. Gives a rule for sampling the past given the endpoint.	verify_walk_fixed.py
 1	walk_language.md	mixed	Equates minimality with a finite reachability test at every length. Every interval of 1,694,146 digits in a smooth row contains all 10,174 smooth words of length 88.	verify_walk_reach.py verify_complexity.py
-1	walk_padded.md	mixed	Allows a third move to fill the padded interval. Every 1,694,146 digits in every smooth row contain all 30,266 smooth words of length 133. The ten-bit tests cost 22 and 25 steps.	verify_walk_eight.py
+1	walk_padded.md	mixed	Allows a third move to fill the padded interval. Every 1,694,146 digits in every smooth row contain all 30,266 smooth words of length 133. The ten-bit tests cost 22 and 25 steps.	verify_walk_eight.py verify_partial_walk.py
+1	recurrence.md	mixed	Determines the exact length required to see every smooth word in every interval for each length through 133. The values agree for the full shift, K and W.	verify_recurrence.py
 1	padded_extrema.md	mixed	Uses two interval discrepancy bounds to remove expansions that cannot attain the maximum. The exact maximum after 34 padded steps from either singleton is 5,718,308.	verify_padded.py
 1	walk_limits.md	mixed	Bounds the information rate of a walk endpoint in every fixed hierarchy, including the prescribed sequence. Proves exponential concentration in the certified interval and gives a finite-duration estimate.	verify_walk_limits.py
 1	walk_offsets.md	theorem	Bounds the two horizontal sums of the translation ratios in every limiting law of boundary-walk endpoints by using fixed-column information.	-
@@ -94,7 +95,7 @@ part	source	status	result_or_question	finite_checks
 2	cut_windows.md	theorem	Bounds the number of atypical prefix scales by finite statistics of the cut list, allowing a maximum over shorter prefixes.	verify_cut.py
 2	prefix_law.md	mixed	An exact rectangle calculation gives the full window variation profile through length 1,001,871 in a prefix of length twice three to the 33rd.	window_law.py window_pairs.py
 2	sharp_windows.md	theorem	Identifies the raw-window threshold exponent with the address threshold times the canonical growth rate divided by log 3.	sharp_windows.py
-2	coverage.md	mixed	The first missing smooth word in either measured level-33 prefix has length 668,429. Exactly one is missing at this length.	verify_coverage.py
+2	coverage.md	mixed	The first missing smooth word in either measured level-33 prefix has length 668,429. Exactly one is missing at this length.	verify_coverage.py verify_missing34.py
 2	phase_coverage.md	theorem	Gives occurrence bounds from distinct phases and distinguishes phases from keys with prescribed seed.	phase_coverage.py
 2	appearance.md	mixed	Computes the first prefix containing all words at every length through 1,001,871. Includes a witness at one million.	appearance.py lookup.py
 2	marked_first.md	mixed	Computes the exact first complete prefixes for 25 lengths and address depths, including million-site windows marked through depth fourteen.	verify_marked_first.py

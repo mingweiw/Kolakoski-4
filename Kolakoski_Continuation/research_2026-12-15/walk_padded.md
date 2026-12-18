@@ -2,6 +2,8 @@
 
 17 December 2026 · Proposed proof with exhaustive checks for review
 
+The [subsequent gap calculation](recurrence.md) gives exact thresholds, including 1,104,098 digits for length 133. This paper develops the covering method that supplies the starting bounds.
+
 **Every interval of 1,694,146 digits in a smooth row contains all 30,266 smooth words of length 133.** Every interval of 501,940 digits contains all 10,174 words of length 88. Both conclusions hold for the classical word \(K=122112122\ldots\). These are sufficient interval sizes. We have no claim that they are the least possible.
 
 The [original test](walk_language.md) uses both sides of a run's starting boundary. There is unused room near the right edge of its covering interval. Here we can take a third move, one site to the **right** of the start, until the very last step. No probability model is needed.
@@ -77,3 +79,7 @@ Initially the missing set \(B_1(c v)\) excludes the two keys \((c,v)\), \((3-c,g
 to get \(B_{n+1}(c v)\), omitting the last set for the original test. A missing set can only be nonempty if the first one is nonempty. The code switches from arrays to a sorted list of the nonempty masks. Multiplying counts by eight restores the full input range. Missing **pair** counts add over the target groups. The numbers of unsuccessful inputs need not add since one input may miss targets from different groups.
 
 The [independent replay](verify_walk_eight.py) integrates the actual letters, following the offset of the original cut and then all observed sites through the remaining integrations. It uses no phase permutations. It tests the small cases, recovers witnesses in the larger tables and checks the number of words against the second difference calculation. See the [commands](REPRODUCE.md) for full enumerations and repeat tests.
+
+## 4. Partial counts for the next tests
+
+For the [ten-color test](data/walk_colors10_partial.csv), 11 of 16 target groups are complete. Within these groups, 24 input and target pairs remain missing at step 24, and none at step 25. For the [eleven-bit padded test](data/walk_padded11_partial.csv), 15 of 32 groups are complete. In this part of the search, 4,456 pairs remain missing at step 23, and none at step 24. The [witness check](verify_partial_walk.py) covers only the saved groups. These counts give lower bounds on the number of steps needed for the full tests. The remaining groups could require more steps.
