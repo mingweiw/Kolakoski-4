@@ -2,6 +2,36 @@
 
 The [source journal](Kolakoski_Continuation/README.md) is the extracted 14 December archive. The [continuation](Kolakoski_Continuation/research_2026-12-15/README.md) contains the research since then. Proofs are offered for review. The ordinary half-density conjecture for the classical sequence is still open. Times below are UTC. The [claims table](Kolakoski_Continuation/research_2026-12-15/claims.tsv) distinguishes proposed theorems, conditional tests and finite results. Use the Markdown sources for updates between PDF editions.
 
+## 18 December 2026, 00:10
+
+The [preceding checkpoint](https://github.com/mingweiw/Kolakoski-4/commit/91d647b72b4057e410507579e7d5d5bad32205b0) was verified on the public branch `research/continuation-2026-12` using both Git and the GitHub API. The ordinary half-density question remains open.
+
+**Every interval, every smooth row**
+
+Every interval of **1,694,146 digits** contains all **30,266** smooth words of length **133**. This includes every interval of the classical Kolakoski word. The sufficient interval sizes for lengths 88 and 58 improve to 501,940 and 148,697. See the [short illustrated collection](Kolakoski_Continuation/research_2026-12-15/reading/reach.pdf) and the [proof](Kolakoski_Continuation/research_2026-12-15/walk_padded.md).
+
+* A third possible move, just to the right of a run start, fills the available interval if omitted on the final step. For a digit with nine colors, 21 moves leave 6,624 missing input and target pairs. With 22 moves, all 2,147,483,648 inputs reach all 1,024 targets. The original two moves first succeed at 25. The [tables](Kolakoski_Continuation/research_2026-12-15/data/walk_padded.csv) and [two-move comparison](Kolakoski_Continuation/research_2026-12-15/data/walk_key_parts10.csv) include witnesses. An [eightfold symmetry](Kolakoski_Continuation/research_2026-12-15/walk_eight.cpp) reduces the search. A [separate check](Kolakoski_Continuation/research_2026-12-15/verify_walk_eight.py) expands the digits literally for small cases and the reported witnesses.
+* The [length calculation](Kolakoski_Continuation/research_2026-12-15/padded_extrema.md) gives the maxima 2,541,343, 3,812,152 and 5,718,308 at heights 32, 33 and 34. Two searches split the expansions at different heights and give the same results, with four maximizing inputs at each height. The [checks](Kolakoski_Continuation/research_2026-12-15/verify_padded.py) compare earlier heights with the full distributions and expand the witnesses.
+
+**How much of a walk can be learned from its endpoint?**
+
+For any prescribed starting list of colors, including any column in W, the lower and upper information rates for the fair two-move walk are both between **0.53420 and 0.53527 bits per move**, almost surely. The [proof](Kolakoski_Continuation/research_2026-12-15/walk_limits.md) controls the information lost about the first move and bounds successive conditional means. The [integer certificates](Kolakoski_Continuation/research_2026-12-15/data/walk_dual.csv) use 32 rounds on all 67,108,864 states of length 26. Two enumeration orders agree in all 32 rows, including the extremizing inputs. The [replay](Kolakoski_Continuation/research_2026-12-15/verify_walk_limits.py) also tests smaller instances with a separate implementation. Convergence to a single rate in W is open.
+
+* For every limiting distribution of endpoint rays, [relative mass on either side of a typical mark](Kolakoski_Continuation/research_2026-12-15/walk_offsets.md) has lower and upper growth exponents between 0.9131 and 0.9151.
+* The [stationary entropy calculation](Kolakoski_Continuation/research_2026-12-15/walk_stationary.md) describes the growth of allowed lists. A [conditional law for future colors](Kolakoski_Continuation/research_2026-12-15/walk_conditional.md) implies that horizontal ergodicity under a stationary law forces the color entropy to be zero or one. Neither alternative is assumed for the classical word.
+* The [report](Kolakoski_Continuation/research_2026-12-15/reading/report.pdf) presents these calculations on pages 71 and 73. The [collected notes](Kolakoski_Continuation/research_2026-12-15/reading/notes.pdf) have 1,216 pages with [383 indexed papers](Kolakoski_Continuation/research_2026-12-15/reading/index.html). The [reproduction guide](Kolakoski_Continuation/research_2026-12-15/REPRODUCE.md) includes the new algorithms.
+
+**Investigations in progress**
+
+| Subject | Current status |
+|---|---|
+| Ordinary frequencies | Test whether a bound at just one height suffices for ordinary digit and word frequencies. Continue intermediate lengths, two-height localization and upper-parent tails. The ordinary and shifted length scans to 28 are active, with results through 27 saved. |
+| Phases and coverage | Compare two orders of the 56-round calculation, extend the color-only test to ten and the interval test to eleven, continue the collision census to 15, and study uniqueness, entropy and recurrence beyond the finite checks. |
+| Index and checks | Keep the four-pass directory and its anchors for a further lift when memory permits. The extended replay continues on an immutable snapshot. |
+| Aligned addresses | The [depth-33 table](Kolakoski_Continuation/research_2026-12-15/data/aligned_jobs33.csv) covers 9,265,086,609,701,112 sites through job 436905. The next 8,192 jobs are running. Target 524288 exclusive. |
+| Factors and coverage | Continue the forward `35 38 --forward` scan, planned reverse replay, both coverage passes, parity comparisons, ordinary substring tests, stopped blocks, joint stopping counts, rectangles through 22 and depth-33 moments. |
+| Returns and full language | Continue the height-24 four-return and triple counts, spacing through lag 8,192, paired changes through a million and both length trees through generation 32. |
+
 ## 17 December 2026, 23:22
 
 The [previous checkpoint](https://github.com/mingweiw/Kolakoski-4/commit/0d6a6974644ab40ae3ef0b74f7ec74d6a5ed990f) was verified on the public branch `research/continuation-2026-12` by matching the Git and GitHub references. The ordinary half-density problem is open.

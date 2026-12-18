@@ -1292,6 +1292,64 @@ python3 -B "$S/verify_walk_reach.py" --extended
 
 The second argument caps the total input length. The partitioned commands each test a single k in consecutive groups. The two extra columns give the first low part and the number of low parts before multiplying by the four high-bit pairs. Missing pairs can be totaled across groups. The independent verifier expands the actual row for each reported witness and for all inputs of the small tests. It checks the word counts by differentiation and looks up maxima in the existing singleton tables. To run against regenerated files, pass `--data out` with the four tables above plus `strong_levels.csv`, `single_levels.csv` and `single31.csv`.
 
+## Longer words in every interval
+
+The [third move](walk_padded.md) fills the whole interval from repeated padding at the left cut to that at the right cut, with the right endpoint excluded. The last step has two possible moves. For each target group the code stops at the first step where no input has any omission. In the [two-move table](data/walk_key_parts10.csv) the same method checks a key of one digit and nine colors. The third argument gives the first low part and the fourth the exclusive limit, in multiples of eight. The last three bits range over all eight orientations.
+
+~~~sh
+"$B/walk_eight" 10 keys 0 128 >out/walk_key_parts10.csv
+for k in 6 7 8 9 10; do
+  "$B/walk_eight" "$k" padded 0 "$((1 << (k-3)))" >"out/pad_$k.csv"
+done
+awk 'FNR>1 || NR==1' out/pad_[6789].csv out/pad_10.csv >out/walk_padded.csv
+for t in walk_key_parts10 walk_padded; do
+  cmp "out/$t.csv" "$S/data/$t.csv"
+done
+python3 -B "$S/verify_walk_eight.py" --extended --binary "$B/walk_eight"
+~~~
+
+The [padded interval calculation](data/walk_padded.csv) uses a forward and an inverse table of digit actions. The other modes share the inverse. Use about 1.5 GB of free memory for the large key run. The Python test integrates actual letters and follows cut indices through the hierarchy. Its extended mode checks every reported witness, small exhaustive tests and the word counts independently. The binary option also compares small native output with the earlier unpartitioned search.
+
+For the [maxima](padded_extrema.md) use both splits. The first two arguments are the number of upper integrations carried out literally and the final target height. Use `max` or `min` and `single` or `pair` to choose the direction and seeds. The new thresholds use the two discrepancy bounds in [the charge summary](data/slope_summary.csv).
+
+~~~sh
+"$B/padded_extrema" 11 34 max single >out/padded_max.csv
+"$B/padded_extrema" 12 34 max single >out/padded_second.csv
+for t in padded_max padded_second; do
+  cmp "out/$t.csv" "$S/data/$t.csv"
+done
+python3 -B "$S/verify_padded.py" --extended
+~~~
+
+The extended test sums the tails of the full length histograms through height 31, checks both sides of each threshold, and reconstructs all the displayed witnesses digit by digit. For a local test of all directions use `6 17` for the two height parameters and compare the extrema to the corresponding earlier full tables. The height for `pair` is counted from the starting pair.
+
+## Information for a prescribed integration column
+
+The [uniform bound](walk_limits.md) uses conditional first-side information, the entropy increment at the last step and bounds on all possible subsequent losses. The [column table](data/walk_profiles.csv) reports the last-step increment and estimated loss on each of 256 inputs with the uninflated values rounded down, followed by the two outward bounds. The [simple averages](data/walk_limits.csv) repeatedly apply the phase transition to those bounds for several choices of initial height. The [second bound](data/walk_dual.csv) uses potential functions of the indicated height. Every row certifies two bounds independently. No convergence tolerance is involved. The lower and upper integers must be divided by 268435456 to obtain bits. The sums of the differences are checksums, without a further division by the number of states.
+
+~~~sh
+"$B/walk_spread" 18 >out/walk_spread.csv
+"$B/walk_limits" 8 8 --profiles >out/walk_profiles.csv
+for m in 4 8 12 14 16; do
+  "$B/walk_limits" "$m" 23 >"out/averages_$m.csv"
+done
+awk 'FNR>1 || NR==1' out/averages_4.csv out/averages_8.csv out/averages_12.csv \
+  out/averages_14.csv out/averages_16.csv >out/walk_limits.csv
+for pair in 8_12 12_17 15_19 16_20 16_22 17_23 18_26; do
+  steps=48
+  if test "$pair" = 18_26; then steps=32; fi
+  "$B/walk_limits" "${pair%_*}" "${pair#*_}" --dual "$steps" >"out/dual_$pair.csv"
+done
+awk 'FNR>1 || NR==1' out/dual_8_12.csv out/dual_12_17.csv out/dual_15_19.csv \
+  out/dual_16_20.csv out/dual_16_22.csv out/dual_17_23.csv out/dual_18_26.csv >out/walk_dual.csv
+for t in walk_spread walk_profiles walk_limits walk_dual; do
+  cmp "out/$t.csv" "$S/data/$t.csv"
+done
+python3 -B "$S/verify_walk_limits.py" --binary "$B/walk_limits" --extended --data out
+~~~
+
+For a second traversal replace `--dual` by `--ordered`. It builds the inverse actions in lexicographic order directly from shorter lists, with no use of the eightfold symmetry. The two traversals use the same reward profiles and integer inequalities and should agree byte for byte, including on the smallest witness among ties. The largest saved potential calculation uses about 1.4 GB. The brief alternative is to run the last command without `--data out`, which reads the saved tables. Its independent Python calculation uses decimal logarithms and a forward enumeration of digit actions at small heights. It compares the full endpoint entropies to the increment calculation, replays all 48 potential steps at height 12, and checks extremal columns, bounds and arithmetic in the larger tables. The [spreads](data/walk_spread.csv) report the minimum of lower bounds and maximum of upper bounds, including the first witness in least-significant-bit order.
+
 ## Two counts for whole distributions
 
 The [comparison at two fixed heights](fixed_letters.md) and the [random local height](marked_letter.md) use the same Python check. In extended mode it constructs every slot at depths five through eight, compares both kinds of conditional test and checks projections on overlapping trit strings. The global and local string counts in the fixed version use the same sampling rules as the earlier aligned block calculation.
@@ -1390,6 +1448,7 @@ python3 -B "$S/reading/make_count.py" --work "$R/count"
 python3 -B "$S/reading/make_blocks.py" --work "$R/blocks"
 python3 -B "$S/reading/make_walk.py" --work "$R/walk"
 python3 -B "$S/reading/make_rates.py" --work "$R/rates"
+python3 -B "$S/reading/make_reach.py" --work "$R/reach"
 python3 -B "$S/reading/make_plain.py" --work "$R/plain"
 python3 -B "$S/reading/make_cover.py" --work "$R/cover"
 python3 -B "$S/reading/make_changes.py" --work "$R/changes"

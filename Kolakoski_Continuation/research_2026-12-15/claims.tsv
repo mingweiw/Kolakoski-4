@@ -19,6 +19,12 @@ part	source	status	result_or_question	finite_checks
 1	walk_matches.md	criterion	Tests horizontal ergodicity of the canonical and walk laws by counting matching phases at distinct sites. The diagonal census covers every starting color list through 14 steps.	verify_walk_matches.py verify_walk_typical.py
 1	walk_entrance.md	theorem	Identifies all possible endpoint laws of long boundary walks with compatible distributions of the remaining colors. Gives a rule for sampling the past given the endpoint.	verify_walk_fixed.py
 1	walk_language.md	mixed	Equates minimality with a finite reachability test at every length. Every interval of 1,694,146 digits in a smooth row contains all 10,174 smooth words of length 88.	verify_walk_reach.py verify_complexity.py
+1	walk_padded.md	mixed	Allows a third move to fill the padded interval. Every 1,694,146 digits in every smooth row contain all 30,266 smooth words of length 133. The ten-bit tests cost 22 and 25 steps.	verify_walk_eight.py
+1	padded_extrema.md	mixed	Uses two interval discrepancy bounds to remove expansions that cannot attain the maximum. The exact maximum after 34 padded steps from either singleton is 5,718,308.	verify_padded.py
+1	walk_limits.md	mixed	Bounds the information rate of a walk endpoint in every fixed hierarchy, including the prescribed sequence. Proves exponential concentration in the certified interval and gives a finite-duration estimate.	verify_walk_limits.py
+1	walk_offsets.md	theorem	Bounds the two horizontal sums of the translation ratios in every limiting law of boundary-walk endpoints by using fixed-column information.	-
+1	walk_stationary.md	theorem	Identifies the entropy of the allowed lists with the maximum stationary entropy and relates the entropy of lists in the classical word to its factor growth exponent.	-
+1	walk_conditional.md	theorem	Compares address and list information, recovers their full relative entropy and shows that a horizontally ergodic stationary endpoint law has zero or one bit of color entropy per step.	-
 1	two_samples.md	criterion	Tightness of an ordinary tile multiplicity and a local collision score would imply canonical frequencies in total variation for growing word lengths.	verify_two_samples.py
 1	tile_tails.md	criterion	The same observed means give a fifth-root error estimate. Higher moment hypotheses improve this to a fourth root.	verify_two_samples.py
 1	two_blocks.md	criterion	Two capped forward string counts would suffice for all word lengths growing more slowly than every positive power of the prefix size.	verify_block_stops.py

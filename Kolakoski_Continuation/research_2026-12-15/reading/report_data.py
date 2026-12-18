@@ -142,31 +142,86 @@ def phase_chart():
 
 
 def reach_rows():
-    """First full times, padded lengths, and the resulting interval guarantee."""
-    def times(stem):
-        return {int(r["k"]):int(r["steps"]) for r in table(stem)
-                if not int(r["failed_inputs"])}
-
-    colors, keys = times("walk_reach"), {1:1,2:3,**times("walk_keys")}
-    for depth, group, total in [(colors,"walk_parts9",40),(keys,"walk_key_parts9",64)]:
-        parts = list(table(group))
-        assert sum(int(r["missing_pairs"]) for r in parts if int(r["steps"])==22)==total
-        assert {int(r["low"]) for r in parts if r["steps"]=="23" and r["missing_pairs"]=="0"}==set(range(0,128,16))
-        depth[9] = 23
+    """Successful two- and three-move key tests and the shorter interval bound."""
+    keys = {int(r["k"]):int(r["steps"]) for r in table("walk_keys")
+            if int(r["failed_inputs"]) == 0}
+    for k, total in ((9,64),(10,24)):
+        part = list(table("walk_key_parts"+str(k)))
+        keys[k] = max(int(r["steps"]) for r in part)
+        assert sum(int(r["missing_pairs"]) for r in part
+                   if int(r["steps"]) == keys[k]-1) == total
+    padded = {3:4,4:7,5:10}
+    for k in range(6,11):
+        part = [r for r in table("walk_padded") if int(r["k"]) == k]
+        padded[k] = max(int(r["steps"]) for r in part)
+        assert set(int(r["low"]) for r in part if int(r["failed_inputs"]) == 0) == \
+            set(range(0, 1 << (k-3), 8))
+        if k == 10:
+            assert sum(int(r["missing_pairs"]) for r in part
+                       if int(r["steps"]) == padded[k]-1) == 6624
     L = {int(r["j"])+2:int(r["minimum"])+1 for r in table("strong_levels")}
-    L[1] = 1
-    M = {int(r["j"]):int(r["maximum"]) for name in ("single_levels","single31") for r in table(name)}
+    M = {int(r["j"]):int(r["maximum"]) for name in ("single_levels","single31")
+         for r in table(name)}
     counts = {int(r["n"]):int(r["smooth"]) for r in table("complexity")}
+    import gzip
+    count = 2*L[10]
+    with gzip.open(DATA/"strong_hist.csv.gz","rt") as hist:
+        for r in DictReader(hist):
+            j,s,z=map(int,r.values())
+            if j > 8:
+                break
+            count += max(0,L[10]-s-1)*z
+    counts[L[10]] = count
     rows = []
-    for k in range(3,10):
-        h = k+keys[k]-1
-        row = k,colors[k],keys[k],L[k],counts[L[k]],M[h]-1
+    for k in range(3,11):
+        h = k+padded[k]-1
+        row = k,keys[k],padded[k],L[k],counts[L[k]],M[h]-1
         rows.append(" & ".join(map(fmt,row))+r"\\")
-    assert row==(9,23,23,88,10174,1694146)
+    assert row==(10,25,22,133,30266,1694146)
     return "\n".join(rows)
 
 
+def prescribed_chart():
+    """Bounds from an arbitrary prescribed column, in bits per walk step."""
+    rows = [tuple(map(int,r.values())) for r in table("walk_dual")
+            if int(r["height"]) == 26]
+    assert [r[2] for r in rows] == list(range(1,len(rows)+1))
+    assert len(rows) >= 24
+    grid = 2**28
+    draw = [r"\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\scriptsize]"]
+    def x(value):
+        return 1.85+12.45*(value-.52)/.03
+
+    select = [1,4,8,12,16,20,24,len(rows)]
+    select = sorted(set(select))
+    for j in range(520,551,5):
+        label=f"{j/1000:.3f}"
+        draw.append(r"\draw[Stone!22] ("+f"{x(j/1000):.3f},4.31)--({x(j/1000):.3f},0.45)"+
+                    r"node[below,text=Stone] {"+label+"};")
+    draw.append(r"\draw[Coral,thick,densely dashed] ("+f"{x(.53474):.3f},4.31)--({x(.53474):.3f},0.45);")
+    for i, t in enumerate(select):
+        m,h,_,l,u,*_ = rows[t-1]
+        assert (m,h) == (18,26) and .52 < l/grid < u/grid < .55
+        y = 4.12-3.45*i/(len(select)-1)
+        a,b = x(l/grid),x(u/grid)
+        draw.append(r"\node[anchor=east,text=Stone] at (1.46,"+f"{y:.3f})"+
+                    r" {"+str(t)+"};")
+        draw.append(r"\draw[Sea,line width=2.5pt] ("+f"{a:.4f},{y:.3f})--({b:.4f},{y:.3f});")
+        for endpoint in a,b:
+            draw.append(r"\fill[Sea] ("+f"{endpoint:.4f},{y:.3f}) circle (1.7pt);")
+    draw.extend([r"\node[anchor=east,text=Stone] at (1.47,4.66) {Round};",
+                 r"\node[anchor=west,text=Coral] at (2.05,4.66) {Fair colors, about \(0.53474\)};",
+                 r"\node[anchor=east,text=Stone] at (14.4,4.66) {Bits per step};",
+                 r"\end{tikzpicture}\end{center}"])
+    lo,hi = rows[-1][3:5]
+    lower,upper=lo*10**5//grid,(hi*10**5+grid-1)//grid
+    return "\n".join(draw), f"{lower/10**5:.5f}", f"{upper/10**5:.5f}"
+
 def plot(out):
+    chart,lo,hi = prescribed_chart()
+    tex(out,"FixedChart",chart)
+    tex(out,"FixedLower",lo)
+    tex(out,"FixedUpper",hi)
     high=[]
     for label,n,r in zip((r"2\cdot3^{34}",r"2^{56}",r"10^{17}",r"2\cdot3^{35}"),
                          (2*3**34,2**56,10**17,2*3**35),table("high_samples"),strict=True):

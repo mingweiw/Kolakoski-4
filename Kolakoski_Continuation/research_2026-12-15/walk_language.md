@@ -4,6 +4,8 @@
 
 An interval of **501,940 digits in any smooth row contains all 3,434 smooth words of length 58**. This includes the usual Kolakoski sequence \(K\) and its tail \(W=22112122\ldots\). The length bound is sufficient. We have not optimized it.
 
+The later [three-move test](walk_padded.md) gives all words through length 88 in the same interval, and all words through length 133 in 1,694,146 digits. The results below concern the two sides of the starting boundary.
+
 The test here is different from measuring [the first appearance of each word](appearance.md) in a particular prefix. We ask for a bound independent of both the row and where the interval begins. The long-term question is minimality of the whole smooth shift. We give an equivalent finite reachability test at each depth, and a weaker sufficient condition for every word to occur in \(W\). Neither infinite condition is verified here.
 
 ## 1. The tests

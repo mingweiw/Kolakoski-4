@@ -500,6 +500,12 @@ def test(bin_dir, tmp, avx):
     subprocess.run([sys.executable,"-B",HERE/"verify_triple_dictionary.py",
                     "--binary",bin_dir/"lift_lanes"],check=True)
     match("paths and phases",run("walk_matches",8),subset("walk_matches",through(8)))
+    match("padded extrema",run("padded_extrema",11,34,"max","single"),subset("padded_max"))
+    match("entropy extrema",run("walk_spread",12),subset("walk_spread",through(12)))
+    for verify,binary in (("verify_walk_limits.py","walk_limits"),
+                          ("verify_walk_eight.py","walk_eight")):
+        subprocess.run([sys.executable,"-B",HERE/verify,"--binary",bin_dir/binary],
+                       check=True)
     match("all colors",run("walk_reach",5,18),subset("walk_reach",through(5)))
     match("all colors direct",run("walk_reach",5,18,"--direct"),
           subset("walk_reach",through(5)))

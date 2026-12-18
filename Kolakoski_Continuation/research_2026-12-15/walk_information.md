@@ -25,7 +25,7 @@ is exponentially small. Almost every infinite list of fair colors has the follow
 \]
 The centered information divided by \(\sqrt n\) also has a nondegenerate normal limit **under joint sampling** of colors and sides.
 
-In bits this means the endpoint reveals about \(0.535\) of the one bit spent per step once the column is known. The remaining choices concern distinctions between paths that merged. The estimate for typical color lists makes no assertion for the particular lists in \(W=22112122\ldots\).
+In bits this means the endpoint reveals about \(0.535\) of the one bit spent per step once the column is known. The remaining choices concern distinctions between paths that merged. See the later [uniform bounds](walk_limits.md) for all fixed columns. The estimate for typical color lists makes no assertion for the particular lists in \(W=22112122\ldots\).
 
 ## 1. Two descriptions of the outcome
 
